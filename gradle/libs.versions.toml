@@ -16,7 +16,7 @@ activity = "1.13.0"
 # lower: under 2026.06.01 every `captureToImage` of the whole window times out in
 # `forceRedraw` under Robolectric, which takes out the tests that read the pixels
 # the picker draws beside its sheet.
-composeBom = "2026.09.00"
+composeBom = "2026.12.00"
 coreKtx = "1.18.0"
 # Not in the Compose BOM. Reads the fold the picker keeps its sheet off, through
 # androidx.window.
