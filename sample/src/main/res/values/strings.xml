@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sample_heading">Pieces in your own layout</string>
+    <string name="sample_brightness">Brightness, from GradientSlider</string>
+    <string name="sample_open_sheet">Open the full picker</string>
+    <string name="sample_hex">Hex %1$s</string>
+
+    <string name="picker_title">Pick a colour</string>
+    <string name="picker_color_field_area">Saturation and brightness</string>
+    <string name="picker_hue">Hue</string>
+    <string name="picker_opacity">Opacity</string>
+    <string name="picker_selected">Current colour</string>
+    <string name="picker_recent">Recent colour</string>
+    <string name="picker_use_recent">Use this colour</string>
+    <string name="picker_more_saturated">More saturated</string>
+    <string name="picker_less_saturated">Less saturated</string>
+    <string name="picker_lighter">Lighter</string>
+    <string name="picker_darker">Darker</string>
+    <string name="picker_confirm">Done</string>
+    <string name="picker_cancel">Cancel</string>
+</resources>

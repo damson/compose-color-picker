@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  push:
+    # The only long-lived branch. Work lands here and releases are tagged from
+    # here, which is what keeps a release workflow from being absent at its tag.
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Read-only by default. Nothing here writes to the repository, and a workflow
+# that cannot write is a workflow a compromised action cannot use to push.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # A few minutes past a normal run, so a stall fails with a readable log
+    # rather than showing a pending check for hours.
+    timeout-minutes: 20
+
+    steps:
+      # Actions are pinned to commit SHAs, not tags: a tag is mutable, so
+      # `@v7` is a promise from whoever can move it. The comment is the human
+      # readable version and is not what resolves.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          # Not 17. Robolectric loads the Android jar for the emulated SDK, and
+          # the API 36 jar refuses to load under anything earlier: every test
+          # then fails in setup with a message naming the JVM rather than this.
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+
+      - name: Tests and lint
+        run: ./gradlew check --stacktrace
+
+      - name: Screenshots
+        # Roborazzi's comparisons are inert unless one of its own tasks drives
+        # the test run, so `check` passes against a stale golden. This run
+        # compares every golden in color-picker/src/test/screenshots.
+        run: ./gradlew :color-picker:verifyRoborazziDebug --stacktrace
+
+      # verifyRoborazziDebug compares nothing at all if the screenshot tests do
+      # not run (a renamed class, a broken qualifier) and reports success for
+      # it. The summary carries the count that was actually compared.
+      - name: Guard against a screenshot check that compared nothing
+        run: |
+          # The summary sits under a per-variant directory, so the path is
+          # resolved rather than spelled. Finding none and finding several are
+          # both failures: the second would mean guessing which run this is.
+          found=$(find color-picker/build/test-results/roborazzi -name results-summary.json)
+          case $(printf '%s\n' "$found" | grep -c .) in
+            0)
+              echo "::error::Roborazzi wrote no results summary; the screenshot tests did not run."
+              exit 1
+              ;;
+            1) summary=$found ;;
+            *)
+              echo "::error::Several Roborazzi summaries; refusing to guess which run this is."
+              printf '%s\n' "$found"
+              exit 1
+              ;;
+          esac
+          total=$(python3 -c \
+            "import json,sys; print(json.load(open(sys.argv[1]))['summary']['total'])" \
+            "$summary")
+          if [ "$total" -eq 0 ]; then
+            echo "::error::Roborazzi compared 0 screenshots; the check proved nothing."
+            exit 1
+          fi
+          echo "::notice::Roborazzi compared $total screenshots."
+
+      - name: Coverage
+        # Two gates in one task graph: HsvColor and ThumbTrack at 100% line and
+        # branch, from the root build file, and the library overall at 90% line. Separate
+        # from `check` so a failure says which, and because a coverage drop and a
+        # failing test deserve different first reactions.
+        # koverLog first, so the figures are in the log. koverVerify prints
+        # nothing on success, and a filter that matched almost nothing would pass
+        # silently with no way to see it from the run.
+        run: ./gradlew koverLog koverVerify :color-picker:koverVerify --stacktrace
+
+      - name: Documentation builds
+        # Dokka runs nowhere else until a release publishes, so without this the
+        # config can break and still pass every gate, with the first execution
+        # happening on a tag. The same guard the publish job uses, against the
+        # branch this is running for.
+        run: |
+          ./gradlew :color-picker:dokkaGeneratePublicationHtml             "-PdokkaSourceRef=$GITHUB_SHA" --stacktrace
+          ./.github/scripts/check-docs.sh color-picker/build/dokka/html "$GITHUB_SHA"
+
+      - name: Public API unchanged
+        # Separate from `check` so a failure here is unambiguous: it means the
+        # public surface moved and the dump was not regenerated.
+        run: ./gradlew apiCheck --stacktrace
+
+      - name: Test report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results
+          path: |
+            color-picker/build/reports/tests/
+            color-picker/build/outputs/roborazzi/
+          if-no-files-found: ignore

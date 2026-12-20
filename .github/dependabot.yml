@@ -1,0 +1,48 @@
+version: 2
+
+updates:
+  # Reads gradle/libs.versions.toml as well as the build files, including its
+  # [plugins] block: a plugin there is named by its id, not by the module that
+  # implements it.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      # Two plugin ids, one `version.ref = "agp"`. Ungrouped they are two pull
+      # requests editing the same catalogue line.
+      agp:
+        patterns:
+          - com.android.application
+          - com.android.library
+      # `activity-ktx` and `activity-compose` share one version.ref, and the
+      # Compose pattern below does not reach them: the group is androidx.activity,
+      # not androidx.compose.
+      activity:
+        patterns:
+          - androidx.activity:*
+      # The BOM and the adaptive artifact are the Compose entries that carry a
+      # version of their own. One group, so a Compose release that moves both
+      # arrives as one pull request rather than two that each fail alone.
+      compose:
+        patterns:
+          - androidx.compose*
+      # `kotlin-android` and `kotlin-compose` share one version.ref on purpose:
+      # the Compose compiler plugin ships in the Kotlin repository and has to
+      # match it exactly. The trailing dot matters. `org.jetbrains.kotlin*` also
+      # matches org.jetbrains.kotlinx.binary-compatibility-validator, which keeps
+      # its own version and no relationship to the Kotlin release train, and
+      # welding the two together makes a pull request where neither half can land
+      # alone.
+      kotlin:
+        patterns:
+          - org.jetbrains.kotlin.*
+  # Pinned by commit SHA here, every one of them, so a pin cannot move unless
+  # something opens a pull request to move it. Dependabot rewrites the trailing
+  # `# vX.Y.Z` comment along with the SHA.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3

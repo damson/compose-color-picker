@@ -1,0 +1,435 @@
+package com.devddagnet.colorpicker.lib
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInParent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.DpSize
+
+/**
+ * A saturation and value area with hue and opacity sliders.
+ *
+ * Composed into the host window rather than a [androidx.compose.ui.window.Dialog]
+ * of its own: a new window takes no input until its first frame is committed, so the
+ * tap right after the opening, the picking tap, would land in that gap and be dropped.
+ * It fills what its host gives it and dismisses on a tap outside the sheet.
+ *
+ * On a foldable, the sheet keeps to one page of the hinge where a page seats it. With a
+ * mouse or a trackpad in a window from the expanded width and the compact height, it is a
+ * popover at the window's bottom start instead, over a lighter scrim, sized by
+ * [finePointerDimensions].
+ *
+ * @param initialColor the colour to open on, packed as ARGB. Changing it
+ *   restarts the picker on the new value and discards anything picked since.
+ * @param onColorPick the chosen colour, packed as ARGB, when the confirm
+ *   button is pressed. This does not dismiss the picker: the caller does.
+ * @param onDismissRequest called for the cancel button, a tap on the scrim and the
+ *   back gesture alike.
+ * @param recentColors offered beside the swatch, newest first, packed as ARGB.
+ *   At most [ColorPickerDimensions.recentsShown] are shown, fewer where their line holds fewer.
+ * @param isAlphaAdjustable whether the opacity slider is offered. Without it, the
+ *   colour keeps the opacity it opened on, or the one a recent swatch carries.
+ * @param colorPickerStrings every word shown or announced, from the host's own resources.
+ * @param colors what the thumbs and the scrim are painted.
+ * @param shapes how the sheet and the controls are rounded.
+ * @param dimensions how the sheet and the controls are sized.
+ * @param finePointerDimensions how the popover and its controls are sized.
+ * @param showcasePainter a picture shown in the colour being picked, in the widest
+ *   strip of the window the sheet leaves free. None shows nothing there.
+ */
+@Composable
+fun ColorPickerDialog(
+    initialColor: Int,
+    onColorPick: (Int) -> Unit,
+    onDismissRequest: () -> Unit,
+    isAlphaAdjustable: Boolean = true,
+    recentColors: List<Int> = emptyList(),
+    colorPickerStrings: ColorPickerStrings,
+    colors: ColorPickerColors = ColorPickerDefaults.colors(),
+    shapes: ColorPickerShapes = ColorPickerDefaults.shapes(),
+    dimensions: ColorPickerDimensions = ColorPickerDefaults.dimensions(),
+    finePointerDimensions: ColorPickerDimensions = ColorPickerDefaults.finePointerDimensions(),
+    showcasePainter: Painter? = null,
+) = ColorPickerDialog(
+    initialColor = initialColor,
+    onColorPick = onColorPick,
+    onDismissRequest = onDismissRequest,
+    isAlphaAdjustable = isAlphaAdjustable,
+    recentColors = recentColors,
+    colorPickerStrings = colorPickerStrings,
+    colors = colors,
+    shapes = shapes,
+    dimensions = dimensions,
+    finePointerDimensions = finePointerDimensions,
+    showcasePainter = showcasePainter,
+    pickerFold = currentPickerFold(),
+    hasFinePointer = isPointerFine(),
+)
+
+/** The picker, with the [pickerFold] across the window, in the window's coordinates, or none, and
+ *  [hasFinePointer] when a mouse or a trackpad is there to point with. */
+@Composable
+internal fun ColorPickerDialog(
+    initialColor: Int,
+    onColorPick: (Int) -> Unit,
+    onDismissRequest: () -> Unit,
+    isAlphaAdjustable: Boolean = true,
+    recentColors: List<Int> = emptyList(),
+    colorPickerStrings: ColorPickerStrings,
+    colors: ColorPickerColors = ColorPickerDefaults.colors(),
+    shapes: ColorPickerShapes = ColorPickerDefaults.shapes(),
+    dimensions: ColorPickerDimensions = ColorPickerDefaults.dimensions(),
+    finePointerDimensions: ColorPickerDimensions = ColorPickerDefaults.finePointerDimensions(),
+    showcasePainter: Painter? = null,
+    pickerFold: PickerFold?,
+    hasFinePointer: Boolean = false,
+) {
+    var hsvColor by rememberSaveable(initialColor, stateSaver = HsvColorSaver) {
+        mutableStateOf(initialColor.toHsvColor())
+    }
+
+    // Guarded, because the IDE's preview host has no back dispatcher to hand.
+    if (!LocalInspectionMode.current) {
+        BackHandler(onBack = onDismissRequest)
+    }
+    val pickerParts = PickerParts(
+        color = { hsvColor },
+        onColorChange = { hsvColor = it },
+        isAlphaAdjustable = isAlphaAdjustable,
+        recentColors = recentColors.take(dimensions.recentsShown),
+        onConfirmClick = { onColorPick(hsvColor.toArgb()) },
+        onCancelClick = onDismissRequest,
+        colorPickerStrings = colorPickerStrings,
+        colors = colors,
+        shapes = shapes,
+        dimensions = dimensions,
+    )
+    // Where the picker starts in the window, which the hinge's bounds are measured from:
+    // the host's content can start under a bar where it does not draw edge to edge.
+    var originDpOffset by remember { mutableStateOf<DpOffset?>(null) }
+    val density = LocalDensity.current
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .onGloballyPositioned {
+                originDpOffset =
+                    with(density) { it.positionInWindow().run { DpOffset(x.toDp(), y.toDp()) } }
+            },
+    ) {
+        // The picker's size stands for the window's, which Material's breakpoints are
+        // classes of: the picker fills the host's content, the window less any bar it
+        // does not draw under.
+        val windowDpSize = DpSize(maxWidth, maxHeight)
+        val layoutDirection = LocalLayoutDirection.current
+        // A fold cannot be placed before the picker knows where it sits, so its first
+        // frame draws nothing rather than a sheet on the wrong page.
+        val localPickerFold = if (pickerFold == null) {
+            null
+        } else {
+            originDpOffset?.let { pickerFold.movedBy(-it.x, -it.y) } ?: return@BoxWithConstraints
+        }
+        val pickerFrame = pickerFrame(
+            windowDpSize = windowDpSize,
+            pickerFold = localPickerFold,
+            insetsPaddingValues = WindowInsets.safeDrawing.asPaddingValues(),
+            layoutDirection = layoutDirection,
+            sheetPaddingDp = dimensions.sheetPadding,
+            hasFinePointer = hasFinePointer,
+        )
+        val isPopover = pickerFrame.pickerContainer == PickerContainer.Popover
+        val sizedPickerParts = if (isPopover) {
+            pickerParts.copy(
+                dimensions = finePointerDimensions,
+                recentColors = recentColors.take(finePointerDimensions.recentsShown),
+            )
+        } else {
+            pickerParts
+        }
+        Box(
+            // The sheet's sibling, never its parent, so a tap on the sheet
+            // cannot fall through to the dismissal behind it.
+            modifier = Modifier
+                .fillMaxSize()
+                .background(if (isPopover) colors.popoverScrim else colors.scrim)
+                .pointerInput(Unit) { detectTapGestures { onDismissRequest() } },
+        )
+        PickerLayoutChooser(
+            sizedPickerParts,
+            windowDpSize,
+            pickerFrame,
+            Modifier.fillMaxSize(),
+        ) { pickerLayout ->
+            PickerBoard(
+                pickerParts = sizedPickerParts.copy(isFooterOneLine = pickerLayout.isFooterOneLine),
+                pickerLayout = pickerLayout,
+                pickerFrame = pickerFrame,
+                showcasePainter = showcasePainter,
+            )
+        }
+    }
+}
+
+/**
+ * The board the sheet sits on, inside the margin a tap dismisses through, with the
+ * showcase in what the sheet leaves of it. No scroll behind the sheet, deliberately:
+ * a scrollable sheet contests the vertical drags that do the picking, so the colour
+ * field area shrinks to fit instead, down to a bare touch target if it must.
+ */
+@Composable
+private fun PickerBoard(
+    pickerParts: PickerParts,
+    pickerLayout: PickerLayout,
+    pickerFrame: PickerFrame,
+    showcasePainter: Painter?,
+) = with(pickerParts) {
+    var placedSheetRect by remember { mutableStateOf<Rect?>(null) }
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(pickerFrame.boardPadding(dimensions.windowMargin)),
+        contentAlignment = when (pickerFrame.pickerContainer) {
+            PickerContainer.EndSheet,
+            PickerContainer.SideSheet,
+            PickerContainer.EndPage,
+            -> Alignment.CenterEnd
+            PickerContainer.BottomSheet, PickerContainer.BottomPage -> Alignment.BottomCenter
+            PickerContainer.StartPage -> Alignment.CenterStart
+            PickerContainer.TopPage -> Alignment.TopCenter
+            PickerContainer.Dialog -> Alignment.Center
+            PickerContainer.Popover -> Alignment.BottomStart
+        },
+    ) {
+        val sheetRect = placedSheetRect
+        if (showcasePainter != null && sheetRect != null) {
+            PickerShowcase(
+                color = color,
+                boardRect = Rect(
+                    0f,
+                    0f,
+                    constraints.maxWidth.toFloat(),
+                    constraints.maxHeight.toFloat(),
+                ),
+                sheetRect = pickerFrame.besideHinge(sheetRect, LocalDensity.current),
+                showcasePainter = showcasePainter,
+                modifier = Modifier.matchParentSize(),
+            )
+        }
+        PickerSheet(
+            pickerParts,
+            pickerLayout,
+            pickerFrame,
+            boardDpSize = DpSize(maxWidth, maxHeight),
+            onPlaced = { placedSheetRect = it },
+        )
+    }
+}
+
+/** The showcase in the colour being picked, read from [color] here so that a new colour
+ *  recomposes this and not the board around it. */
+@Composable
+private fun PickerShowcase(
+    color: () -> HsvColor,
+    boardRect: Rect,
+    sheetRect: Rect,
+    showcasePainter: Painter,
+    modifier: Modifier,
+) = ColorShowcase(color().toComposeColor(), boardRect, sheetRect, showcasePainter, modifier)
+
+/** The sheet in the container [pickerFrame] names and the arrangement [pickerLayout] names, sized from
+ *  the [boardDpSize] it sits on. */
+@Composable
+private fun PickerSheet(
+    pickerParts: PickerParts,
+    pickerLayout: PickerLayout,
+    pickerFrame: PickerFrame,
+    boardDpSize: DpSize,
+    onPlaced: (Rect) -> Unit,
+) = with(pickerParts) {
+    val sheetModifier = Modifier
+        .onPlaced { onPlaced(it.boundsInParent()) }
+        .sheetSize(pickerFrame, pickerLayout.isColorFieldAreaBeside, dimensions)
+        .pickerSheet(pickerParts, pickerFrame, MaterialTheme.colorScheme.surface)
+    val innerDpSize = pickerFrame.inside(boardDpSize, dimensions.sheetPadding)
+    if (pickerLayout.isColorFieldAreaBeside) {
+        ColorFieldAreaBeside(pickerParts, innerDpSize, sheetModifier)
+    } else {
+        Stacked(pickerParts, innerDpSize.height, sheetModifier)
+    }
+}
+
+private fun Modifier.pickerSheet(
+    pickerParts: PickerParts,
+    pickerFrame: PickerFrame,
+    surfaceColor: Color,
+): Modifier = with(pickerParts) {
+    this@pickerSheet
+        // A pane, not `dialog()`: the sheet is deliberately no window,
+        // and the screenshot harness hunts for the window a dialog node
+        // promises.
+        .semantics { paneTitle = colorPickerStrings.title }
+        .clip(shapes.sheet.forContainer(pickerFrame.pickerContainer))
+        .background(surfaceColor)
+        // Swallows what the controls do not: without this, a tap that
+        // just misses a button falls through to the scrim behind the
+        // sheet and reads as a dismissal.
+        .pointerInput(Unit) { detectTapGestures { } }
+        .padding(pickerFrame.sheetPadding(dimensions.sheetPadding))
+}
+
+internal const val PICKER_PREVIEW_GROUP = "Colour picker"
+
+/** Material's own scheme, dark or light with the system: the picker brings no theme, its host does. */
+@Composable
+internal fun PreviewTheme(content: @Composable () -> Unit) = MaterialTheme(
+    colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme(),
+    content = content,
+)
+
+/** The phone's sheet, from the bottom edge, with two recent colours beside the swatch. */
+@Preview(name = "The sheet on a phone", group = PICKER_PREVIEW_GROUP, widthDp = 411, heightDp = 891)
+@Composable
+internal fun ColorPickerSheetPreview() = PreviewTheme {
+    ColorPickerDialog(
+        initialColor = PREVIEW_HSV_COLOR.toArgb(),
+        recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
+        onColorPick = {},
+        onDismissRequest = {},
+        colorPickerStrings = PREVIEW_STRINGS,
+    )
+}
+
+/** Not captured: the dialog test in `ColorPickerDialogTest` holds it clear of every edge. */
+@Preview(
+    name = "A dialog, half a tablet held upright",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 640,
+    heightDp = 800,
+)
+@Composable
+internal fun ColorPickerDialogPreview() = PreviewTheme {
+    ColorPickerDialog(
+        initialColor = PREVIEW_HSV_COLOR.toArgb(),
+        recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
+        onColorPick = {},
+        onDismissRequest = {},
+        colorPickerStrings = PREVIEW_STRINGS,
+    )
+}
+
+/** Not captured: `colour-picker-showcase` pins this window already. */
+@Preview(
+    name = "A side sheet, a tablet held sideways",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 1280,
+    heightDp = 800,
+)
+@Composable
+internal fun ColorPickerSideSheetPreview() = PreviewTheme {
+    ColorPickerDialog(
+        initialColor = PREVIEW_HSV_COLOR.toArgb(),
+        recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
+        onColorPick = {},
+        onDismissRequest = {},
+        colorPickerStrings = PREVIEW_STRINGS,
+    )
+}
+
+/** Not captured: `colour-picker-showcase-stroke` pins this window already. */
+@Preview(
+    name = "The colour field area beside the controls",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 891,
+    heightDp = 411,
+)
+@Composable
+internal fun ColorPickerShortWindowPreview() = PreviewTheme {
+    ColorPickerDialog(
+        initialColor = PREVIEW_HSV_COLOR.toArgb(),
+        recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
+        onColorPick = {},
+        onDismissRequest = {},
+        colorPickerStrings = PREVIEW_STRINGS,
+    )
+}
+
+/** Not captured: the 891x240 test in `ColorPickerDialogTest` holds the swatches' line there. */
+@Preview(
+    name = "The swatches on the buttons' line, in a window too short for their own",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 891,
+    heightDp = 240,
+)
+@Composable
+internal fun ColorPickerShortSwatchLinePreview() = PreviewTheme {
+    ColorPickerDialog(
+        initialColor = PREVIEW_HSV_COLOR.toArgb(),
+        recentColors = listOf(
+            PREVIEW_RECENT_TEAL,
+            PREVIEW_RECENT_PLUM,
+            PREVIEW_RECENT_TEAL,
+            PREVIEW_RECENT_PLUM,
+        ),
+        onColorPick = {},
+        onDismissRequest = {},
+        colorPickerStrings = PREVIEW_STRINGS,
+    )
+}
+
+internal val PREVIEW_HSV_COLOR = HsvColor(hue = 210f, saturation = 0.7f, value = 0.9f, alpha = 1f)
+
+internal const val PREVIEW_RECENT_TEAL = 0xFF17A2B8.toInt()
+
+internal const val PREVIEW_RECENT_PLUM = 0xFF8E4585.toInt()
+
+internal val PREVIEW_STRINGS = ColorPickerStrings(
+    title = "Pick a colour",
+    colorFieldArea = "Saturation and brightness",
+    hue = "Hue",
+    opacity = "Opacity",
+    selected = "Current colour",
+    recent = "Recent colour",
+    useRecent = "Use this colour",
+    moreSaturated = "More saturated",
+    lessSaturated = "Less saturated",
+    lighter = "Lighter",
+    darker = "Darker",
+    confirm = "Pick",
+    cancel = "Cancel",
+)

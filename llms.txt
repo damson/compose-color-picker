@@ -1,0 +1,40 @@
+# compose-color-picker
+
+> A Jetpack Compose colour picker whose pieces are public: a saturation and value field, hue and
+> opacity sliders, a gradient slider to build others from, the track geometry beneath them, and a
+> sheet that seats them in whatever window it is given (bottom sheet, side sheet, dialog, a page of a
+> foldable, or a popover for a mouse).
+
+Kotlin, Android, minSdk 23, consumers compile against SDK 37, Apache 2.0. Published through JitPack
+as `com.github.damson:compose-color-picker`. One package: `com.devddagnet.colorpicker.lib`.
+
+## Public API
+
+- `HsvColor(hue, saturation, value, alpha)`: hue in degrees `0f..360f`, the rest `0f..1f`.
+  `toArgb()` packs it as an ARGB `Int`; `Int.toHsvColor()` unpacks one.
+- `SaturationValueArea(hsvColor, onColorChange, colorPickerStrings, modifier, colors, shape,
+  dimensions)`: the two-dimensional field. Announced with `colorPickerStrings.colorFieldArea`, and
+  offers four custom accessibility actions to step saturation and value.
+- `HueSlider(hsvColor, onColorChange, modifier, colors, shape, dimensions)`.
+- `AlphaSlider(hsvColor, onColorChange, modifier, colors, shape, dimensions)`: transparent to opaque
+  in the colour's own hue, drawn over nothing.
+- `GradientSlider(brush, fraction, onFractionChange, modifier, colors, shape, dimensions)`: any
+  gradient, `fraction` in `0f..1f`. The hue and opacity sliders are built on it.
+- `ThumbTrack(length, thumbRadius)`: thumb position for a fraction, and the fraction a touch means,
+  with the thumb kept inside the control. `Size.horizontalTrack(thumbRadiusPx)`,
+  `Size.verticalTrack(thumbRadiusPx)` and `Size.horizontalTrackWithFullHeightThumb()` build one.
+- `ColorPickerDialog(initialColor, onColorPick, onDismissRequest, isAlphaAdjustable, recentColors,
+  colorPickerStrings, colors, shapes, dimensions, finePointerDimensions, showcasePainter)`: the whole
+  sheet. Colours are packed ARGB `Int`s. Composes into the host window rather than a `Dialog`, so
+  call it where it can cover the screen. Confirming does not dismiss: the caller does.
+- `ColorPickerStrings`: thirteen words, every one required. No defaults by design.
+- `ColorPickerDefaults.colors()`, `shapes()`, `dimensions()`, `finePointerDimensions()`, returning
+  `ColorPickerColors`, `ColorPickerShapes` and `ColorPickerDimensions`.
+
+## Docs
+
+- [README](README.md): what it is, how to depend on it, the two ways to use it.
+- [API reference](https://damson.github.io/compose-color-picker/)
+- [AGENTS.md](AGENTS.md): working on the library, and the rules that are easy to break.
+- [CONTRIBUTING.md](CONTRIBUTING.md): the one command, the branch model, releasing.
+- [CHANGELOG.md](CHANGELOG.md)
