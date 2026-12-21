@@ -3,7 +3,7 @@
 # back says why on its own line, so the next person raising it knows what they are
 # taking on, and has the matching `ignore` in .github/dependabot.yml so it stops
 # arriving weekly.
-agp = "9.5.0"
+agp = "9.5.3"
 # Not 2.5 yet: Kotlin 2.5 makes reading the Kotlin Android source-set collection a
 # build error (KT-74451), and detekt 2.0.0-alpha.8 still reads it to register its
 # per-source-set tasks. Raise it with a detekt that registers through AGP's
