@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 
 /**
- * Measures what each arrangement would leave the colour field area, from the controls as
+ * Measures what each arrangement would leave the color field area, from the controls as
  * they measure at this window's text size, and composes [content] for the layout
  * [choosePickerLayout] picks from that. The controls are measured in copies that are
  * never placed and carry no semantics, so neither a screen reader nor a test finds
@@ -36,7 +36,7 @@ internal fun PickerLayoutChooser(
     modifier: Modifier,
     content: @Composable (PickerLayout) -> Unit,
 ) = with(pickerParts.dimensions) {
-    // Neither the colour nor the callbacks change how tall the controls stand, so the
+    // Neither the color nor the callbacks change how tall the controls stand, so the
     // copies measure with the first of each.
     val measuredPickerParts = remember(
         pickerParts.isAlphaAdjustable,
@@ -44,7 +44,7 @@ internal fun PickerLayoutChooser(
         pickerParts.colorPickerStrings,
         pickerParts.dimensions,
     ) {
-        // Read unobserved: a read here would recompose the chooser with every new colour.
+        // Read unobserved: a read here would recompose the chooser with every new color.
         val firstHsvColor = Snapshot.withoutReadObservation(pickerParts.color)
         pickerParts.copy(color = {
             firstHsvColor
@@ -151,7 +151,7 @@ private fun SubcomposeMeasureScope.controlsHeights(
     },
 )
 
-/** Everything but the colour field area, in the order both arrangements give it. */
+/** Everything but the color field area, in the order both arrangements give it. */
 @Composable
 private fun PickerControls(pickerParts: PickerParts, firstGapDp: Dp) = Column {
     PickerTitle(pickerParts)
@@ -169,7 +169,7 @@ internal data class ControlsHeights(val fullDp: Dp, val oneLineDp: Dp)
 
 /**
  * The layout for [windowDpSize], or the page of a fold the sheet keeps to, from the side
- * of colour field area each arrangement leaves inside a sheet [innerDpSize] across and down.
+ * of color field area each arrangement leaves inside a sheet [innerDpSize] across and down.
  *
  * Under the expanded width, whichever leaves the larger area: by the size class alone, a
  * window just over the compact height stacks into an area about half what beside gives.
@@ -214,7 +214,7 @@ internal fun choosePickerLayout(
     )
 }
 
-/** The colour field area has no touch margin to add to the hue track's, so stacked, the
+/** The color field area has no touch margin to add to the hue track's, so stacked, the
  *  track takes a second one: it then sits as far from the area as two tracks sit apart. */
 internal val ColorPickerDimensions.stackedSliderGapDp: Dp
     get() = gapAround(sliderHeight) + touchMargin(sliderHeight)
@@ -223,7 +223,7 @@ internal val ColorPickerDimensions.stackedSliderGapDp: Dp
 internal val ColorPickerDimensions.besideSliderGapDp: Dp
     get() = gapAround(sliderHeight)
 
-/** The side of colour field area the beside arrangement leaves in [innerDpSize], the sheet's inside. */
+/** The side of color field area the beside arrangement leaves in [innerDpSize], the sheet's inside. */
 internal fun ColorPickerDimensions.besideSide(innerDpSize: DpSize): Dp = minOf(
     innerDpSize.height,
     innerDpSize.width - sheetPadding - CONTROLS_LEAST_WIDTH_DP,
@@ -236,7 +236,7 @@ private fun ColorPickerDimensions.besideControlsWidth(innerDpSize: DpSize, sideD
         CONTROLS_MOST_WIDTH_DP,
     )
 
-/** The controls' column beside the colour field area: the least that seats the buttons on
+/** The controls' column beside the color field area: the least that seats the buttons on
  *  one line, and the most before the sliders read as a stretched bar. */
 internal val CONTROLS_LEAST_WIDTH_DP = 240.dp
 

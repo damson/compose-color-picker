@@ -321,7 +321,7 @@ internal class PickerFrame(
 }
 
 /** The sheet's size in [pickerFrame]'s container, for the arrangement [isBeside] names. A beside sheet
- *  sizes itself from its colour field area, so only a stacked one takes the width cap. */
+ *  sizes itself from its color field area, so only a stacked one takes the width cap. */
 internal fun Modifier.sheetSize(
     pickerFrame: PickerFrame,
     isBeside: Boolean,
@@ -374,7 +374,7 @@ internal fun Shape.forContainer(pickerContainer: PickerContainer): Shape {
     }
 }
 
-/** Material's compact window height: from the expanded width, under it, the colour field
+/** Material's compact window height: from the expanded width, under it, the color field
  *  area goes beside the controls. */
 internal val COMPACT_HEIGHT_DP = 480.dp
 

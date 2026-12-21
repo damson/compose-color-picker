@@ -43,7 +43,7 @@ import com.devddagnet.colorpicker.lib.toHsvColor
 
 /**
  * The library's pieces composed into a layout of this app's own, and the full sheet
- * one tap away. The colour lives here, hoisted, and every piece reads and writes it.
+ * one tap away. The color lives here, hoisted, and every piece reads and writes it.
  */
 @Composable
 fun SampleScreen() {

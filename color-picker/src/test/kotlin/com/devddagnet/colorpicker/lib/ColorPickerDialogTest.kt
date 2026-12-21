@@ -146,7 +146,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
     }
 
     @Test
-    fun `Should keep the colour being mixed When the screen is rebuilt`() {
+    fun `Should keep the color being mixed When the screen is rebuilt`() {
         var picked = 0
         val stateRestorationTester = StateRestorationTester(composeContentTestRule)
         stateRestorationTester.setContent {
@@ -170,7 +170,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
 
     @Test
     @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
-    fun `Should hand back a recent colour on one tap`() {
+    fun `Should hand back a recent color on one tap`() {
         var picked = 0
         composeContentTestRule.setContent {
             ColorPickerDialog(
@@ -192,7 +192,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
     /** Sampled away from both thumbs, and compared by hue, which a neutral backing behind the
      *  opacity track does not move. */
     @Test
-    fun `Should tint the colour field area and the opacity track with a hue picked after opening`() {
+    fun `Should tint the color field area and the opacity track with a hue picked after opening`() {
         setPicker()
 
         composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.hue)
@@ -202,13 +202,13 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
         val picked = hueOf(TEST_STRINGS.selected, 0.5f, 0.5f)
         assertThat(picked).describedAs("the hue picked").isBetween(180f, 300f)
         assertThat(hueOf(TEST_STRINGS.colorFieldArea, 0.8f, 0.2f))
-            .describedAs("the colour field area's tint").isCloseTo(picked, within(HUE_TOLERANCE))
+            .describedAs("the color field area's tint").isCloseTo(picked, within(HUE_TOLERANCE))
         assertThat(hueOf(TEST_STRINGS.opacity, 0.6f, 0.5f))
             .describedAs("the opacity track's tint").isCloseTo(picked, within(HUE_TOLERANCE))
     }
 
     @Test
-    fun `Should offer every recent beside the colour being mixed`() {
+    fun `Should offer every recent beside the color being mixed`() {
         setPicker(recentColors = FOUR_RECENTS)
 
         composeContentTestRule.onAllNodesWithContentDescription(

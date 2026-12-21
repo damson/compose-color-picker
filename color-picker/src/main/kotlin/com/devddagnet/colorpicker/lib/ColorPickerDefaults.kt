@@ -16,16 +16,16 @@ object ColorPickerDefaults {
 
     /**
      * @param thumb the ring drawn around a thumb's position. White is legible
-     *   over every hue, but vanishes into the colour field area's white corner, at
+     *   over every hue, but vanishes into the color field area's white corner, at
      *   saturation `0` and value `1`, and into the opacity track's transparent end
-     *   over a light sheet; a host that cares can pass a colour that contrasts with
+     *   over a light sheet; a host that cares can pass a color that contrasts with
      *   its own extremes instead.
      * @param thumbCore the disc inside that ring, which is what remains visible
      *   where [thumb] is not.
      * @param scrim over whatever the sheet covers: dimmed, still visible, no
      *   longer in charge.
      * @param popoverScrim over the content beside the popover: lighter than [scrim], so
-     *   that content stays readable, and dark enough that the colour shown on it stands
+     *   that content stays readable, and dark enough that the color shown on it stands
      *   out from a busy background.
      */
     fun colors(
@@ -66,9 +66,9 @@ object ColorPickerDefaults {
      * @param sliderHeight of a hue or opacity track.
      * @param smallestArea the side the saturation and value area never shrinks
      *   below, a bare touch target, whatever the window leaves it.
-     * @param swatch showing the colour currently chosen.
+     * @param swatch showing the color currently chosen.
      * @param recentSwatch beside it: the same size, the answer being told apart by its ring.
-     * @param thumbRadius of the colour field area's thumb, which is drawn rather than filling
+     * @param thumbRadius of the color field area's thumb, which is drawn rather than filling
      *   a dimension of its control the way a slider's does.
      * @param thumbCoreRatio of [thumbRadius] taken by the inner disc, and of a
      *   slider thumb's radius likewise.

@@ -5,13 +5,13 @@ import androidx.compose.ui.graphics.painter.ColorPainter
 
 /** Words the tests find the picker's nodes by: plain, and distinct from one another. */
 internal val TEST_STRINGS = ColorPickerStrings(
-    title = "Choose a colour",
+    title = "Choose a color",
     colorFieldArea = "Saturation and value",
     hue = "Hue",
     opacity = "Opacity",
-    selected = "Chosen colour",
-    recent = "Earlier colour",
-    useRecent = "Choose this colour",
+    selected = "Chosen color",
+    recent = "Earlier color",
+    useRecent = "Choose this color",
     moreSaturated = "More saturated",
     lessSaturated = "Less saturated",
     lighter = "Lighter",
@@ -20,5 +20,5 @@ internal val TEST_STRINGS = ColorPickerStrings(
     cancel = "Cancel",
 )
 
-/** Opaque everywhere, so the showcase's tint turns every pixel of it into the picked colour. */
+/** Opaque everywhere, so the showcase's tint turns every pixel of it into the picked color. */
 internal val TEST_SHOWCASE = ColorPainter(Color.Black)

@@ -5,7 +5,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 
 /**
- * Where a colour control's thumb sits for a value, and which value a touch on it
+ * Where a color control's thumb sits for a value, and which value a touch on it
  * means. One class because the two have to agree.
  *
  * The controls clip to a rounded rectangle, so the thumb centre travels only

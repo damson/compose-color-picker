@@ -21,7 +21,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * The first two cases put more than one control ahead of the colour field area, which a
+ * The first two cases put more than one control ahead of the color field area, which a
  * column that found it by position, as the second child, does not survive.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -51,7 +51,7 @@ class PickerColumnTest {
     }
 
     @Test
-    fun `Should keep the colour field area touchable When the others have spent the budget`() {
+    fun `Should keep the color field area touchable When the others have spent the budget`() {
         composeContentTestRule.setContent {
             PickerColumn(heightBudgetDp = FIXED, smallestAreaDp = SMALLEST) {
                 Fixed()

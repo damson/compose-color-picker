@@ -37,11 +37,11 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * What a drag in the picker composes. The controls are composed twice over: once in the
- * sheet, and in the copies the layout is chosen from. A drag changes the colour and nothing
+ * sheet, and in the copies the layout is chosen from. A drag changes the color and nothing
  * the choice reads, so the copies stay as they are. The controls inside a copy skip either
  * way; what a drag would recompose is each copy's slot, the lambdas in `controlsHeight` and
- * `controlsHeights`. In the sheet, only the controls that draw the colour read it, so the
- * picker around them is not composed again either, and what draws the colour still shows the
+ * `controlsHeights`. In the sheet, only the controls that draw the color read it, so the
+ * picker around them is not composed again either, and what draws the color still shows the
  * one picked.
  *
  * One move a frame, as a device delivers them: a `swipe` lands all its moves before the next
@@ -66,7 +66,7 @@ class PickerDragTest {
 
     @Test
     @Config(qualifiers = "w411dp-h891dp")
-    fun `Should leave the measuring copies alone While the colour field area is dragged`() {
+    fun `Should leave the measuring copies alone While the color field area is dragged`() {
         setPicker()
 
         dragFrameByFrame(TEST_STRINGS.colorFieldArea)
@@ -86,29 +86,29 @@ class PickerDragTest {
 
     @Test
     @Config(qualifiers = "w411dp-h891dp")
-    fun `Should recompose only what draws the colour While the colour field area is dragged`() {
+    fun `Should recompose only what draws the color While the color field area is dragged`() {
         setPicker()
 
         dragFrameByFrame(TEST_STRINGS.colorFieldArea)
 
-        assertOnlyColourRecomposed(UNDRAWN + listOf("Stacked", "PickerColumn"))
+        assertOnlyColorRecomposed(UNDRAWN + listOf("Stacked", "PickerColumn"))
     }
 
     @Test
     @Config(qualifiers = "w891dp-h411dp-land")
-    fun `Should recompose only what draws the colour While the hue is dragged in a turned window`() {
+    fun `Should recompose only what draws the color While the hue is dragged in a turned window`() {
         setPicker()
 
         dragFrameByFrame(TEST_STRINGS.hue)
 
-        assertOnlyColourRecomposed(UNDRAWN + "ColorFieldAreaBeside")
+        assertOnlyColorRecomposed(UNDRAWN + "ColorFieldAreaBeside")
     }
 
-    /** The current swatch and the board's preview read the colour while drawing or in a part
-     *  of their own, so after a drag both show exactly the colour Pick hands back. */
+    /** The current swatch and the board's preview read the color while drawing or in a part
+     *  of their own, so after a drag both show exactly the color Pick hands back. */
     @Test
     @Config(qualifiers = "w411dp-h891dp")
-    fun `Should paint the picked colour in the current swatch and the board's preview After a drag`() {
+    fun `Should paint the picked color in the current swatch and the board's preview After a drag`() {
         setPicker()
 
         dragFrameByFrame(TEST_STRINGS.hue)
@@ -117,7 +117,7 @@ class PickerDragTest {
         val board = boardAboveSheet()
         composeContentTestRule.onNodeWithText(TEST_STRINGS.confirm).performClick()
 
-        assertThat(picked).describedAs("the colour Pick hands back").isNotNull.isNotEqualTo(RED)
+        assertThat(picked).describedAs("the color Pick hands back").isNotNull.isNotEqualTo(RED)
         assertThat(swatch).describedAs("the current swatch's fill").isEqualTo(picked)
         assertThat(board).describedAs("the board above the sheet").contains(picked)
     }
@@ -169,8 +169,8 @@ class PickerDragTest {
 
     /** The [undrawn] parts were composed when the picker opened, so a name that matches
      *  nothing cannot pass for one that stayed still; during the drag none of them composed,
-     *  while the sliders and the board's preview, which draw the colour, did. */
-    private fun assertOnlyColourRecomposed(undrawn: List<String>) {
+     *  while the sliders and the board's preview, which draw the color, did. */
+    private fun assertOnlyColorRecomposed(undrawn: List<String>) {
         assertThat(opened).describedAs("composed when the picker opened").containsAll(undrawn)
         assertThat(composed).contains(SHEET_SLIDERS, SHOWCASE)
             .noneMatch { name -> undrawn.any { name == it || name.startsWith("$it.") } }
@@ -237,14 +237,14 @@ private const val MEASURING_COPY = "controlsHeight"
 /** Composed by the sheet on every drag step, so a trace that holds it recorded the drag. */
 private const val SHEET_SLIDERS = "PickerSliders"
 
-/** Past the board preview's slowest sweep to a new colour, 720ms. */
+/** Past the board preview's slowest sweep to a new color, 720ms. */
 private const val SWEEP_SETTLED_MILLIS = 2_000L
 
-/** The board's colour preview, which reads the colour for the sweep it draws. */
+/** The board's color preview, which reads the color for the sweep it draws. */
 private const val SHOWCASE = "PickerShowcase"
 
-/** What draws no part of the colour, from the picker itself down to its buttons, each matched
- *  as a body and as its lambdas (`PickerBoard`, `PickerBoard.<anonymous>`). The current swatch draws the colour
+/** What draws no part of the color, from the picker itself down to its buttons, each matched
+ *  as a body and as its lambdas (`PickerBoard`, `PickerBoard.<anonymous>`). The current swatch draws the color
  *  but reads it while drawing, so it is not composed again either. Each arrangement wraps the
  *  sliders and joins this list in the test that lays it out. */
 private val UNDRAWN = listOf(

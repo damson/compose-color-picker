@@ -6,14 +6,14 @@
 [![Licence](https://img.shields.io/github/license/damson/compose-color-picker)](LICENSE)
 [![API reference](https://img.shields.io/badge/API-reference-blue)](https://damson.github.io/compose-color-picker/)
 
-A Jetpack Compose colour picker whose pieces are public. Put a hue slider in your own toolbar, or a
+A Jetpack Compose color picker whose pieces are public. Put a hue slider in your own toolbar, or a
 saturation and value field in your own panel. You can also open the whole sheet, which seats itself
 in whatever window it gets: a bottom sheet on a phone, a side sheet on a tablet, one page of a
 foldable, or a popover when there is a mouse.
 
 | A phone, dark | A phone, light | A tablet held sideways |
 |---|---|---|
-| <img src="docs/media/sheet-phone.png" width="220" alt="The picker as a bottom sheet on a phone in dark mode: a saturation and value field, a hue slider, an opacity slider, the current colour beside two recent colours, and Cancel and Pick buttons"> | <img src="docs/media/sheet-phone-light.png" width="220" alt="The same bottom sheet in light mode"> | <img src="docs/media/side-sheet-tablet.png" width="420" alt="The picker as a side sheet on a tablet, with a picture and a stroke drawn in the colour being picked in the space the sheet leaves free"> |
+| <img src="docs/media/sheet-phone.png" width="220" alt="The picker as a bottom sheet on a phone in dark mode: a saturation and value field, a hue slider, an opacity slider, the current color beside two recent colors, and Cancel and Pick buttons"> | <img src="docs/media/sheet-phone-light.png" width="220" alt="The same bottom sheet in light mode"> | <img src="docs/media/side-sheet-tablet.png" width="420" alt="The picker as a side sheet on a tablet, with a picture and a stroke drawn in the color being picked in the space the sheet leaves free"> |
 
 ```kotlin
 // settings.gradle.kts
@@ -31,7 +31,7 @@ dependencies {
 
 ## The pieces in your own layout
 
-Every control takes an `HsvColor` and hands back a new one, so the colour stays in your state:
+Every control takes an `HsvColor` and hands back a new one, so the color stays in your state:
 
 ```kotlin
 var color by remember { mutableStateOf(HsvColor(hue = 210f, saturation = 0.7f, value = 0.9f, alpha = 1f)) }
@@ -71,7 +71,7 @@ if (isPickerOpen) {
 }
 ```
 
-Confirming does not close the sheet: `onColorPick` hands the colour back and the caller closes it,
+Confirming does not close the sheet: `onColorPick` hands the color back and the caller closes it,
 as above. Cancel, a tap outside the sheet and the back gesture all call `onDismissRequest`.
 
 **It composes into your window, not into a `Dialog` window of its own.** A new window takes no
@@ -89,7 +89,7 @@ Where the sheet goes is decided from the window, in this order:
    sheet under the medium width, a dialog under the expanded width, and a side sheet from it.
 
 Pass `showcasePainter` and the space the sheet leaves free shows that picture, and a stroke, in the
-colour being picked.
+color being picked.
 
 ## What it does that a plain picker does not
 
@@ -101,9 +101,9 @@ colour being picked.
 - **Every touch target is 48dp**, the sliders and the recent swatches included, even where what is
   drawn is smaller.
 - **Thumbs stay inside their control.** A thumb at either end of a track is not half clipped.
-- **It does not recompose on every frame of a drag.** Only what draws the colour reads it.
+- **It does not recompose on every frame of a drag.** Only what draws the color reads it.
 
-## Words, colours, shapes and sizes
+## Words, colors, shapes and sizes
 
 `ColorPickerStrings` carries every word the picker shows or announces, and it has no defaults on
 purpose: a fallback in one language is what a host forgets to replace. Fill it from your own
@@ -112,7 +112,7 @@ resources, so it is translated along with the rest of your app.
 `ColorPickerDefaults.colors()`, `shapes()` and `dimensions()` follow Material 3's defaults idiom.
 The thumb ring defaults to white around a black core, which stays legible on the field's white
 corner and on the opacity track's transparent end; pass a pair that contrasts with your own sheet if
-you change its colour. `finePointerDimensions()` sizes the popover, for a pointer more precise than
+you change its color. `finePointerDimensions()` sizes the popover, for a pointer more precise than
 a finger.
 
 ## Supported
@@ -122,7 +122,7 @@ a finger.
   is built with declares 37 as its minimum.
 - **Kotlin 2.3.0 or later in the consuming build.** It is built with Kotlin 2.4, whose metadata a
   2.2 compiler cannot read.
-- The host supplies a `MaterialTheme`: the sheet's surface, title and buttons take their colours and
+- The host supplies a `MaterialTheme`: the sheet's surface, title and buttons take their colors and
   type from it.
 
 ## Testing approach

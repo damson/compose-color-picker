@@ -103,20 +103,20 @@ internal fun PickerColumn(
 }
 
 /**
- * The square colour field area that picks saturation across and value down, for the hue
+ * The square color field area that picks saturation across and value down, for the hue
  * [hsvColor] already carries. It fills whatever [modifier] gives it; nothing here
  * makes it square.
  *
- * @param hsvColor the colour the thumb is placed for. Only its hue is drawn.
- * @param onColorChange the same colour with a new saturation and value, on every
+ * @param hsvColor the color the thumb is placed for. Only its hue is drawn.
+ * @param onColorChange the same color with a new saturation and value, on every
  *   tap and on every step of a drag.
  * @param colors what the thumb is painted.
- * @param shape the colour field area is clipped to. The thumb is inset by its own radius
+ * @param shape the color field area is clipped to. The thumb is inset by its own radius
  *   so that the clip cannot cut it in half at either end; the shape decides
  *   only how round the corner doing the cutting is.
  * @param dimensions the thumb is sized from.
  * @param colorPickerStrings the words for the steps a screen reader or a switch takes
- *   across the colour field area in place of a drag.
+ *   across the color field area in place of a drag.
  */
 @Composable
 fun SaturationValueArea(
@@ -134,7 +134,7 @@ fun SaturationValueArea(
     var areaSize by remember { mutableStateOf(Size.Zero) }
 
     // Read through state, never captured: the pointer coroutines outlive every
-    // recomposition, and a drag applied to the colour they were born with
+    // recomposition, and a drag applied to the color they were born with
     // silently discards whatever the other controls picked since.
     val currentHsvColor by rememberUpdatedState(hsvColor)
     val currentOnChange by rememberUpdatedState(onColorChange)
@@ -188,8 +188,8 @@ fun SaturationValueArea(
  * The full circle of hues, left to right, at full saturation and value whatever
  * [hsvColor] holds for those.
  *
- * @param hsvColor the colour whose hue the thumb is placed for.
- * @param onColorChange the same colour with a new hue, in degrees `0f..360f`.
+ * @param hsvColor the color whose hue the thumb is placed for.
+ * @param onColorChange the same color with a new hue, in degrees `0f..360f`.
  * @param colors what the thumb is painted.
  * @param shape the track is clipped to.
  * @param dimensions the track's height comes from.
@@ -215,13 +215,13 @@ fun HueSlider(
 }
 
 /**
- * Transparent to fully opaque, left to right, in the colour [hsvColor] already is.
+ * Transparent to fully opaque, left to right, in the color [hsvColor] already is.
  *
  * Drawn over nothing, so a translucent thumb position reads against whatever is
  * behind the slider rather than against a checkerboard.
  *
- * @param hsvColor the colour whose alpha the thumb is placed for.
- * @param onColorChange the same colour with a new alpha, `0f..1f`.
+ * @param hsvColor the color whose alpha the thumb is placed for.
+ * @param onColorChange the same color with a new alpha, `0f..1f`.
  * @param colors what the thumb is painted.
  * @param shape the track is clipped to.
  * @param dimensions the track's height comes from.
@@ -333,7 +333,7 @@ fun GradientSlider(
 
 /**
  * Saturation and value as four steps, since a screen reader or a switch cannot
- * drag across the colour field area. Read through [color] at the moment of the step, so a
+ * drag across the color field area. Read through [color] at the moment of the step, so a
  * step taken after another control moved keeps what that control picked.
  */
 private fun Modifier.shadeSteps(
@@ -361,7 +361,7 @@ private fun Modifier.shadeSteps(
 }
 
 /** A twentieth, the step a screen reader's own gesture moves a slider by, so the
- *  colour field area answers as finely as the hue and opacity sliders beside it. */
+ *  color field area answers as finely as the hue and opacity sliders beside it. */
 private const val SHADE_STEP = 0.05f
 
 private val HUES_BRUSH = Brush.horizontalGradient(

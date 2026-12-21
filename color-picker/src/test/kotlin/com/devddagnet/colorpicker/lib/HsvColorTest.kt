@@ -7,7 +7,7 @@ import org.junit.Test
 class HsvColorTest {
 
     @Test
-    fun `Should decompose a primary colour into its hue`() {
+    fun `Should decompose a primary color into its hue`() {
         assertThat(RED.toHsvColor().hue).isCloseTo(0f, TOLERANCE)
         assertThat(GREEN.toHsvColor().hue).isCloseTo(120f, TOLERANCE)
         assertThat(BLUE.toHsvColor().hue).isCloseTo(240f, TOLERANCE)
@@ -48,9 +48,9 @@ class HsvColorTest {
     }
 
     @Test
-    fun `Should round-trip every sector back to the colour it came from`() {
-        // One colour at the start of each 60-degree sector, the hues toArgb's branch table
-        // switches on, then the colours with no hue and one with no alpha.
+    fun `Should round-trip every sector back to the color it came from`() {
+        // One color at the start of each 60-degree sector, the hues toArgb's branch table
+        // switches on, then the colors with no hue and one with no alpha.
         listOf(RED, YELLOW, GREEN, CYAN, BLUE, MAGENTA, GREY, BLACK, WHITE, TRANSPARENT_RED)
             .forEach { original ->
                 assertThat(original.toHsvColor().toArgb())
@@ -59,7 +59,7 @@ class HsvColorTest {
             }
     }
 
-    /** At a sector's edge its two neighbours give the same colour; only mid-sector does a hue
+    /** At a sector's edge its two neighbours give the same color; only mid-sector does a hue
      *  read the wrong entry of toArgb's table. */
     @Test
     fun `Should pack a hue in the middle of each sector`() {
@@ -78,7 +78,7 @@ class HsvColorTest {
     }
 
     @Test
-    fun `Should round-trip an arbitrary colour`() {
+    fun `Should round-trip an arbitrary color`() {
         val original = 0xFF3A7BD5.toInt()
 
         assertThat(original.toHsvColor().toArgb()).isEqualTo(original)

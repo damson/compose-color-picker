@@ -22,6 +22,7 @@ call is a no-op and the test passes against an empty image.
 `./gradlew formatKotlin` fixes most of what ktlint reports; detekt findings want a hand edit. The
 rules are in `.editorconfig` and `config/detekt/detekt.yml`. The optional pre-commit hook and its
 traps: [`docs/kotlin-style.md`](docs/kotlin-style.md).
+US spelling everywhere (`color`), except the sample's `values-en-rGB` strings.
 
 ## What each file answers
 
@@ -34,8 +35,8 @@ Paths are under `color-picker/src/main/kotlin/com/devddagnet/colorpicker/lib/`.
 | `PickerFrame.kt` | Which container the sheet takes for a window and a fold, and where it sits |
 | `PickerLayout.kt` | Whether the field goes beside the controls or above them, by measuring both |
 | `PickerParts.kt` | The sheet's title, sliders, swatches and buttons, and how the swatches share a line |
-| `ColorShowcase.kt` | The picture and stroke drawn in the picked colour beside the sheet |
-| `HsvColor.kt` | The colour type, and conversion to and from packed ARGB |
+| `ColorShowcase.kt` | The picture and stroke drawn in the picked color beside the sheet |
+| `HsvColor.kt` | The color type, and conversion to and from packed ARGB |
 | `ThumbTrack.kt` | Where a thumb sits for a value and which value a touch means |
 | `FinePointer.kt` | Whether a mouse or trackpad is attached |
 | `ColorPickerDefaults.kt`, `ColorPickerStrings.kt` | What a host can change |

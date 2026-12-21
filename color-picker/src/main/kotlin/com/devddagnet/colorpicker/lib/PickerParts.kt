@@ -49,9 +49,9 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 
 /** Everything a sheet arrangement places, in the one order it always comes in:
- *  title, colour field area, sliders, then the swatches and the buttons. */
+ *  title, color field area, sliders, then the swatches and the buttons. */
 internal data class PickerParts(
-    /** Read only where the colour is drawn, so a drag recomposes those controls alone. */
+    /** Read only where the color is drawn, so a drag recomposes those controls alone. */
     val color: () -> HsvColor,
     val onColorChange: (HsvColor) -> Unit,
     val isAlphaAdjustable: Boolean,
@@ -65,7 +65,7 @@ internal data class PickerParts(
     val isFooterOneLine: Boolean = false,
 )
 
-/** The controls in one column under the title, the colour field area as large a square as
+/** The controls in one column under the title, the color field area as large a square as
  *  the height leaves once the rest has measured. */
 @Composable
 internal fun Stacked(pickerParts: PickerParts, heightBudgetDp: Dp, modifier: Modifier) =
@@ -83,7 +83,7 @@ internal fun Stacked(pickerParts: PickerParts, heightBudgetDp: Dp, modifier: Mod
     }
 
 /**
- * The colour field area at the start, as tall as the window leaves it, and the same controls
+ * The color field area at the start, as tall as the window leaves it, and the same controls
  * in the same order beside it, for a window where that leaves a larger area than stacking.
  */
 @Composable
@@ -121,7 +121,7 @@ internal fun PickerTitle(pickerParts: PickerParts) = Text(
     // The full width, so it starts at the sheet's edge where a column centres it.
     modifier = Modifier
         .fillMaxWidth()
-        // Read first, though beside the colour field area it comes after it.
+        // Read first, though beside the color field area it comes after it.
         .semantics { traversalIndex = -1f }
         .padding(bottom = pickerParts.dimensions.betweenControls),
 )
@@ -170,10 +170,10 @@ internal fun PickerSliders(pickerParts: PickerParts, firstGapDp: Dp) = with(pick
 
 /**
  * The swatches beside the buttons, a touch target clear of them, showing as many as that
- * line holds. Where it holds fewer than the colour being mixed and [RECENTS_BESIDE] recents,
+ * line holds. Where it holds fewer than the color being mixed and [RECENTS_BESIDE] recents,
  * they take a line of their own above the buttons instead, unless
  * [PickerParts.isFooterOneLine] says the height has no room for that line: then they keep
- * to the buttons' line down to the colour being mixed alone.
+ * to the buttons' line down to the color being mixed alone.
  */
 @Composable
 internal fun PickerFooter(pickerParts: PickerParts) = with(pickerParts) {
@@ -189,7 +189,7 @@ internal fun PickerFooter(pickerParts: PickerParts) = with(pickerParts) {
     }
 }
 
-/** How wide the colour being mixed and [recents] recents stand side by side: a recent is a
+/** How wide the color being mixed and [recents] recents stand side by side: a recent is a
  *  touch target across, or its swatch where that is larger. */
 private fun ColorPickerDimensions.swatchesWidth(recents: Int): Dp =
     touchTarget + (gapAround(recentSwatch) + maxOf(touchTarget, recentSwatch)) * recents
@@ -204,7 +204,7 @@ private fun PickerButtons(pickerParts: PickerParts) = with(pickerParts) {
     }
 }
 
-/** The colour being mixed, ringed, then the recents, on one line: the ones past its end
+/** The color being mixed, ringed, then the recents, on one line: the ones past its end
  *  are left out rather than squeezing the buttons. */
 @Composable
 private fun PickerSwatches(pickerParts: PickerParts) = with(pickerParts) {
@@ -222,7 +222,7 @@ private fun PickerSwatches(pickerParts: PickerParts) = with(pickerParts) {
     }
 }
 
-/** The colour being mixed, with a ring a gap away that says which swatch is the answer. */
+/** The color being mixed, with a ring a gap away that says which swatch is the answer. */
 @Composable
 private fun CurrentSwatch(pickerParts: PickerParts) = with(pickerParts) {
     Box(
@@ -249,7 +249,7 @@ private fun CurrentSwatch(pickerParts: PickerParts) = with(pickerParts) {
             modifier = Modifier
                 .size(dimensions.swatch)
                 .clip(shapes.control)
-                // Drawn, not composed in: the colour changes every frame of a drag.
+                // Drawn, not composed in: the color changes every frame of a drag.
                 .drawBehind { drawRect(color().toComposeColor()) },
         )
     }
@@ -328,7 +328,7 @@ internal fun SwatchesBesideButtons(
     }
 }
 
-/** All four components, not packed ARGB: a colour with no saturation has no
+/** All four components, not packed ARGB: a color with no saturation has no
  *  hue in ARGB, so a grey being mixed would come back with its hue gone. */
 internal val HsvColorSaver = listSaver<HsvColor, Float>(
     save = { listOf(it.hue, it.saturation, it.value, it.alpha) },
@@ -336,7 +336,7 @@ internal val HsvColorSaver = listSaver<HsvColor, Float>(
 )
 
 /**
- * A colour picked before, offered again. The tap and the click action a screen
+ * A color picked before, offered again. The tap and the click action a screen
  * reader or a switch performs pick it alike.
  */
 @Composable

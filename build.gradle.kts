@@ -115,7 +115,7 @@ kover {
             }
 
             verify {
-                rule("The colour maths and the track geometry are covered completely") {
+                rule("The color maths and the track geometry are covered completely") {
                     // `HsvColor` and `ThumbTrack` are plain arithmetic on values they are handed, so
                     // nothing in it needs a window to test. An inline stdlib call
                     // brings its own branches into the count; when one does, the

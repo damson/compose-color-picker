@@ -33,6 +33,11 @@ ktlint and detekt run inside `check`, and the command above fixes most of what k
 [`docs/kotlin-style.md`](docs/kotlin-style.md) says where the rules live, which brace rules review
 enforces, and how to install an optional pre-commit hook that checks what you stage.
 
+Everything is written in US English, `color` included: code, KDoc, docs and the strings the
+previews and tests use. The one exception is the sample app's British copy, which overrides the
+strings that differ in `sample/src/main/res/values-en-rGB/strings.xml`; a new string spelled
+differently in the UK gets its line there too.
+
 ## Branches and pull requests
 
 **One long-lived branch, `main`.** Cut a short-lived branch from it, open a pull
@@ -83,9 +88,9 @@ extends it cannot leave it out.
 
 ## Scope
 
-A colour picker whose pieces work on their own: the field, the sliders, the track geometry, the colour
-type, and a sheet that seats them in whatever window it gets. Colour maths that a picker needs
-(harmonies, contrast against a background) belongs here; a general colour-science library does not.
+A color picker whose pieces work on their own: the field, the sliders, the track geometry, the color
+type, and a sheet that seats them in whatever window it gets. Color maths that a picker needs
+(harmonies, contrast against a background) belongs here; a general color-science library does not.
 
 ## Cutting a release
 

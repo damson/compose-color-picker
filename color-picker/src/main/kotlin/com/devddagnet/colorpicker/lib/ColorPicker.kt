@@ -56,22 +56,22 @@ import androidx.compose.ui.unit.DpSize
  * popover at the window's bottom start instead, over a lighter scrim, sized by
  * [finePointerDimensions].
  *
- * @param initialColor the colour to open on, packed as ARGB. Changing it
+ * @param initialColor the color to open on, packed as ARGB. Changing it
  *   restarts the picker on the new value and discards anything picked since.
- * @param onColorPick the chosen colour, packed as ARGB, when the confirm
+ * @param onColorPick the chosen color, packed as ARGB, when the confirm
  *   button is pressed. This does not dismiss the picker: the caller does.
  * @param onDismissRequest called for the cancel button, a tap on the scrim and the
  *   back gesture alike.
  * @param recentColors offered beside the swatch, newest first, packed as ARGB.
  *   At most [ColorPickerDimensions.recentsShown] are shown, fewer where their line holds fewer.
  * @param isAlphaAdjustable whether the opacity slider is offered. Without it, the
- *   colour keeps the opacity it opened on, or the one a recent swatch carries.
+ *   color keeps the opacity it opened on, or the one a recent swatch carries.
  * @param colorPickerStrings every word shown or announced, from the host's own resources.
  * @param colors what the thumbs and the scrim are painted.
  * @param shapes how the sheet and the controls are rounded.
  * @param dimensions how the sheet and the controls are sized.
  * @param finePointerDimensions how the popover and its controls are sized.
- * @param showcasePainter a picture shown in the colour being picked, in the widest
+ * @param showcasePainter a picture shown in the color being picked, in the widest
  *   strip of the window the sheet leaves free. None shows nothing there.
  */
 @Composable
@@ -209,7 +209,7 @@ internal fun ColorPickerDialog(
 /**
  * The board the sheet sits on, inside the margin a tap dismisses through, with the
  * showcase in what the sheet leaves of it. No scroll behind the sheet, deliberately:
- * a scrollable sheet contests the vertical drags that do the picking, so the colour
+ * a scrollable sheet contests the vertical drags that do the picking, so the color
  * field area shrinks to fit instead, down to a bare touch target if it must.
  */
 @Composable
@@ -261,7 +261,7 @@ private fun PickerBoard(
     }
 }
 
-/** The showcase in the colour being picked, read from [color] here so that a new colour
+/** The showcase in the color being picked, read from [color] here so that a new color
  *  recomposes this and not the board around it. */
 @Composable
 private fun PickerShowcase(
@@ -313,7 +313,7 @@ private fun Modifier.pickerSheet(
         .padding(pickerFrame.sheetPadding(dimensions.sheetPadding))
 }
 
-internal const val PICKER_PREVIEW_GROUP = "Colour picker"
+internal const val PICKER_PREVIEW_GROUP = "Color picker"
 
 /** Material's own scheme, dark or light with the system: the picker brings no theme, its host does. */
 @Composable
@@ -322,7 +322,7 @@ internal fun PreviewTheme(content: @Composable () -> Unit) = MaterialTheme(
     content = content,
 )
 
-/** The phone's sheet, from the bottom edge, with two recent colours beside the swatch. */
+/** The phone's sheet, from the bottom edge, with two recent colors beside the swatch. */
 @Preview(name = "The sheet on a phone", group = PICKER_PREVIEW_GROUP, widthDp = 411, heightDp = 891)
 @Composable
 internal fun ColorPickerSheetPreview() = PreviewTheme {
@@ -353,7 +353,7 @@ internal fun ColorPickerDialogPreview() = PreviewTheme {
     )
 }
 
-/** Not captured: `colour-picker-showcase` pins this window already. */
+/** Not captured: `color-picker-showcase` pins this window already. */
 @Preview(
     name = "A side sheet, a tablet held sideways",
     group = PICKER_PREVIEW_GROUP,
@@ -371,9 +371,9 @@ internal fun ColorPickerSideSheetPreview() = PreviewTheme {
     )
 }
 
-/** Not captured: `colour-picker-showcase-stroke` pins this window already. */
+/** Not captured: `color-picker-showcase-stroke` pins this window already. */
 @Preview(
-    name = "The colour field area beside the controls",
+    name = "The color field area beside the controls",
     group = PICKER_PREVIEW_GROUP,
     widthDp = 891,
     heightDp = 411,
@@ -419,13 +419,13 @@ internal const val PREVIEW_RECENT_TEAL = 0xFF17A2B8.toInt()
 internal const val PREVIEW_RECENT_PLUM = 0xFF8E4585.toInt()
 
 internal val PREVIEW_STRINGS = ColorPickerStrings(
-    title = "Pick a colour",
+    title = "Pick a color",
     colorFieldArea = "Saturation and brightness",
     hue = "Hue",
     opacity = "Opacity",
-    selected = "Current colour",
-    recent = "Recent colour",
-    useRecent = "Use this colour",
+    selected = "Current color",
+    recent = "Recent color",
+    useRecent = "Use this color",
     moreSaturated = "More saturated",
     lessSaturated = "Less saturated",
     lighter = "Lighter",

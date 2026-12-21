@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- British English: only the strings whose spelling differs from values/strings.xml. -->
+<resources>
+    <string name="app_name">Colour picker sample</string>
+
+    <string name="picker_title">Pick a colour</string>
+    <string name="picker_selected">Current colour</string>
+    <string name="picker_recent">Recent colour</string>
+    <string name="picker_use_recent">Use this colour</string>
+</resources>
