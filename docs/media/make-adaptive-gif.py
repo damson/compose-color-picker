@@ -5,8 +5,8 @@ Run from the repository root with Pillow 10.1 or later, after recording the gold
     python3 docs/media/make-adaptive-gif.py
 
 The goldens are the six containers the picker chooses, each in light and dark, recorded at
-mdpi by ColorPickerScreenshotTest. Each window is scaled to fit the same canvas, light then
-dark, under a caption naming the window and the container the picker chose for it.
+mdpi by the tests in ColorPickerScreenshotTest.kt. Each window is scaled to fit the same
+canvas, light then dark, under a caption naming the window and the container it got.
 """
 
 from pathlib import Path
@@ -46,7 +46,7 @@ MODES = {
 def window(prefix: str, mode: str) -> Image.Image:
     path = GOLDENS / f"color-picker-{prefix}-{mode}.png"
     if not path.exists():
-        raise SystemExit(f"{path} is missing: ColorPickerScreenshotTest records it.")
+        raise SystemExit(f"{path} is missing: the tests in ColorPickerScreenshotTest.kt record it.")
     image = Image.open(path).convert("RGB")
     if prefix == "5-fold-page":
         draw = ImageDraw.Draw(image)
