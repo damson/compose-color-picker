@@ -1,6 +1,7 @@
 package com.devddagnet.colorpicker.lib
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -23,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,6 +32,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
@@ -322,10 +325,25 @@ internal fun PreviewTheme(content: @Composable () -> Unit) = MaterialTheme(
     content = content,
 )
 
-/** [PreviewTheme] over the theme's background, standing in for the host's screen behind the scrim. */
+/** The host's screen behind the scrim in [PreviewWindow]: the theme's background when null.
+ *  The screenshot tests provide a photograph, which stays in the tests' resources rather than
+ *  in the library every consumer ships. */
+internal val LocalPreviewBackdrop = staticCompositionLocalOf<Painter?> { null }
+
+/** [PreviewTheme] over [LocalPreviewBackdrop], standing in for the host's screen behind the scrim. */
 @Composable
 internal fun PreviewWindow(content: @Composable () -> Unit) = PreviewTheme {
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+    val backdrop = LocalPreviewBackdrop.current
+    if (backdrop == null) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+    } else {
+        Image(
+            backdrop,
+            contentDescription = null,
+            Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+        )
+    }
     content()
 }
 
@@ -418,7 +436,7 @@ internal fun ColorPickerShortSwatchLinePreview() = PreviewWindow {
     )
 }
 
-internal val PREVIEW_HSV_COLOR = HsvColor(hue = 210f, saturation = 0.7f, value = 0.9f, alpha = 1f)
+internal val PREVIEW_HSV_COLOR = HsvColor(hue = 50f, saturation = 0.85f, value = 1f, alpha = 1f)
 
 internal const val PREVIEW_RECENT_TEAL = 0xFF17A2B8.toInt()
 
