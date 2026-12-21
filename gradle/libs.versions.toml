@@ -1,7 +1,8 @@
 [versions]
-# Two versions are held back, Kotlin and the Compose BOM. A version held back says
-# why on its own line, so the next person raising it knows what they are taking on,
-# and has the matching `ignore` in .github/dependabot.yml so it stops arriving weekly.
+# Three versions are held back: Kotlin, the Compose BOM and core-ktx. A version held
+# back says why on its own line, so the next person raising it knows what they are
+# taking on, and has the matching `ignore` in .github/dependabot.yml so it stops
+# arriving weekly.
 agp = "9.5.0"
 # Not 2.5 yet: Kotlin 2.5 makes reading the Kotlin Android source-set collection a
 # build error (KT-74451), and detekt 2.0.0-alpha.8 still reads it to register its
@@ -22,6 +23,8 @@ activity = "1.13.0"
 # the picker draws beside its sheet. Not higher yet: 2026.12.00 brings Compose 1.13,
 # which requires compileSdk 37.1, and so would every app using this library.
 composeBom = "2026.09.00"
+# Not 1.20 yet: it declares minSdk 24, and this library promises 23, Compose's own
+# floor. Raise it together with minSdk, if that promise is dropped.
 coreKtx = "1.18.0"
 # Not in the Compose BOM. Reads the fold the picker keeps its sheet off, through
 # androidx.window.
