@@ -353,7 +353,7 @@ internal fun PreviewWindow(content: @Composable () -> Unit) = PreviewTheme {
 internal fun ColorPickerSheetPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
-        recentColors = listOf(PREVIEW_RECENT_ORANGE, PREVIEW_RECENT_PLUM),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,
@@ -370,7 +370,7 @@ internal fun ColorPickerSheetPreview() = PreviewWindow {
 internal fun ColorPickerDialogPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
-        recentColors = listOf(PREVIEW_RECENT_ORANGE, PREVIEW_RECENT_PLUM),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,
@@ -388,7 +388,7 @@ internal fun ColorPickerDialogPreview() = PreviewWindow {
 internal fun ColorPickerSideSheetPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
-        recentColors = listOf(PREVIEW_RECENT_ORANGE, PREVIEW_RECENT_PLUM),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,
@@ -406,7 +406,7 @@ internal fun ColorPickerSideSheetPreview() = PreviewWindow {
 internal fun ColorPickerShortWindowPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
-        recentColors = listOf(PREVIEW_RECENT_ORANGE, PREVIEW_RECENT_PLUM),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,
@@ -425,9 +425,9 @@ internal fun ColorPickerShortSwatchLinePreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(
-            PREVIEW_RECENT_ORANGE,
+            PREVIEW_RECENT_CORAL,
             PREVIEW_RECENT_PLUM,
-            PREVIEW_RECENT_ORANGE,
+            PREVIEW_RECENT_CORAL,
             PREVIEW_RECENT_PLUM,
         ),
         onColorPick = {},
@@ -438,7 +438,7 @@ internal fun ColorPickerShortSwatchLinePreview() = PreviewWindow {
 
 internal val PREVIEW_HSV_COLOR = HsvColor(hue = 186f, saturation = 0.85f, value = 0.95f, alpha = 1f)
 
-internal const val PREVIEW_RECENT_ORANGE = 0xFFFF8519.toInt()
+internal const val PREVIEW_RECENT_CORAL = 0xFFFF6047.toInt()
 
 internal const val PREVIEW_RECENT_PLUM = 0xFF8E4585.toInt()
 
