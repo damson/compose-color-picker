@@ -38,6 +38,12 @@ updates:
       kotlin:
         patterns:
           - org.jetbrains.kotlin.*
+    # Held back in gradle/libs.versions.toml, which says why on each line.
+    ignore:
+      - dependency-name: androidx.compose:compose-bom
+        versions: [">= 2026.12.00"]
+      - dependency-name: org.jetbrains.kotlin.*
+        versions: [">= 2.5.0"]
   # Pinned by commit SHA here, every one of them, so a pin cannot move unless
   # something opens a pull request to move it. Dependabot rewrites the trailing
   # `# vX.Y.Z` comment along with the SHA.
