@@ -1,10 +1,13 @@
 """Stitch the README's animation, docs/media/adaptive.gif, from frames the tests render.
 
-Run from the repository root, on JDK 21, with Pillow installed:
+Run from the repository root, on JDK 21, with Pillow 10.1 or later installed:
 
     ./gradlew :color-picker:testDebugUnitTest --tests '*ReadmeMediaCapture*' \
-        -Pcolorpicker.readmeMedia=true
+        -Pcolorpicker.readmeMedia=true --rerun
     python3 docs/media/make-adaptive-gif.py
+
+`--rerun` because the frames are not a declared output of the test task: without it, a
+task Gradle reads as up to date, or restores from the build cache, writes no frames.
 
 ReadmeMediaCapture writes one PNG per container and mode to color-picker/build/readme-media.
 Each window is scaled to fit the same canvas, light then dark, under a caption naming the

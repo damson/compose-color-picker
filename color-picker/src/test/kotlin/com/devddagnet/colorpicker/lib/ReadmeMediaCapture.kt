@@ -45,7 +45,7 @@ class ReadmeMediaCapture {
 
     @Before
     fun onlyWhenAsked() {
-        assumeTrue(System.getProperty(READ_ME_MEDIA_PROPERTY).toBoolean())
+        assumeTrue(System.getProperty(README_MEDIA_PROPERTY).toBoolean())
     }
 
     @Test
@@ -118,7 +118,7 @@ class ReadmeMediaCapture {
     }
 }
 
-private const val READ_ME_MEDIA_PROPERTY = "colorpicker.readmeMedia"
+private const val README_MEDIA_PROPERTY = "colorpicker.readmeMedia"
 
 /** Relative to the module, which is the test's working directory. */
 private const val FRAMES_DIRECTORY = "build/readme-media"
