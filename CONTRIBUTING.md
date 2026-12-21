@@ -74,9 +74,9 @@ GitHub applies the default without offering a choice:
 - **`./gradlew apiDump` run and the result committed** if you changed the public API. `apiCheck`
   fails the build otherwise, which is the point: an accidental break should cost us a red build
   rather than costing a consumer a broken one.
-- **The README's animation rendered again** if what the sheet draws moved. Nothing fails when it
-  goes stale, so it is on you: the two commands are at the top of
-  [`docs/media/make-adaptive-gif.py`](docs/media/make-adaptive-gif.py).
+- **The README's animation stitched again** whenever the goldens are recorded again:
+  `python3 docs/media/make-adaptive-gif.py`. The gallery shows the goldens themselves, but the
+  animation is a copy, and nothing fails when it goes stale.
 
 ## Testing windows you do not have
 

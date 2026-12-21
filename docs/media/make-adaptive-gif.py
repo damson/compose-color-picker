@@ -1,24 +1,19 @@
-"""Stitch the README's animation, docs/media/adaptive.gif, from frames the tests render.
+"""Stitch the README's animation, docs/media/adaptive.gif, from the screenshot goldens.
 
-Run from the repository root, on JDK 21, with Pillow 10.1 or later installed:
+Run from the repository root with Pillow 10.1 or later, after recording the goldens again:
 
-    ./gradlew :color-picker:testDebugUnitTest --tests '*ReadmeMediaCapture*' \
-        -Pcolorpicker.readmeMedia=true --rerun
     python3 docs/media/make-adaptive-gif.py
 
-`--rerun` because the frames are not a declared output of the test task: without it, a
-task Gradle reads as up to date, or restores from the build cache, writes no frames.
-
-ReadmeMediaCapture writes one PNG per container and mode to color-picker/build/readme-media.
-Each window is scaled to fit the same canvas, light then dark, under a caption naming the
-window and the container the picker chose for it.
+The goldens are the six containers the picker chooses, each in light and dark, recorded at
+mdpi by ColorPickerScreenshotTest. Each window is scaled to fit the same canvas, light then
+dark, under a caption naming the window and the container the picker chose for it.
 """
 
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-FRAMES = Path("color-picker/build/readme-media")
+GOLDENS = Path("color-picker/src/test/screenshots")
 OUTPUT = Path("docs/media/adaptive.gif")
 
 CANVAS = (960, 600)
@@ -39,7 +34,7 @@ LAYOUTS = [
     ("6-popover", "Mouse or trackpad: a popover"),
 ]
 
-# The hinge in 5-fold-page, in pixels at mdpi, as ReadmeMediaCapture places it.
+# The hinge in 5-fold-page, in pixels at mdpi, where ColorPickerFoldPagePreview places it.
 FOLD_X = (336, 340)
 
 MODES = {
@@ -49,9 +44,9 @@ MODES = {
 
 
 def window(prefix: str, mode: str) -> Image.Image:
-    path = FRAMES / f"{prefix}-{mode}.png"
+    path = GOLDENS / f"color-picker-{prefix}-{mode}.png"
     if not path.exists():
-        raise SystemExit(f"{path} is missing: run the capture first, as this file's docstring says.")
+        raise SystemExit(f"{path} is missing: ColorPickerScreenshotTest records it.")
     image = Image.open(path).convert("RGB")
     if prefix == "5-fold-page":
         draw = ImageDraw.Draw(image)

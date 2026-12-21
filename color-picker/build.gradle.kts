@@ -49,12 +49,6 @@ android {
                 // perhaps JRE has changed?", which names neither the module nor
                 // the flag.
                 it.jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED")
-                // ReadmeMediaCapture renders the README's frames only when this is
-                // true: the command in docs/media/make-adaptive-gif.py sets it.
-                it.systemProperty(
-                    "colorpicker.readmeMedia",
-                    providers.gradleProperty("colorpicker.readmeMedia").getOrElse("false"),
-                )
             }
         }
     }
@@ -110,7 +104,7 @@ kover {
     reports {
         filters {
             excludes {
-                // Previews are a design aid run by the IDE; the four the goldens
+                // Previews are a design aid run by the IDE; the six the goldens
                 // capture are proven by the screenshot check, not by this count.
                 annotatedBy("androidx.compose.ui.tooling.preview.Preview")
             }

@@ -322,10 +322,17 @@ internal fun PreviewTheme(content: @Composable () -> Unit) = MaterialTheme(
     content = content,
 )
 
+/** [PreviewTheme] over the theme's background, standing in for the host's screen behind the scrim. */
+@Composable
+internal fun PreviewWindow(content: @Composable () -> Unit) = PreviewTheme {
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+    content()
+}
+
 /** The phone's sheet, from the bottom edge, with two recent colors beside the swatch. */
 @Preview(name = "The sheet on a phone", group = PICKER_PREVIEW_GROUP, widthDp = 411, heightDp = 891)
 @Composable
-internal fun ColorPickerSheetPreview() = PreviewTheme {
+internal fun ColorPickerSheetPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
@@ -335,7 +342,6 @@ internal fun ColorPickerSheetPreview() = PreviewTheme {
     )
 }
 
-/** Not captured: the dialog test in `ColorPickerDialogTest` holds it clear of every edge. */
 @Preview(
     name = "A dialog, half a tablet held upright",
     group = PICKER_PREVIEW_GROUP,
@@ -343,7 +349,7 @@ internal fun ColorPickerSheetPreview() = PreviewTheme {
     heightDp = 800,
 )
 @Composable
-internal fun ColorPickerDialogPreview() = PreviewTheme {
+internal fun ColorPickerDialogPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
@@ -353,7 +359,7 @@ internal fun ColorPickerDialogPreview() = PreviewTheme {
     )
 }
 
-/** Not captured: `color-picker-showcase` pins this window already. */
+/** Not captured: `color-picker-4-side-sheet` pins this window already. */
 @Preview(
     name = "A side sheet, a tablet held sideways",
     group = PICKER_PREVIEW_GROUP,
@@ -361,7 +367,7 @@ internal fun ColorPickerDialogPreview() = PreviewTheme {
     heightDp = 800,
 )
 @Composable
-internal fun ColorPickerSideSheetPreview() = PreviewTheme {
+internal fun ColorPickerSideSheetPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
@@ -371,7 +377,7 @@ internal fun ColorPickerSideSheetPreview() = PreviewTheme {
     )
 }
 
-/** Not captured: `color-picker-showcase-stroke` pins this window already. */
+/** Not captured: `color-picker-2-end-sheet` pins this window already. */
 @Preview(
     name = "The color field area beside the controls",
     group = PICKER_PREVIEW_GROUP,
@@ -379,7 +385,7 @@ internal fun ColorPickerSideSheetPreview() = PreviewTheme {
     heightDp = 411,
 )
 @Composable
-internal fun ColorPickerShortWindowPreview() = PreviewTheme {
+internal fun ColorPickerShortWindowPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
@@ -397,7 +403,7 @@ internal fun ColorPickerShortWindowPreview() = PreviewTheme {
     heightDp = 240,
 )
 @Composable
-internal fun ColorPickerShortSwatchLinePreview() = PreviewTheme {
+internal fun ColorPickerShortSwatchLinePreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(

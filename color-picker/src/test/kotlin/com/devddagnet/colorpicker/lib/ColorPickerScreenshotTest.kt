@@ -9,39 +9,48 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Captures the `@Preview` functions rather than rebuilding the picker, so a
- * preview cannot go stale without a golden changing with it.
+ * preview cannot go stale without a golden changing with it. One per container
+ * the picker chooses, each in both modes, and together they are the gallery in
+ * `docs/gallery.md` and the frames of the README's animation.
  *
- * The whole sheet, scrim and all, in both modes: it composes into the host
- * window, so `onRoot` sees it, and every control is in it. Its color beside the
- * sheet, in [ColorPickerScreenshotTest], is taken by night only: the tint is
- * the picked color in either mode.
+ * At mdpi, so a pixel is a dp and the images keep the windows' proportions to
+ * each other. The whole window, scrim and all: the sheet composes into the host
+ * window, so `onRoot` sees it.
  *
  * `@GraphicsMode(NATIVE)` is required, or every `Canvas` call is a no-op and
  * every image records blank.
  */
-@Config(qualifiers = DEVICE)
 abstract class ColorPickerScreenshots : GoldenScreenshots() {
 
     @Test
-    fun `the whole sheet in the window`() =
-        capture("color-picker-sheet") { ColorPickerSheetPreview() }
-}
+    @Config(qualifiers = "+w411dp-h891dp-port-mdpi")
+    fun `a bottom sheet on a phone`() =
+        capture("color-picker-1-bottom-sheet") { ColorPickerSheetPreview() }
 
-@RunWith(RobolectricTestRunner::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(qualifiers = "+night")
-class ColorPickerScreenshotTest : ColorPickerScreenshots() {
-    override val suffix = ""
+    @Test
+    @Config(qualifiers = "+w891dp-h411dp-land-mdpi")
+    fun `an end sheet on a phone held sideways, its color as a stroke beside it`() =
+        capture("color-picker-2-end-sheet") { ColorPickerShowcaseStrokePreview() }
+
+    @Test
+    @Config(qualifiers = "+w640dp-h800dp-port-mdpi")
+    fun `a dialog on a small tablet`() =
+        capture("color-picker-3-dialog") { ColorPickerDialogPreview() }
 
     @Test
     @Config(qualifiers = "+w1280dp-h800dp-land-mdpi")
-    fun `its color beside a side sheet`() =
-        capture("color-picker-showcase") { ColorPickerShowcasePreview() }
+    fun `a side sheet on a tablet held sideways, its color beside it`() =
+        capture("color-picker-4-side-sheet") { ColorPickerShowcasePreview() }
 
     @Test
-    @Config(qualifiers = "+w891dp-h411dp-land")
-    fun `its color as a stroke alone`() =
-        capture("color-picker-showcase-stroke") { ColorPickerShowcaseStrokePreview() }
+    @Config(qualifiers = "+w673dp-h841dp-port-mdpi")
+    fun `the page past the fold of an open foldable`() =
+        capture("color-picker-5-fold-page") { ColorPickerFoldPagePreview() }
+
+    @Test
+    @Config(qualifiers = "+w1280dp-h800dp-land-mdpi")
+    fun `a popover for a mouse or a trackpad`() =
+        capture("color-picker-6-popover") { ColorPickerPopoverPreview() }
 }
 
 @RunWith(RobolectricTestRunner::class)
@@ -51,4 +60,9 @@ class ColorPickerLightScreenshotTest : ColorPickerScreenshots() {
     override val suffix = "-light"
 }
 
-private const val DEVICE = "w411dp-h891dp-normal-long-notround-any-420dpi-keyshidden-nonav"
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "+night")
+class ColorPickerDarkScreenshotTest : ColorPickerScreenshots() {
+    override val suffix = "-dark"
+}
