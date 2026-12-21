@@ -1,8 +1,8 @@
-"""Stitch the README's animation, docs/media/adaptive.gif, from the screenshot goldens.
+"""Stitch the README's animation, docs/media/adaptive.webp, from the screenshot goldens.
 
 Run from the repository root with Pillow 10.1 or later, after recording the goldens again:
 
-    python3 docs/media/make-adaptive-gif.py
+    python3 docs/media/make-adaptive-animation.py
 
 The goldens are the six containers the picker chooses, each in light and dark, recorded at
 mdpi by the tests in ColorPickerScreenshotTest.kt. Each window is scaled to fit the same
@@ -14,15 +14,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 GOLDENS = Path("color-picker/src/test/screenshots")
-OUTPUT = Path("docs/media/adaptive.gif")
+OUTPUT = Path("docs/media/adaptive.webp")
 
 CANVAS = (960, 600)
 CAPTION_HEIGHT = 64
 MARGIN = 24
 CORNER_RADIUS = 14
 FRAME_MILLIS = 1600
-# Of a GIF frame's 256 colors, how many the gradients get; the rest go to flat colors.
-GRADIENT_COLORS = 224
 
 # Prefix of each frame pair, and its caption.
 LAYOUTS = [
@@ -90,22 +88,6 @@ def frame(prefix: str, caption: str, mode: str, font: ImageFont.FreeTypeFont) ->
     return canvas
 
 
-def palette(image: Image.Image) -> Image.Image:
-    """A GIF's 256 colors for [image]: a median cut for the gradients, topped up with the
-    frame's most common exact colors. Without those, a flat swatch whose color the cut
-    missed is dithered into noise."""
-    cut = image.quantize(colors=GRADIENT_COLORS).getpalette()[: GRADIENT_COLORS * 3]
-    entries = [tuple(cut[i : i + 3]) for i in range(0, len(cut), 3)]
-    for _, color in sorted(image.getcolors(maxcolors=image.width * image.height), reverse=True):
-        if len(entries) == 256:
-            break
-        if color not in entries:
-            entries.append(color)
-    result = Image.new("P", (1, 1))
-    result.putpalette([value for entry in entries for value in entry])
-    return result
-
-
 def main() -> None:
     font = ImageFont.load_default(size=22)
     frames = [
@@ -113,18 +95,18 @@ def main() -> None:
         for prefix, caption in LAYOUTS
         for mode in ("light", "dark")
     ]
-    # Pillow dithers only when handed a palette, so a single quantize call bands the hue
-    # slider and the color field.
-    paletted = [f.quantize(palette=palette(f), dither=Image.Dither.FLOYDSTEINBERG) for f in frames]
-    paletted[0].save(
+    # Animated WebP rather than GIF: a GIF frame holds 256 colors, which the photograph behind
+    # the picker uses up, and the hue slider and the color field band or speckle with what is left.
+    frames[0].save(
         OUTPUT,
         save_all=True,
-        append_images=paletted[1:],
+        append_images=frames[1:],
         duration=FRAME_MILLIS,
         loop=0,
-        optimize=True,
+        quality=85,
+        method=6,
     )
-    print(f"{OUTPUT}: {len(paletted)} frames, {OUTPUT.stat().st_size // 1024} KiB")
+    print(f"{OUTPUT}: {len(frames)} frames, {OUTPUT.stat().st_size // 1024} KiB")
 
 
 if __name__ == "__main__":

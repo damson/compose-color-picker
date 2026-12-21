@@ -60,14 +60,14 @@ abstract class ColorPickerScreenshots : GoldenScreenshots() {
 }
 
 /** Lake Sherburne, Glacier National Park: a National Park Service photograph, in the
- *  public domain. Decoded per composition, since each test runs in its own sandbox. */
+ *  public domain, cropped from https://commons.wikimedia.org/wiki/File:Lake-sherburne-964855.jpg */
 @Composable
 private fun OverPhoto(content: @Composable () -> Unit) {
-    val photo = remember {
+    val backdrop = remember {
         val stream = checkNotNull(ColorPickerScreenshots::class.java.getResourceAsStream(BACKDROP))
-        stream.use { BitmapFactory.decodeStream(it) }.asImageBitmap()
+        BitmapPainter(stream.use { BitmapFactory.decodeStream(it) }.asImageBitmap())
     }
-    CompositionLocalProvider(LocalPreviewBackdrop provides BitmapPainter(photo), content = content)
+    CompositionLocalProvider(LocalPreviewBackdrop provides backdrop, content = content)
 }
 
 private const val BACKDROP = "/lake-sherburne.jpg"

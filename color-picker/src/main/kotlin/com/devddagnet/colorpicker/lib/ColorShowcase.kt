@@ -279,7 +279,7 @@ private fun ColorPickerOverShowcase(
 ) = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
-        recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
+        recentColors = listOf(PREVIEW_RECENT_ORANGE, PREVIEW_RECENT_PLUM),
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,

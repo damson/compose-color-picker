@@ -75,7 +75,7 @@ GitHub applies the default without offering a choice:
   fails the build otherwise, which is the point: an accidental break should cost us a red build
   rather than costing a consumer a broken one.
 - **The README's animation stitched again** whenever the goldens are recorded again:
-  `python3 docs/media/make-adaptive-gif.py`. The gallery shows the goldens themselves, but the
+  `python3 docs/media/make-adaptive-animation.py`. The gallery shows the goldens themselves, but the
   animation is a copy, and nothing fails when it goes stale.
 
 ## Testing windows you do not have
