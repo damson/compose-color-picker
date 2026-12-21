@@ -11,17 +11,17 @@ import androidx.compose.runtime.Immutable
  * @param colorFieldArea announces the saturation and value area, which has no text of its own.
  * @param hue announces the hue slider.
  * @param opacity announces the opacity slider.
- * @param selected announces the swatch showing the colour chosen so far.
- * @param recent announces one of the previously picked colours offered beside
- *   that swatch. Each carries the same words, there being no name for a colour
+ * @param selected announces the swatch showing the color chosen so far.
+ * @param recent announces one of the previously picked colors offered beside
+ *   that swatch. Each carries the same words, there being no name for a color
  *   to read out.
- * @param useRecent what picking one of those recent colours is announced as.
- * @param moreSaturated the colour field area's step towards the pure hue, for a reader who
+ * @param useRecent what picking one of those recent colors is announced as.
+ * @param moreSaturated the color field area's step towards the pure hue, for a reader who
  *   cannot drag across it.
  * @param lessSaturated its step towards grey.
  * @param lighter its step towards full value, the area's top edge.
  * @param darker its step towards black.
- * @param confirm the button that hands the colour back.
+ * @param confirm the button that hands the color back.
  * @param cancel the button that dismisses without one.
  */
 @Immutable

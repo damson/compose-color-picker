@@ -271,7 +271,7 @@ class ColorPickerSheetPlacementTest : ColorPickerDialogTestBase() {
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land")
-    fun `Should dim the board beside a popover by its own scrim and show the colour there`() {
+    fun `Should dim the board beside a popover by its own scrim and show the color there`() {
         composeContentTestRule.setContent {
             Box(Modifier.fillMaxSize().background(Color.White))
             ColorPickerDialog(

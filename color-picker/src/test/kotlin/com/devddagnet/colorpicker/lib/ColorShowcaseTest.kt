@@ -84,7 +84,7 @@ class ColorShowcaseTest {
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land")
-    fun `Should still dismiss When the tap lands on the colour shown on the board`() {
+    fun `Should still dismiss When the tap lands on the color shown on the board`() {
         var dismissals = 0
         composeContentTestRule.setContent {
             ColorPickerDialog(
@@ -97,16 +97,16 @@ class ColorShowcaseTest {
         }
 
         val painted = firstRedPixel(inQuarter = 0)
-        assertThat(painted).describedAs("the colour drawn on the board").isNotNull()
+        assertThat(painted).describedAs("the color drawn on the board").isNotNull()
         composeContentTestRule.onRoot().performTouchInput { click(painted!!) }
 
         assertThat(dismissals).isEqualTo(1)
     }
 
-    /** A right-to-left side sheet sits at the left edge, so the colour goes to its right. */
+    /** A right-to-left side sheet sits at the left edge, so the color goes to its right. */
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land")
-    fun `Should draw the colour on the board beside the sheet In a right-to-left layout`() {
+    fun `Should draw the color on the board beside the sheet In a right-to-left layout`() {
         composeContentTestRule.setContent {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 ColorPickerDialog(
@@ -121,7 +121,7 @@ class ColorShowcaseTest {
 
         assertThat(
             firstRedPixel(inQuarter = 3),
-        ).describedAs("the colour drawn right of the sheet").isNotNull()
+        ).describedAs("the color drawn right of the sheet").isNotNull()
     }
 
     /** The first red pixel in the board's [inQuarter]th quarter across, counting from the left. */

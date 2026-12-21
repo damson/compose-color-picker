@@ -39,10 +39,10 @@ abstract class ColorPickerDialogTestBase {
         ).getBoundsInRoot()
         assertThat(
             areaDpRect.right,
-        ).describedAs("the colour field area's end").isLessThanOrEqualTo(hueDpRect.left)
+        ).describedAs("the color field area's end").isLessThanOrEqualTo(hueDpRect.left)
         assertThat(
             areaDpRect.bottom - areaDpRect.top,
-        ).describedAs("the colour field area's side").isGreaterThan(largerThanDp)
+        ).describedAs("the color field area's side").isGreaterThan(largerThanDp)
     }
 
     /** The hue of the pixel [across] and [down] the node labelled [contentDescription]. */
@@ -83,7 +83,7 @@ abstract class ColorPickerDialogTestBase {
         ).getBoundsInRoot()
         assertThat(
             areaDpRect.bottom,
-        ).describedAs("the colour field area's bottom").isLessThanOrEqualTo(hueDpRect.top)
+        ).describedAs("the color field area's bottom").isLessThanOrEqualTo(hueDpRect.top)
     }
 
     protected fun selectedSwatch(): DpRect = composeContentTestRule.onNodeWithContentDescription(

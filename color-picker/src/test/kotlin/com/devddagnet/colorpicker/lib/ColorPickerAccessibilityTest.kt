@@ -24,8 +24,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Every control in the picker can be worked by someone who cannot drag it: the
- * actions a screen reader or a switch performs reach the same colour a finger
- * would. Each test hands the colour back through the confirm button, so what
+ * actions a screen reader or a switch performs reach the same color a finger
+ * would. Each test hands the color back through the confirm button, so what
  * is asserted is what the caller receives rather than what a node claims.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -39,7 +39,7 @@ class ColorPickerAccessibilityTest {
 
     @Test
     @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
-    fun `Should hand back a recent colour When its click action is performed`() {
+    fun `Should hand back a recent color When its click action is performed`() {
         setPicker(recentColors = listOf(TEAL, 0xFF123456.toInt()))
         val recent = composeContentTestRule.onAllNodesWithContentDescription(
             TEST_STRINGS.recent,
@@ -106,7 +106,7 @@ class ColorPickerAccessibilityTest {
         )
         val actions = colorFieldArea.config(SemanticsActions.CustomActions).orEmpty()
         val named = actions.singleOrNull { it.label == label }
-        assertThat(named).describedAs("the colour field area's action %s", label).isNotNull
+        assertThat(named).describedAs("the color field area's action %s", label).isNotNull
         composeContentTestRule.runOnIdle { named!!.action() }
     }
 
@@ -139,7 +139,7 @@ private const val HALF_HUE = 180f
 private const val QUARTER = 0.25f
 private const val MIDDLE = 0.5f
 
-/** What one action moves the colour field area by, from the step the picker uses. */
+/** What one action moves the color field area by, from the step the picker uses. */
 private const val STEP = 0.05f
 
 /** A channel survives the trip through ARGB to within one of 255 steps. */

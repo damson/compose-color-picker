@@ -37,10 +37,10 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
 /**
- * The colour being picked, shown on the board the sheet leaves free: [showcasePainter] tinted with it
+ * The color being picked, shown on the board the sheet leaves free: [showcasePainter] tinted with it
  * and a stroke of it standing beside the painting at half its height, or the stroke alone in a
  * strip too thin for the painting, or nothing where no strip is wide enough for either. A new
- * colour slides across it away from the sheet, the edge against the sheet taking it first and the
+ * color slides across it away from the sheet, the edge against the sheet taking it first and the
  * far edge last, so a change reads as coming out of the picker.
  *
  * Draws without taking input, so a tap on it still reaches the scrim and dismisses.
@@ -183,7 +183,7 @@ private fun WavedStroke(
         Modifier
             .absoluteOffset { IntOffset(areaRect.left.roundToInt(), areaRect.top.roundToInt()) }
             .size(areaRect.width.toDp(), areaRect.height.toDp())
-            // Cached, because the sweep redraws the showcase every frame of a colour change.
+            // Cached, because the sweep redraws the showcase every frame of a color change.
             .drawWithCache {
                 val path = wavedPath(thicknessDp.toPx(), isHorizontal, isFilling)
                 val stroke = Stroke(width = thicknessDp.toPx(), cap = StrokeCap.Round)
@@ -232,7 +232,7 @@ private val STROKE_MIN_THICKNESS_DP = 10.dp
 private val STROKE_MAX_THICKNESS_DP = 24.dp
 
 @Preview(
-    name = "Its colour on a tablet held sideways",
+    name = "Its color on a tablet held sideways",
     group = PICKER_PREVIEW_GROUP,
     widthDp = 1280,
     heightDp = 800,
@@ -241,7 +241,7 @@ private val STROKE_MAX_THICKNESS_DP = 24.dp
 internal fun ColorPickerShowcasePreview() = ColorPickerOverShowcase()
 
 @Preview(
-    name = "Its colour as a stroke alone",
+    name = "Its color as a stroke alone",
     group = PICKER_PREVIEW_GROUP,
     widthDp = 891,
     heightDp = 411,

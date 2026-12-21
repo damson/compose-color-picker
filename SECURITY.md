@@ -1,6 +1,6 @@
 # Security
 
-This library draws controls and converts colours. It performs no I/O, holds no credentials,
+This library draws controls and converts colors. It performs no I/O, holds no credentials,
 opens no connections and requires no permissions, so the realistic severity of anything found here
 is low.
 

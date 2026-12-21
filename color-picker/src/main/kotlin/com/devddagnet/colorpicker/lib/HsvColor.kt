@@ -8,7 +8,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
- * A colour in the form the picker manipulates: hue, saturation, value and alpha
+ * A color in the form the picker manipulates: hue, saturation, value and alpha
  * are each an independent control, where packed ARGB is a single integer.
  *
  * The conversions are hand-rolled rather than delegated to `android.graphics.Color`
@@ -25,7 +25,7 @@ data class HsvColor(
     val alpha: Float,
 ) {
 
-    /** @return the colour packed as ARGB, the form `android.graphics.Color` uses. */
+    /** @return the color packed as ARGB, the form `android.graphics.Color` uses. */
     fun toArgb(): Int {
         val chroma = value * saturation
         val secondary = chroma * (1f - abs((hue / SECTOR_DEGREES) % 2f - 1f))
@@ -53,7 +53,7 @@ data class HsvColor(
 }
 
 /**
- * This packed ARGB colour as separate controls. Any grey arrives with
+ * This packed ARGB color as separate controls. Any grey arrives with
  * [HsvColor.hue] `0`, there being no hue in it to recover, so a round trip
  * through a picker cannot give one back.
  */

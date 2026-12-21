@@ -15,7 +15,7 @@ import org.junit.Test
 class PickerLayoutTest {
 
     @Test
-    fun `Should put the colour field area beside Under the expanded width When beside leaves it larger`() {
+    fun `Should put the color field area beside Under the expanded width When beside leaves it larger`() {
         val pickerLayout =
             choose(
                 windowDpSize = DpSize(839.dp, 500.dp),
@@ -46,7 +46,7 @@ class PickerLayoutTest {
     }
 
     @Test
-    fun `Should put the colour field area beside From the expanded width Under the compact height`() {
+    fun `Should put the color field area beside From the expanded width Under the compact height`() {
         val pickerLayout =
             choose(
                 windowDpSize = DpSize(1280.dp, 479.dp),

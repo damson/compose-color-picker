@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config
 class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
 
     /**
-     * The turned screen is the short one: a colour field area sized from the width alone
+     * The turned screen is the short one: a color field area sized from the width alone
      * pushes everything under it, the buttons last, out of the window.
      */
     @Test
@@ -62,7 +62,7 @@ class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
             .isEqualTo(cancelDpRect.bottom - cancelDpRect.top)
     }
 
-    /** Beside the buttons, the recents leave the colour field area the line they would
+    /** Beside the buttons, the recents leave the color field area the line they would
      *  otherwise take. */
     @Test
     @Config(qualifiers = "w800dp-h1280dp-port")
@@ -122,7 +122,7 @@ class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
      *  in the window just over that height below. */
     @Test
     @Config(qualifiers = "w600dp-h479dp-land")
-    fun `Should keep the colour field area beside the controls and the pick button on screen in an end sheet`() {
+    fun `Should keep the color field area beside the controls and the pick button on screen in an end sheet`() {
         setPicker(recentColors = FOUR_RECENTS)
 
         assertBeside(largerThanDp = 200.dp)
@@ -132,7 +132,7 @@ class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
     /** Just over the compact height, where beside leaves the larger area. */
     @Test
     @Config(qualifiers = "w800dp-h500dp-land")
-    fun `Should put the colour field area beside the controls Where that leaves it larger than stacking`() {
+    fun `Should put the color field area beside the controls Where that leaves it larger than stacking`() {
         setPicker(recentColors = FOUR_RECENTS)
 
         assertBeside(largerThanDp = 400.dp)
@@ -141,7 +141,7 @@ class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
     /** Short and narrow, a split screen, where beside still leaves the larger area. */
     @Test
     @Config(qualifiers = "w599dp-h400dp")
-    fun `Should put the colour field area beside the controls in a short split screen`() {
+    fun `Should put the color field area beside the controls in a short split screen`() {
         setPicker(recentColors = FOUR_RECENTS)
 
         assertBeside(largerThanDp = 250.dp)
@@ -149,7 +149,7 @@ class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
 
     @Test
     @Config(qualifiers = "w411dp-h891dp-port")
-    fun `Should stack the colour field area over the controls Where that leaves it larger`() {
+    fun `Should stack the color field area over the controls Where that leaves it larger`() {
         setPicker(recentColors = FOUR_RECENTS)
 
         assertStacked()
@@ -157,23 +157,23 @@ class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land")
-    fun `Should stack the colour field area over the controls in an expanded window from the compact height up`() {
+    fun `Should stack the color field area over the controls in an expanded window from the compact height up`() {
         setPicker(recentColors = FOUR_RECENTS)
 
         assertStacked()
     }
 
-    /** A tablet split top and bottom: beside, the colour field area takes the sheet's whole
+    /** A tablet split top and bottom: beside, the color field area takes the sheet's whole
      *  368dp inside height, which stacked it would share with the controls. */
     @Test
     @Config(qualifiers = "w1280dp-h400dp-land")
-    fun `Should put the colour field area beside the controls in an expanded window under the compact height`() {
+    fun `Should put the color field area beside the controls in an expanded window under the compact height`() {
         setPicker(recentColors = FOUR_RECENTS)
 
         assertBeside(largerThanDp = 300.dp)
     }
 
-    /** Too short for the controls beside the colour field area with the swatches on lines of
+    /** Too short for the controls beside the color field area with the swatches on lines of
      *  their own: they keep to the buttons' line, as many as it holds a swatch clear of Cancel. */
     @Test
     @Config(qualifiers = "w891dp-h240dp-land")
@@ -209,7 +209,7 @@ class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
         val selected = composeContentTestRule.onNodeWithContentDescription(
             TEST_STRINGS.selected,
         ).getBoundsInRoot()
-        assertThat(selected.right).describedAs("the colour being mixed, first")
+        assertThat(selected.right).describedAs("the color being mixed, first")
             .isLessThanOrEqualTo(shown.minOf { it.left })
         composeContentTestRule.onNodeWithText(
             TEST_STRINGS.title,
@@ -266,7 +266,7 @@ class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
 
     /** A side sheet's line beside the buttons holds two recents or more but not four, so the
      *  swatches are on it with none, one or four. The sheet holds its footer at its foot, so
-     *  the buttons stay put either way: the colour being mixed is what would move. */
+     *  the buttons stay put either way: the color being mixed is what would move. */
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land")
     fun `Should keep the swatches where they are As the recents fill up`() {
@@ -286,14 +286,14 @@ class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
         ).getBoundsInRoot()
         assertThat(
             withNone.bottom,
-        ).describedAs("the colour being mixed, on pick's line").isGreaterThan(pickDpRect.top)
+        ).describedAs("the color being mixed, on pick's line").isGreaterThan(pickDpRect.top)
 
         for (shown in listOf(listOf(TEAL), FOUR_RECENTS)) {
             recentColorsMutableState.value = shown
             composeContentTestRule.waitForIdle()
             assertThat(
                 selectedSwatch(),
-            ).describedAs("the colour being mixed, with ${shown.size}").isEqualTo(withNone)
+            ).describedAs("the color being mixed, with ${shown.size}").isEqualTo(withNone)
             assertThat(
                 placedRecents(),
             ).describedAs("the recents shown, of ${shown.size}").isNotEmpty

@@ -113,7 +113,7 @@ kover {
             rule("The library overall") {
                 // 90 where it measures 93.4. The uncovered lines are the paths
                 // that need a real input device or a real hinge, which
-                // Robolectric cannot supply. The colour maths and the track
+                // Robolectric cannot supply. The color maths and the track
                 // geometry are gated separately, at 100%, from the root build file.
                 bound {
                     minValue = 90
@@ -181,7 +181,7 @@ publishing {
             pom {
                 name.set("compose-color-picker")
                 description.set(
-                    "A Compose colour picker whose pieces are public: a saturation and value " +
+                    "A Compose color picker whose pieces are public: a saturation and value " +
                         "area, hue and opacity sliders, and an adaptive sheet that seats them.",
                 )
                 url.set("https://github.com/damson/compose-color-picker")

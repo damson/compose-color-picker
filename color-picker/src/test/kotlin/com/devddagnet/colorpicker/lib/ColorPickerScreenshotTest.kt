@@ -12,9 +12,9 @@ import org.robolectric.annotation.GraphicsMode
  * preview cannot go stale without a golden changing with it.
  *
  * The whole sheet, scrim and all, in both modes: it composes into the host
- * window, so `onRoot` sees it, and every control is in it. Its colour beside the
+ * window, so `onRoot` sees it, and every control is in it. Its color beside the
  * sheet, in [ColorPickerScreenshotTest], is taken by night only: the tint is
- * the picked colour in either mode.
+ * the picked color in either mode.
  *
  * `@GraphicsMode(NATIVE)` is required, or every `Canvas` call is a no-op and
  * every image records blank.
@@ -24,7 +24,7 @@ abstract class ColorPickerScreenshots : GoldenScreenshots() {
 
     @Test
     fun `the whole sheet in the window`() =
-        capture("colour-picker-sheet") { ColorPickerSheetPreview() }
+        capture("color-picker-sheet") { ColorPickerSheetPreview() }
 }
 
 @RunWith(RobolectricTestRunner::class)
@@ -35,13 +35,13 @@ class ColorPickerScreenshotTest : ColorPickerScreenshots() {
 
     @Test
     @Config(qualifiers = "+w1280dp-h800dp-land-mdpi")
-    fun `its colour beside a side sheet`() =
-        capture("colour-picker-showcase") { ColorPickerShowcasePreview() }
+    fun `its color beside a side sheet`() =
+        capture("color-picker-showcase") { ColorPickerShowcasePreview() }
 
     @Test
     @Config(qualifiers = "+w891dp-h411dp-land")
-    fun `its colour as a stroke alone`() =
-        capture("colour-picker-showcase-stroke") { ColorPickerShowcaseStrokePreview() }
+    fun `its color as a stroke alone`() =
+        capture("color-picker-showcase-stroke") { ColorPickerShowcaseStrokePreview() }
 }
 
 @RunWith(RobolectricTestRunner::class)
