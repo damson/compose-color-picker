@@ -11,9 +11,7 @@ saturation and value field in your own panel. You can also open the whole sheet,
 in whatever window it gets: a bottom sheet on a phone, a side sheet on a tablet, one page of a
 foldable, or a popover when there is a mouse.
 
-| A phone, dark | A phone, light | A tablet held sideways |
-|---|---|---|
-| <img src="docs/media/sheet-phone.png" width="220" alt="The picker as a bottom sheet on a phone in dark mode: a saturation and value field, a hue slider, an opacity slider, the current color beside two recent colors, and Cancel and Pick buttons"> | <img src="docs/media/sheet-phone-light.png" width="220" alt="The same bottom sheet in light mode"> | <img src="docs/media/side-sheet-tablet.png" width="420" alt="The picker as a side sheet on a tablet, with a picture and a stroke drawn in the color being picked in the space the sheet leaves free"> |
+<img src="docs/media/adaptive.gif" width="720" alt="The picker in six windows, each shown in light and then dark mode: a bottom sheet on a phone, an end sheet on a phone held sideways, a dialog on a small tablet, a side sheet on a tablet held sideways with a picture and a stroke drawn in the color being picked beside it, the page past the fold of an open foldable, and a popover at the bottom start of a tablet with a mouse">
 
 ```kotlin
 // settings.gradle.kts

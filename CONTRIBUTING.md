@@ -33,10 +33,10 @@ ktlint and detekt run inside `check`, and the command above fixes most of what k
 [`docs/kotlin-style.md`](docs/kotlin-style.md) says where the rules live, which brace rules review
 enforces, and how to install an optional pre-commit hook that checks what you stage.
 
-Everything is written in US English, `color` included: code, KDoc, docs and the strings the
-previews and tests use. The one exception is the sample app's British copy, which overrides the
-strings that differ in `sample/src/main/res/values-en-rGB/strings.xml`; a new string spelled
-differently in the UK gets its line there too.
+`color`, never `colour`: in code, KDoc, docs and the strings the previews and tests use, to match
+the API it describes. The one exception is the sample app's British copy, which overrides the
+strings that differ in `sample/src/main/res/values-en-rGB/strings.xml`; a new sample string with
+the word in it gets its line there too.
 
 ## Branches and pull requests
 
@@ -74,6 +74,9 @@ GitHub applies the default without offering a choice:
 - **`./gradlew apiDump` run and the result committed** if you changed the public API. `apiCheck`
   fails the build otherwise, which is the point: an accidental break should cost us a red build
   rather than costing a consumer a broken one.
+- **The README's animation rendered again** if what the sheet draws moved. Nothing fails when it
+  goes stale, so it is on you: the two commands are at the top of
+  [`docs/media/make-adaptive-gif.py`](docs/media/make-adaptive-gif.py).
 
 ## Testing windows you do not have
 

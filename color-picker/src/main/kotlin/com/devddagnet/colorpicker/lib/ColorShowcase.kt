@@ -262,7 +262,7 @@ private fun ColorPickerOverShowcase() = PreviewTheme {
 }
 
 /** A sun over two hills, drawn opaque on transparent so the tint leaves it a silhouette. */
-private val PREVIEW_LANDSCAPE = ImageVector.Builder(
+internal val PREVIEW_LANDSCAPE = ImageVector.Builder(
     name = "PreviewLandscape",
     defaultWidth = 24.dp,
     defaultHeight = 24.dp,

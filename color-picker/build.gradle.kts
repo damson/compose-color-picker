@@ -49,6 +49,12 @@ android {
                 // perhaps JRE has changed?", which names neither the module nor
                 // the flag.
                 it.jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED")
+                // ReadmeMediaCapture renders the README's frames only when this is
+                // true: the command in docs/media/make-adaptive-gif.py sets it.
+                it.systemProperty(
+                    "colorpicker.readmeMedia",
+                    providers.gradleProperty("colorpicker.readmeMedia").getOrElse("false"),
+                )
             }
         }
     }
