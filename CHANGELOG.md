@@ -5,7 +5,7 @@ All notable changes to this project are documented here, in the format of
 [semantic versioning](https://semver.org/spec/v2.0.0.html) from 0.1.0, which means the public API
 may change in any 0.x release.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-22
 
 ### Added
 
@@ -14,4 +14,5 @@ may change in any 0.x release.
   a dialog, a side sheet, one page of a foldable, or a popover for a mouse or trackpad.
 - `HsvColor` and its conversions to and from packed ARGB.
 - `ThumbTrack`, the geometry that keeps a thumb inside its control.
-- `ColorPickerStrings` and `ColorPickerDefaults` for words, colors, shapes and sizes.
+- `ColorPickerStrings` for words, and `ColorPickerDefaults` building the `ColorPickerColors`,
+  `ColorPickerShapes` and `ColorPickerDimensions` that set colors, shapes and sizes.
