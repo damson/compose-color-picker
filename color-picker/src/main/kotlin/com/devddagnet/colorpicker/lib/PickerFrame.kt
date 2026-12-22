@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.isSpecified
 
 /** Where the sheet sits on the board. A page is the whole of one side of a fold: the end
  *  one for a fold down the window, the bottom one for a fold across it, or the start or top
- *  one where the other is too small. A popover floats over the drawing for a fine pointer. */
+ *  one where the other is too small. A popover floats over the app's content for a fine pointer. */
 internal enum class PickerContainer {
     EndSheet,
     BottomSheet,
