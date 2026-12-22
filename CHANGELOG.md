@@ -14,4 +14,5 @@ may change in any 0.x release.
   a dialog, a side sheet, one page of a foldable, or a popover for a mouse or trackpad.
 - `HsvColor` and its conversions to and from packed ARGB.
 - `ThumbTrack`, the geometry that keeps a thumb inside its control.
-- `ColorPickerStrings` and `ColorPickerDefaults` for words, colors, shapes and sizes.
+- `ColorPickerStrings` for words, and `ColorPickerDefaults` building the `ColorPickerColors`,
+  `ColorPickerShapes` and `ColorPickerDimensions` that set colors, shapes and sizes.
