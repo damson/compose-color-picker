@@ -2,6 +2,7 @@ package com.devddagnet.colorpicker.lib
 
 import androidx.compose.runtime.saveable.SaverScope
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.within
 import org.junit.Test
@@ -98,6 +99,25 @@ class HsvColorTest {
         val saved = with(HsvColorSaver) { SaverScope { true }.save(GREY_BEING_MIXED) }
 
         assertThat(HsvColorSaver.restore(checkNotNull(saved))).isEqualTo(GREY_BEING_MIXED)
+    }
+
+    @Test
+    fun `Should restore nothing from a list it did not save`() {
+        assertThat(HsvColorSaver.restore(listOf(0.5f, 0.5f))).isNull()
+    }
+
+    @Test
+    fun `Should decompose a Display P3 color as its sRGB equivalent`() {
+        val displayP3Red =
+            Color(red = 1f, green = 0f, blue = 0f, colorSpace = ColorSpaces.DisplayP3)
+
+        assertThat(displayP3Red.toHsvColor()).isEqualTo(RED.toHsvColor())
+    }
+
+    @Test
+    fun `Should decompose an unspecified color as transparent black`() {
+        assertThat(Color.Unspecified.toHsvColor())
+            .isEqualTo(HsvColor(hue = 0f, saturation = 0f, value = 0f, alpha = 0f))
     }
 
     @Test

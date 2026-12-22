@@ -94,7 +94,7 @@ fun HsvColor.toColor(): Color = Color(toArgb())
 /**
  * This color as separate controls, converted to sRGB first when it is in another color space, and
  * rounded to 8 bits a channel on the way, as packed ARGB is. Any grey arrives with
- * [HsvColor.hue] `0`, as from [Int.toHsvColor].
+ * [HsvColor.hue] `0`, as from [Int.toHsvColor], and [Color.Unspecified] as transparent black.
  */
 fun Color.toHsvColor(): HsvColor = toArgb().toHsvColor()
 
@@ -106,10 +106,19 @@ fun Color.toHsvColor(): HsvColor = toArgb().toHsvColor()
  */
 val HsvColorSaver: Saver<HsvColor, Any> = listSaver(
     save = { listOf(it.hue, it.saturation, it.value, it.alpha) },
-    restore = { HsvColor(hue = it[0], saturation = it[1], value = it[2], alpha = it[3]) },
+    // A list of another length is not one this saved, so it restores nothing and
+    // `rememberSaveable` falls back on its initial value rather than crashing.
+    restore = { saved ->
+        if (saved.size == HSV_COMPONENTS) {
+            HsvColor(hue = saved[0], saturation = saved[1], value = saved[2], alpha = saved[3])
+        } else {
+            null
+        }
+    },
 )
 
 private const val MAX_CHANNEL = 255f
+private const val HSV_COMPONENTS = 4
 private const val SECTOR_DEGREES = 60f
 private const val ALPHA_SHIFT = 24
 private const val RED_SHIFT = 16
