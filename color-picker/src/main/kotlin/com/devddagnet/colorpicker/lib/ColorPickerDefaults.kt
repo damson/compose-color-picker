@@ -227,7 +227,9 @@ class ColorPickerDimensions(
         swatch == other.swatch &&
         recentSwatch == other.recentSwatch &&
         thumbRadius == other.thumbRadius &&
-        thumbCoreRatio == other.thumbCoreRatio &&
+        // `equals` rather than `==`, which compares Floats as IEEE numbers: NaN would be unequal
+        // to itself, and a value unequal to itself never lets Compose skip.
+        thumbCoreRatio.equals(other.thumbCoreRatio) &&
         touchTarget == other.touchTarget &&
         recentsShown == other.recentsShown
 
