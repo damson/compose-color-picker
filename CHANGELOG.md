@@ -5,6 +5,13 @@ All notable changes to this project are documented here, in the format of
 [semantic versioning](https://semver.org/spec/v2.0.0.html) from 0.1.0, which means the public API
 may change in any 0.x release.
 
+## [Unreleased]
+
+### Removed
+
+- `Density.saturationValueThumbRadiusPx` from the public API. It converted the field's thumb radius
+  to pixels for the library's own drawing; call `ColorPickerDimensions.thumbRadius.toPx()` instead.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added
