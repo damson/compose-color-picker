@@ -26,8 +26,8 @@ composeBom = "2026.09.00"
 # Not 1.20 yet: it declares minSdk 24, and this library promises 23, Compose's own
 # floor. Raise it together with minSdk, if that promise is dropped.
 coreKtx = "1.18.0"
-# Not in the Compose BOM. Reads the fold the picker keeps its sheet off, through
-# androidx.window.
+# The Compose BOM sets this too. The picker reads the fold its sheet keeps off through it, and
+# this is the lowest version the library asks of a consumer.
 composeAdaptive = "1.3.0"
 
 assertj = "3.27.7"
