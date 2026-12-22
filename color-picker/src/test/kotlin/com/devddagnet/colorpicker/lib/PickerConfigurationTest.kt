@@ -97,12 +97,10 @@ class PickerConfigurationTest {
                 .containsPattern("[(\\s]${Regex.escape(field)}[,)]")
         }
     }
-
-    private companion object {
-        const val CHANGED = "changed"
-        val RED = Color.Red
-        val ONE_DP = 1.dp
-        val ROUNDED = RoundedCornerShape(4.dp)
-        val SHAPES = ColorPickerShapes(sheet = RectangleShape, area = ROUNDED, control = ROUNDED)
-    }
 }
+
+private const val CHANGED = "changed"
+private val RED = Color.Red
+private val ONE_DP = 1.dp
+private val ROUNDED = RoundedCornerShape(4.dp)
+private val SHAPES = ColorPickerShapes(sheet = RectangleShape, area = ROUNDED, control = ROUNDED)
