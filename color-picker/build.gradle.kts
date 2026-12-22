@@ -104,7 +104,7 @@ kover {
     reports {
         filters {
             excludes {
-                // Previews are a design aid run by the IDE; the four the goldens
+                // Previews are a design aid run by the IDE; the six the goldens
                 // capture are proven by the screenshot check, not by this count.
                 annotatedBy("androidx.compose.ui.tooling.preview.Preview")
             }

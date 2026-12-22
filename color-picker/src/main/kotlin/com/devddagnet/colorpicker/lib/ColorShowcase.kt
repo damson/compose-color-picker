@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
@@ -249,15 +250,42 @@ internal fun ColorPickerShowcasePreview() = ColorPickerOverShowcase()
 @Composable
 internal fun ColorPickerShowcaseStrokePreview() = ColorPickerOverShowcase()
 
+/** The hinge 4dp wide down the middle, where an open book-style foldable has it. */
+@Preview(
+    name = "Its color on the page before the fold of an open foldable",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 673,
+    heightDp = 841,
+)
 @Composable
-private fun ColorPickerOverShowcase() = PreviewTheme {
+internal fun ColorPickerFoldPagePreview() = ColorPickerOverShowcase(
+    pickerFold = PickerFold(DpRect(336.dp, 0.dp, 340.dp, 841.dp), isVertical = true),
+)
+
+@Preview(
+    name = "Its color beside the popover a mouse or a trackpad gets",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 1280,
+    heightDp = 800,
+)
+@Composable
+internal fun ColorPickerPopoverPreview() = ColorPickerOverShowcase(hasFinePointer = true)
+
+/** The fold and the pointer are passed rather than read, since a preview has neither. */
+@Composable
+private fun ColorPickerOverShowcase(
+    pickerFold: PickerFold? = null,
+    hasFinePointer: Boolean = false,
+) = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
-        recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,
         showcasePainter = rememberVectorPainter(PREVIEW_LANDSCAPE),
+        pickerFold = pickerFold,
+        hasFinePointer = hasFinePointer,
     )
 }
 

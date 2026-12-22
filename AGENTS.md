@@ -22,7 +22,7 @@ call is a no-op and the test passes against an empty image.
 `./gradlew formatKotlin` fixes most of what ktlint reports; detekt findings want a hand edit. The
 rules are in `.editorconfig` and `config/detekt/detekt.yml`. The optional pre-commit hook and its
 traps: [`docs/kotlin-style.md`](docs/kotlin-style.md).
-US spelling everywhere (`color`), except the sample's `values-en-rGB` strings.
+`color`, never `colour`, except in the sample's `values-en-rGB` strings.
 
 ## What each file answers
 

@@ -11,9 +11,9 @@ saturation and value field in your own panel. You can also open the whole sheet,
 in whatever window it gets: a bottom sheet on a phone, a side sheet on a tablet, one page of a
 foldable, or a popover when there is a mouse.
 
-| A phone, dark | A phone, light | A tablet held sideways |
-|---|---|---|
-| <img src="docs/media/sheet-phone.png" width="220" alt="The picker as a bottom sheet on a phone in dark mode: a saturation and value field, a hue slider, an opacity slider, the current color beside two recent colors, and Cancel and Pick buttons"> | <img src="docs/media/sheet-phone-light.png" width="220" alt="The same bottom sheet in light mode"> | <img src="docs/media/side-sheet-tablet.png" width="420" alt="The picker as a side sheet on a tablet, with a picture and a stroke drawn in the color being picked in the space the sheet leaves free"> |
+<img src="docs/media/adaptive.webp" width="720" alt="The picker in six windows, each over a photograph of a Caribbean bay and shown in light and then dark mode: a bottom sheet on a phone, an end sheet on a phone held sideways, a dialog on a small tablet, a side sheet on a tablet held sideways with a picture and a stroke drawn in the color being picked beside it, the page past the fold of an open foldable, and a popover at the bottom start of a tablet with a mouse">
+
+Every layout in both modes, one at a time: [the gallery](docs/gallery.md).
 
 ```kotlin
 // settings.gradle.kts
@@ -127,11 +127,12 @@ a finger.
 
 ## Testing approach
 
-128 JVM tests under Robolectric, and four screenshot goldens recorded with Roborazzi. The layout
-tests run the picker in each window class with a Robolectric qualifier, and pass a hinge in
-directly, so no foldable is needed to run them. CI fails a screenshot run that compared zero
-images, because a Roborazzi check whose tests did not run reports success. `HsvColor` and
-`ThumbTrack` are gated at 100% of lines and branches, the library at 90% of lines.
+136 JVM tests under Robolectric, twelve of which compare screenshot goldens with Roborazzi; those
+goldens are also [the gallery](docs/gallery.md). The layout tests run the picker in each window
+class with a Robolectric qualifier, and pass a hinge in directly, so no foldable is needed to run
+them. CI fails a screenshot run that compared zero images, because a Roborazzi check whose tests
+did not run reports success. `HsvColor` and `ThumbTrack` are gated at 100% of lines and branches,
+the library at 90% of lines.
 
 ## Contributing
 

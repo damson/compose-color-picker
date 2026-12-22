@@ -1,6 +1,7 @@
 package com.devddagnet.colorpicker.lib
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -23,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,6 +32,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
@@ -322,20 +325,41 @@ internal fun PreviewTheme(content: @Composable () -> Unit) = MaterialTheme(
     content = content,
 )
 
+/** The host's screen behind the scrim in [PreviewWindow]: the theme's background when null.
+ *  The screenshot tests provide a photograph, which stays in the tests' resources rather than
+ *  in the library every consumer ships. */
+internal val LocalPreviewBackdrop = staticCompositionLocalOf<Painter?> { null }
+
+/** [PreviewTheme] over [LocalPreviewBackdrop], standing in for the host's screen behind the scrim. */
+@Composable
+internal fun PreviewWindow(content: @Composable () -> Unit) = PreviewTheme {
+    val backdrop = LocalPreviewBackdrop.current
+    if (backdrop == null) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+    } else {
+        Image(
+            backdrop,
+            contentDescription = null,
+            Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+        )
+    }
+    content()
+}
+
 /** The phone's sheet, from the bottom edge, with two recent colors beside the swatch. */
 @Preview(name = "The sheet on a phone", group = PICKER_PREVIEW_GROUP, widthDp = 411, heightDp = 891)
 @Composable
-internal fun ColorPickerSheetPreview() = PreviewTheme {
+internal fun ColorPickerSheetPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
-        recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,
     )
 }
 
-/** Not captured: the dialog test in `ColorPickerDialogTest` holds it clear of every edge. */
 @Preview(
     name = "A dialog, half a tablet held upright",
     group = PICKER_PREVIEW_GROUP,
@@ -343,17 +367,17 @@ internal fun ColorPickerSheetPreview() = PreviewTheme {
     heightDp = 800,
 )
 @Composable
-internal fun ColorPickerDialogPreview() = PreviewTheme {
+internal fun ColorPickerDialogPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
-        recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,
     )
 }
 
-/** Not captured: `color-picker-showcase` pins this window already. */
+/** Not captured: `color-picker-4-side-sheet` pins this window already. */
 @Preview(
     name = "A side sheet, a tablet held sideways",
     group = PICKER_PREVIEW_GROUP,
@@ -361,17 +385,17 @@ internal fun ColorPickerDialogPreview() = PreviewTheme {
     heightDp = 800,
 )
 @Composable
-internal fun ColorPickerSideSheetPreview() = PreviewTheme {
+internal fun ColorPickerSideSheetPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
-        recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,
     )
 }
 
-/** Not captured: `color-picker-showcase-stroke` pins this window already. */
+/** Not captured: `color-picker-2-end-sheet` pins this window already. */
 @Preview(
     name = "The color field area beside the controls",
     group = PICKER_PREVIEW_GROUP,
@@ -379,10 +403,10 @@ internal fun ColorPickerSideSheetPreview() = PreviewTheme {
     heightDp = 411,
 )
 @Composable
-internal fun ColorPickerShortWindowPreview() = PreviewTheme {
+internal fun ColorPickerShortWindowPreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
-        recentColors = listOf(PREVIEW_RECENT_TEAL, PREVIEW_RECENT_PLUM),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,
@@ -397,13 +421,13 @@ internal fun ColorPickerShortWindowPreview() = PreviewTheme {
     heightDp = 240,
 )
 @Composable
-internal fun ColorPickerShortSwatchLinePreview() = PreviewTheme {
+internal fun ColorPickerShortSwatchLinePreview() = PreviewWindow {
     ColorPickerDialog(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(
-            PREVIEW_RECENT_TEAL,
+            PREVIEW_RECENT_CORAL,
             PREVIEW_RECENT_PLUM,
-            PREVIEW_RECENT_TEAL,
+            PREVIEW_RECENT_CORAL,
             PREVIEW_RECENT_PLUM,
         ),
         onColorPick = {},
@@ -412,9 +436,9 @@ internal fun ColorPickerShortSwatchLinePreview() = PreviewTheme {
     )
 }
 
-internal val PREVIEW_HSV_COLOR = HsvColor(hue = 210f, saturation = 0.7f, value = 0.9f, alpha = 1f)
+internal val PREVIEW_HSV_COLOR = HsvColor(hue = 186f, saturation = 0.85f, value = 0.95f, alpha = 1f)
 
-internal const val PREVIEW_RECENT_TEAL = 0xFF17A2B8.toInt()
+internal const val PREVIEW_RECENT_CORAL = 0xFFFF6047.toInt()
 
 internal const val PREVIEW_RECENT_PLUM = 0xFF8E4585.toInt()
 
