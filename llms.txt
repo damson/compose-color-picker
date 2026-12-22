@@ -11,7 +11,9 @@ as `com.github.damson:compose-color-picker`. One package: `com.devddagnet.colorp
 ## Public API
 
 - `HsvColor(hue, saturation, value, alpha)`: hue in degrees `0f..360f`, the rest `0f..1f`.
-  `toArgb()` packs it as an ARGB `Int`; `Int.toHsvColor()` unpacks one.
+  `toArgb()` packs it as an ARGB `Int`; `Int.toHsvColor()` unpacks one. `toColor()` and
+  `Color.toHsvColor()` convert to and from Compose's `Color`, in sRGB. `HsvColorSaver` saves one for
+  `rememberSaveable(stateSaver = HsvColorSaver)`, all four components, so a grey keeps its hue.
 - `SaturationValueArea(hsvColor, onColorChange, colorPickerStrings, modifier, colors, shape,
   dimensions)`: the two-dimensional field. Announced with `colorPickerStrings.colorFieldArea`, and
   offers four custom accessibility actions to step saturation and value.

@@ -5,6 +5,14 @@ All notable changes to this project are documented here, in the format of
 [semantic versioning](https://semver.org/spec/v2.0.0.html) from 0.1.0, which means the public API
 may change in any 0.x release.
 
+## [Unreleased]
+
+### Added
+
+- `HsvColorSaver`, for keeping an `HsvColor` in `rememberSaveable`. It saves all four components,
+  so a grey keeps its hue, which packed ARGB would lose.
+- `HsvColor.toColor()` and `Color.toHsvColor()`, converting to and from Compose's `Color` in sRGB.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

@@ -1,5 +1,7 @@
 package com.devddagnet.colorpicker.lib
 
+import androidx.compose.runtime.saveable.SaverScope
+import androidx.compose.ui.graphics.Color
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.within
 import org.junit.Test
@@ -90,9 +92,31 @@ class HsvColorTest {
 
         assertThat(overshootHsvColor.toArgb()).isEqualTo(RED)
     }
+
+    @Test
+    fun `Should keep a grey's hue through saving`() {
+        val saved = with(HsvColorSaver) { SaverScope { true }.save(GREY_BEING_MIXED) }
+
+        assertThat(HsvColorSaver.restore(checkNotNull(saved))).isEqualTo(GREY_BEING_MIXED)
+    }
+
+    @Test
+    fun `Should convert to the Compose color of the same ARGB`() {
+        assertThat(RED.toHsvColor().toColor()).isEqualTo(Color.Red)
+        assertThat(TRANSPARENT_RED.toHsvColor().toColor()).isEqualTo(Color(TRANSPARENT_RED))
+    }
+
+    @Test
+    fun `Should decompose a Compose color as its packed ARGB`() {
+        assertThat(Color(MAGENTA).toHsvColor()).isEqualTo(MAGENTA.toHsvColor())
+        assertThat(Color(GREY).toHsvColor()).isEqualTo(GREY.toHsvColor())
+    }
 }
 
 private val TOLERANCE = within(0.001f)
+
+/** A grey with a hue still set, the state packed ARGB cannot hold. */
+private val GREY_BEING_MIXED = HsvColor(hue = 210f, saturation = 0f, value = 0.5f, alpha = 0.8f)
 
 private const val RED = 0xFFFF0000.toInt()
 private const val YELLOW = 0xFFFFFF00.toInt()
