@@ -5,6 +5,15 @@ All notable changes to this project are documented here, in the format of
 [semantic versioning](https://semver.org/spec/v2.0.0.html) from 0.1.0, which means the public API
 may change in any 0.x release.
 
+## [Unreleased]
+
+### Changed
+
+- `ColorPickerStrings`, `ColorPickerColors`, `ColorPickerShapes` and `ColorPickerDimensions` are
+  plain classes rather than data classes, so a field can be added later without breaking a library
+  compiled against an earlier version. Equality, `copy` with named arguments and `toString` are
+  unchanged; destructuring them (`componentN`) is gone.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added
