@@ -11,7 +11,7 @@ saturation and value field in your own panel. You can also open the whole sheet,
 in whatever window it gets: a bottom sheet on a phone, a side sheet on a tablet, one page of a
 foldable, or a popover when there is a mouse.
 
-<img src="docs/media/adaptive.webp" width="720" alt="The picker in six windows, each over a photograph of a mountain lake and shown in light and then dark mode: a bottom sheet on a phone, an end sheet on a phone held sideways, a dialog on a small tablet, a side sheet on a tablet held sideways with a picture and a stroke drawn in the color being picked beside it, the page past the fold of an open foldable, and a popover at the bottom start of a tablet with a mouse">
+<img src="docs/media/adaptive.webp" width="720" alt="The picker in six windows, each over a photograph of a Caribbean bay and shown in light and then dark mode: a bottom sheet on a phone, an end sheet on a phone held sideways, a dialog on a small tablet, a side sheet on a tablet held sideways with a picture and a stroke drawn in the color being picked beside it, the page past the fold of an open foldable, and a popover at the bottom start of a tablet with a mouse">
 
 Every layout in both modes, one at a time: [the gallery](docs/gallery.md).
 

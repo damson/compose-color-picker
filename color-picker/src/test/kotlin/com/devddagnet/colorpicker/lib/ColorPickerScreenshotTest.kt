@@ -59,8 +59,8 @@ abstract class ColorPickerScreenshots : GoldenScreenshots() {
         capture("color-picker-6-popover") { OverPhoto { ColorPickerPopoverPreview() } }
 }
 
-/** Lake Sherburne, Glacier National Park: a National Park Service photograph, in the
- *  public domain, cropped from https://commons.wikimedia.org/wiki/File:Lake-sherburne-964855.jpg */
+/** Trunk Bay, St John, US Virgin Islands: Ben Whitney's photograph, which he released
+ *  into the public domain, from https://commons.wikimedia.org/wiki/File:StJohnTrunkBay.jpg */
 @Composable
 private fun OverPhoto(content: @Composable () -> Unit) {
     val backdrop = remember {
@@ -70,7 +70,7 @@ private fun OverPhoto(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalPreviewBackdrop provides backdrop, content = content)
 }
 
-private const val BACKDROP = "/lake-sherburne.jpg"
+private const val BACKDROP = "/trunk-bay.jpg"
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

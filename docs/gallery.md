@@ -5,11 +5,10 @@ themselves, so they show what the current `main` draws: CI fails a change that a
 beyond a slight color tolerance until the images are recorded again.
 
 Behind each picker, a photograph stands in for the app's own screen:
-[Lake Sherburne in Glacier National Park](https://commons.wikimedia.org/wiki/File:Lake-sherburne-964855.jpg),
-by the National Park Service, in the public domain. Select an image to open it at
-full size, one pixel per dp. Which container a window gets, and in
-what order the rules apply, is in the README's
-[whole sheet section](../README.md#the-whole-sheet).
+[Trunk Bay on St John, US Virgin Islands](https://commons.wikimedia.org/wiki/File:StJohnTrunkBay.jpg),
+by Ben Whitney, who released it into the public domain. Select an image to open it at full size,
+one pixel per dp. Which container a window gets, and in what order the rules apply, is in the
+README's [whole sheet section](../README.md#the-whole-sheet).
 
 ## A bottom sheet on a phone
 
@@ -17,7 +16,7 @@ A window narrower than 600dp and at least 480dp tall.
 
 | Light | Dark |
 |---|---|
-| <a href="../color-picker/src/test/screenshots/color-picker-1-bottom-sheet-light.png"><img src="../color-picker/src/test/screenshots/color-picker-1-bottom-sheet-light.png" width="300" alt="A 411 by 891 dp phone window in light mode. The picker is a bottom sheet across its full width: the title Pick a color, a saturation and value field, a hue slider, an opacity slider, the current color beside two recent colors, and Cancel and Pick buttons. Above it, the sky of the photograph that stands in for the app's screen, dimmed by a scrim."></a> | <a href="../color-picker/src/test/screenshots/color-picker-1-bottom-sheet-dark.png"><img src="../color-picker/src/test/screenshots/color-picker-1-bottom-sheet-dark.png" width="300" alt="The same bottom sheet on a phone, in dark mode."></a> |
+| <a href="../color-picker/src/test/screenshots/color-picker-1-bottom-sheet-light.png"><img src="../color-picker/src/test/screenshots/color-picker-1-bottom-sheet-light.png" width="300" alt="A 411 by 891 dp phone window in light mode. The picker is a bottom sheet across its full width: the title Pick a color, a saturation and value field, a hue slider, an opacity slider, the current color beside two recent colors, and Cancel and Pick buttons. Above it, the top of the photograph that stands in for the app's screen, hills over the sea, dimmed by a scrim."></a> | <a href="../color-picker/src/test/screenshots/color-picker-1-bottom-sheet-dark.png"><img src="../color-picker/src/test/screenshots/color-picker-1-bottom-sheet-dark.png" width="300" alt="The same bottom sheet on a phone, in dark mode."></a> |
 
 ## An end sheet on a phone held sideways
 
