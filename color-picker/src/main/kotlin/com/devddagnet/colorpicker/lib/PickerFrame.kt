@@ -409,7 +409,7 @@ private fun PickerFold.nearInset(
     layoutDirection,
 ) else insetsPaddingValues.calculateTopPadding()
 
-/** The 891x240 window `ColorPickerDialogTest` keeps the buttons inside. */
+/** The 891x240 window `ColorPickerSheetTest` keeps the buttons inside. */
 private val SHORTEST_TESTED_HEIGHT_DP = 240.dp
 
 /** Material's side sheet width, its contents and padding included. */

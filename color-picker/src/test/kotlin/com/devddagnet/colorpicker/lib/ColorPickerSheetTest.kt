@@ -19,7 +19,7 @@ import org.junit.Test
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
 
-class ColorPickerDialogTest : ColorPickerDialogTestBase() {
+class ColorPickerSheetTest : ColorPickerSheetTestBase() {
 
     /**
      * A second window takes no input until its first frame is committed, so the picking tap
@@ -38,7 +38,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
     fun `Should stay up through a tap on the sheet's own padding`() {
         var dismissed = false
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 onColorPick = {},
                 onDismissRequest = { dismissed = true },
@@ -59,7 +59,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
         var dismissed = false
         var picked: Int? = null
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 onColorPick = { picked = it },
                 onDismissRequest = { dismissed = true },
@@ -78,7 +78,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
     fun `Should dismiss on a tap outside the sheet`() {
         var dismissed = false
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 onColorPick = {},
                 onDismissRequest = { dismissed = true },
@@ -95,7 +95,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
     fun `Should keep a changed hue While a shade is picked after it`() {
         var picked = 0
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 onColorPick = { picked = it },
                 onDismissRequest = {},
@@ -122,7 +122,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
     fun `Should keep the second hue through a second shade`() {
         var picked = 0
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 onColorPick = { picked = it },
                 onDismissRequest = {},
@@ -150,7 +150,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
         var picked = 0
         val stateRestorationTester = StateRestorationTester(composeContentTestRule)
         stateRestorationTester.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 onColorPick = { picked = it },
                 onDismissRequest = {},
@@ -173,7 +173,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
     fun `Should hand back a recent color on one tap`() {
         var picked = 0
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 recentColors = listOf(TEAL, 0xFF123456.toInt()),
                 onColorPick = { picked = it },
@@ -194,7 +194,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
         val reported = mutableListOf<Int>()
         var picked = 0
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 onColorPick = { picked = it },
                 onDismissRequest = {},
@@ -216,7 +216,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
     fun `Should report a recent color on the tap that picks it`() {
         val reported = mutableListOf<Int>()
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 recentColors = listOf(TEAL),
                 onColorPick = {},
@@ -237,7 +237,7 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
     fun `Should report nothing for a tap that leaves the color as it was`() {
         val reported = mutableListOf<Int>()
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = TEAL,
                 recentColors = listOf(TEAL),
                 onColorPick = {},
@@ -251,6 +251,25 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
             .performTouchInput { click(center) }
 
         assertThat(reported).isEmpty()
+    }
+
+    @Test
+    @Suppress("DEPRECATION")
+    fun `Should still open and hand back a color Under the name it shipped with`() {
+        var picked = 0
+        composeContentTestRule.setContent {
+            ColorPickerDialog(
+                initialColor = TEAL,
+                onColorPick = { picked = it },
+                onDismissRequest = {},
+                colorPickerStrings = TEST_STRINGS,
+            )
+        }
+
+        composeContentTestRule.onNodeWithText(TEST_STRINGS.title).assertIsDisplayed()
+        composeContentTestRule.onNodeWithText(TEST_STRINGS.confirm).performClick()
+
+        assertThat(picked).isEqualTo(TEAL)
     }
 
     /** Sampled away from both thumbs, and compared by hue, which a neutral backing behind the

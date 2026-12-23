@@ -12,11 +12,10 @@ may change in any 0.x release.
 - `HsvColorSaver`, for keeping an `HsvColor` in `rememberSaveable`. It saves all four components,
   so a grey keeps its hue, which packed ARGB would lose.
 - `HsvColor.toColor()` and `Color.toHsvColor()`, converting to and from Compose's `Color` in sRGB.
-- `onColorChange` on `ColorPickerDialog`, reporting the color each time it changes while the sheet
-  is open, so a host can preview it on its own content. It changes `ColorPickerDialog`'s JVM
-  signature, so a library compiled against 0.1.0 has to be rebuilt. It sits after
-  `onDismissRequest`, so a call that passed `isAlphaAdjustable` and the parameters after it by
-  position needs them named.
+- `onColorChange` on `ColorPickerSheet`, reporting the color each time it changes while the sheet
+  is open, so a host can preview it on its own content. It changes the sheet's JVM signature, so a
+  library compiled against 0.1.0 has to be rebuilt. It sits after `onDismissRequest`, so a call
+  that passed `isAlphaAdjustable` and the parameters after it by position needs them named.
 
 ### Changed
 
@@ -24,6 +23,12 @@ may change in any 0.x release.
   plain classes rather than data classes, so a field can be added later without breaking a library
   compiled against an earlier version. Equality, `copy` with named arguments and `toString` are
   unchanged; destructuring them (`componentN`) is gone.
+
+### Deprecated
+
+- `ColorPickerDialog`, renamed `ColorPickerSheet`. It composes into the host window rather than a
+  `Dialog`, and a dialog is only one of the shapes it takes. The old name forwards to the new one,
+  with a replacement the IDE applies, and goes in a later release.
 
 ### Removed
 

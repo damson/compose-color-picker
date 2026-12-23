@@ -122,7 +122,7 @@ class ColorPickerAccessibilityTest {
 
     private fun setPicker(recentColors: List<Int> = emptyList()) {
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = MIDDLE_BLUE.toArgb(),
                 recentColors = recentColors,
                 onColorPick = { picked = it },

@@ -277,7 +277,7 @@ private fun ColorPickerOverShowcase(
     pickerFold: PickerFold? = null,
     hasFinePointer: Boolean = false,
 ) = PreviewWindow {
-    ColorPickerDialog(
+    ColorPickerSheet(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},

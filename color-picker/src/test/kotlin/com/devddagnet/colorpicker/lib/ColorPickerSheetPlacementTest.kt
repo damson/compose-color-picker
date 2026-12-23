@@ -25,7 +25,7 @@ import org.assertj.core.api.Assertions.within
 import org.junit.Test
 import org.robolectric.annotation.Config
 
-class ColorPickerSheetPlacementTest : ColorPickerDialogTestBase() {
+class ColorPickerSheetPlacementTest : ColorPickerSheetTestBase() {
 
     @Test
     @Config(qualifiers = "w411dp-h891dp-port")
@@ -190,7 +190,7 @@ class ColorPickerSheetPlacementTest : ColorPickerDialogTestBase() {
     fun `Should keep the sheet at the hinge When the picker starts away from the window's corner`() {
         composeContentTestRule.setContent {
             Box(Modifier.padding(start = 24.dp)) {
-                ColorPickerDialog(
+                ColorPickerSheet(
                     RED,
                     {},
                     {},
@@ -215,7 +215,7 @@ class ColorPickerSheetPlacementTest : ColorPickerDialogTestBase() {
     fun `Should float a popover at the bottom start For a fine pointer`() {
         var dismissals = 0
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 RED,
                 {
                 },
@@ -254,7 +254,7 @@ class ColorPickerSheetPlacementTest : ColorPickerDialogTestBase() {
     @Config(qualifiers = "w1280dp-h800dp-land")
     fun `Should offer the popover's own count of recents`() {
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 RED,
                 {},
                 {},
@@ -274,7 +274,7 @@ class ColorPickerSheetPlacementTest : ColorPickerDialogTestBase() {
     fun `Should dim the board beside a popover by its own scrim and show the color there`() {
         composeContentTestRule.setContent {
             Box(Modifier.fillMaxSize().background(Color.White))
-            ColorPickerDialog(
+            ColorPickerSheet(
                 RED,
                 {},
                 {},

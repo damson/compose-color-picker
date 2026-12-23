@@ -82,11 +82,11 @@ GitHub applies the default without offering a choice:
 
 The arrangement is chosen from the window the picker is given, so the tests set the window with a
 Robolectric qualifier (`@Config(qualifiers = "w891dp-h411dp-land")`) and pass a fold in directly
-through the internal `ColorPickerDialog` overload. Add to those rather than reaching for a device: a
+through the internal `ColorPickerSheet` overload. Add to those rather than reaching for a device: a
 test that needs a particular foldable only ever runs on one desk.
 
 A test that reads pixels needs `@GraphicsMode(NATIVE)`. Without it every `Canvas` call is a no-op
-and the test passes against an empty image. `ColorPickerDialogTestBase` carries it, so a test that
+and the test passes against an empty image. `ColorPickerSheetTestBase` carries it, so a test that
 extends it cannot leave it out.
 
 ## Scope

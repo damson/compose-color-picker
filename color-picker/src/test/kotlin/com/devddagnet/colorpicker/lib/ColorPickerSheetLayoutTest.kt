@@ -13,7 +13,7 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.Test
 import org.robolectric.annotation.Config
 
-class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
+class ColorPickerSheetLayoutTest : ColorPickerSheetTestBase() {
 
     /**
      * The turned screen is the short one: a color field area sized from the width alone
@@ -272,7 +272,7 @@ class ColorPickerSheetLayoutTest : ColorPickerDialogTestBase() {
     fun `Should keep the swatches where they are As the recents fill up`() {
         val recentColorsMutableState = mutableStateOf(emptyList<Int>())
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 recentColors = recentColorsMutableState.value,
                 onColorPick = {},

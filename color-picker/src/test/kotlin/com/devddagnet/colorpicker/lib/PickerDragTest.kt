@@ -130,7 +130,7 @@ class PickerDragTest {
         var window by mutableStateOf(DpSize(411.dp, 891.dp))
         composeContentTestRule.setContent {
             Box(Modifier.size(window)) {
-                ColorPickerDialog(RED, onColorPick = {
+                ColorPickerSheet(RED, onColorPick = {
                 }, onDismissRequest = {}, colorPickerStrings = TEST_STRINGS)
             }
         }
@@ -153,7 +153,7 @@ class PickerDragTest {
         composeContentTestRule.setContent {
             val density = LocalDensity.current.density
             CompositionLocalProvider(LocalDensity provides Density(density, fontScale)) {
-                ColorPickerDialog(RED, onColorPick = {
+                ColorPickerSheet(RED, onColorPick = {
                 }, onDismissRequest = {}, colorPickerStrings = TEST_STRINGS)
             }
         }
@@ -199,7 +199,7 @@ class PickerDragTest {
     private fun setPicker() {
         Composer.setTracer(Recording(PACKAGE, opened))
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 RED,
                 onColorPick = { picked = it },
                 onDismissRequest = {},
@@ -248,7 +248,7 @@ private const val SHOWCASE = "PickerShowcase"
  *  but reads it while drawing, so it is not composed again either. Each arrangement wraps the
  *  sliders and joins this list in the test that lays it out. */
 private val UNDRAWN = listOf(
-    "ColorPickerDialog",
+    "ColorPickerSheet",
     "PickerLayoutChooser",
     "PickerBoard",
     "PickerSheet",

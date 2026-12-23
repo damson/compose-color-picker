@@ -33,7 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.devddagnet.colorpicker.lib.AlphaSlider
-import com.devddagnet.colorpicker.lib.ColorPickerDialog
+import com.devddagnet.colorpicker.lib.ColorPickerSheet
 import com.devddagnet.colorpicker.lib.ColorPickerStrings
 import com.devddagnet.colorpicker.lib.GradientSlider
 import com.devddagnet.colorpicker.lib.HsvColor
@@ -60,7 +60,7 @@ fun SampleScreen() {
             colorPickerStrings = strings,
         )
         if (isSheetOpen) {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = argb,
                 onColorPick = {
                     argb = it

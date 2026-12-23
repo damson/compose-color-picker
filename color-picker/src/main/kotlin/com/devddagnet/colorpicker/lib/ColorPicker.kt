@@ -83,7 +83,7 @@ import androidx.compose.ui.unit.DpSize
  *   strip of the window the sheet leaves free. None shows nothing there.
  */
 @Composable
-fun ColorPickerDialog(
+fun ColorPickerSheet(
     initialColor: Int,
     onColorPick: (Int) -> Unit,
     onDismissRequest: () -> Unit,
@@ -96,7 +96,7 @@ fun ColorPickerDialog(
     dimensions: ColorPickerDimensions = ColorPickerDefaults.dimensions(),
     finePointerDimensions: ColorPickerDimensions = ColorPickerDefaults.finePointerDimensions(),
     showcasePainter: Painter? = null,
-) = ColorPickerDialog(
+) = ColorPickerSheet(
     initialColor = initialColor,
     onColorPick = onColorPick,
     onDismissRequest = onDismissRequest,
@@ -113,10 +113,49 @@ fun ColorPickerDialog(
     hasFinePointer = isPointerFine(),
 )
 
+/** [ColorPickerSheet] under the name it shipped with in 0.1.0, which said it was a dialog. */
+@Deprecated(
+    "Renamed ColorPickerSheet: it composes into the host window, not a Dialog, and a dialog " +
+        "is only one of the shapes it takes.",
+    ReplaceWith(
+        "ColorPickerSheet(initialColor, onColorPick, onDismissRequest, onColorChange, " +
+            "isAlphaAdjustable, recentColors, colorPickerStrings, colors, shapes, dimensions, " +
+            "finePointerDimensions, showcasePainter)",
+    ),
+)
+@Composable
+fun ColorPickerDialog(
+    initialColor: Int,
+    onColorPick: (Int) -> Unit,
+    onDismissRequest: () -> Unit,
+    onColorChange: (Int) -> Unit = {},
+    isAlphaAdjustable: Boolean = true,
+    recentColors: List<Int> = emptyList(),
+    colorPickerStrings: ColorPickerStrings,
+    colors: ColorPickerColors = ColorPickerDefaults.colors(),
+    shapes: ColorPickerShapes = ColorPickerDefaults.shapes(),
+    dimensions: ColorPickerDimensions = ColorPickerDefaults.dimensions(),
+    finePointerDimensions: ColorPickerDimensions = ColorPickerDefaults.finePointerDimensions(),
+    showcasePainter: Painter? = null,
+) = ColorPickerSheet(
+    initialColor = initialColor,
+    onColorPick = onColorPick,
+    onDismissRequest = onDismissRequest,
+    onColorChange = onColorChange,
+    isAlphaAdjustable = isAlphaAdjustable,
+    recentColors = recentColors,
+    colorPickerStrings = colorPickerStrings,
+    colors = colors,
+    shapes = shapes,
+    dimensions = dimensions,
+    finePointerDimensions = finePointerDimensions,
+    showcasePainter = showcasePainter,
+)
+
 /** The picker, with the [pickerFold] across the window, in the window's coordinates, or none, and
  *  [hasFinePointer] when a mouse or a trackpad is there to point with. */
 @Composable
-internal fun ColorPickerDialog(
+internal fun ColorPickerSheet(
     initialColor: Int,
     onColorPick: (Int) -> Unit,
     onDismissRequest: () -> Unit,
@@ -363,7 +402,7 @@ internal fun PreviewWindow(content: @Composable () -> Unit) = PreviewTheme {
 @Preview(name = "The sheet on a phone", group = PICKER_PREVIEW_GROUP, widthDp = 411, heightDp = 891)
 @Composable
 internal fun ColorPickerSheetPreview() = PreviewWindow {
-    ColorPickerDialog(
+    ColorPickerSheet(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
@@ -380,7 +419,7 @@ internal fun ColorPickerSheetPreview() = PreviewWindow {
 )
 @Composable
 internal fun ColorPickerDialogPreview() = PreviewWindow {
-    ColorPickerDialog(
+    ColorPickerSheet(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
@@ -398,7 +437,7 @@ internal fun ColorPickerDialogPreview() = PreviewWindow {
 )
 @Composable
 internal fun ColorPickerSideSheetPreview() = PreviewWindow {
-    ColorPickerDialog(
+    ColorPickerSheet(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
@@ -416,7 +455,7 @@ internal fun ColorPickerSideSheetPreview() = PreviewWindow {
 )
 @Composable
 internal fun ColorPickerShortWindowPreview() = PreviewWindow {
-    ColorPickerDialog(
+    ColorPickerSheet(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         onColorPick = {},
@@ -425,7 +464,7 @@ internal fun ColorPickerShortWindowPreview() = PreviewWindow {
     )
 }
 
-/** Not captured: the 891x240 test in `ColorPickerDialogTest` holds the swatches' line there. */
+/** Not captured: the 891x240 test in `ColorPickerSheetTest` holds the swatches' line there. */
 @Preview(
     name = "The swatches on the buttons' line, in a window too short for their own",
     group = PICKER_PREVIEW_GROUP,
@@ -434,7 +473,7 @@ internal fun ColorPickerShortWindowPreview() = PreviewWindow {
 )
 @Composable
 internal fun ColorPickerShortSwatchLinePreview() = PreviewWindow {
-    ColorPickerDialog(
+    ColorPickerSheet(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(
             PREVIEW_RECENT_CORAL,

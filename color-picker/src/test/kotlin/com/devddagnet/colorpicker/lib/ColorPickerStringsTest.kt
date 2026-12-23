@@ -28,7 +28,7 @@ class ColorPickerStringsTest {
     @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
     fun `Should show only the words it was handed`() {
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 recentColors = listOf(TEAL),
                 onColorPick = {},
