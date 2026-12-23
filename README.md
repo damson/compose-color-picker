@@ -106,10 +106,11 @@ color being picked.
   so an accessibility service such as TalkBack can set them. The field offers four named steps
   (more and less saturated, lighter and darker) as custom accessibility actions.
 - **It is operable by keyboard.** Tab reaches the field and each slider, the arrow keys step them
-  (Shift for a larger step, Home and End for a slider's ends), and Escape dismisses the sheet once
-  a control in it has focus. A key that would not move the value moves focus instead, so a D-pad
-  is never held on one control. A ring in the theme's `secondary` marks the focused control, set
-  by `ColorPickerDefaults.colors(focusRing = ...)`.
+  (Shift for a larger step, Home and End for a slider's ends), and Escape dismisses the sheet. The
+  open sheet holds keyboard focus, so keys never reach the host's controls behind it. A key that
+  would not move the value moves focus instead, so a D-pad is never held on one control. A ring in
+  the theme's `secondary` marks the focused control, set by
+  `ColorPickerDefaults.colors(focusRing = ...)`.
 - **Every touch target is 48dp**, the sliders and the recent swatches included, even where what is
   drawn is smaller.
 - **Thumbs stay inside their control.** A thumb at either end of a track is not half clipped.

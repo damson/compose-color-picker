@@ -2,20 +2,26 @@ package com.devddagnet.colorpicker.lib
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
@@ -126,6 +132,77 @@ class KeyboardControlTest {
         assertThat(isDismissed).isTrue()
     }
 
+    /** Keys go to whatever holds focus, and the host's own control behind the sheet would take
+     *  them: a hue changed there comes back as a new initial color and restarts the sheet. */
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should keep keys from a host control behind the sheet once it opens`() {
+        val hostChanges = mutableListOf<HsvColor>()
+        var isSheetOpen by mutableStateOf(false)
+        composeContentTestRule.setContent {
+            HostWithSheet(isSheetOpen, onHostChange = {
+                hostChanges +=
+                    it
+            })
+        }
+        composeContentTestRule.onNodeWithTag(HOST_CONTROL).requestFocus()
+
+        isSheetOpen = true
+        composeContentTestRule.waitForIdle()
+        composeContentTestRule.onRoot().performKeyInput { pressKey(Key.DirectionRight) }
+
+        composeContentTestRule.onNodeWithTag(HOST_CONTROL).assertIsNotFocused()
+        assertThat(hostChanges).isEmpty()
+    }
+
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should keep Tab inside the sheet While it is open`() {
+        var isSheetOpen by mutableStateOf(false)
+        composeContentTestRule.setContent { HostWithSheet(isSheetOpen, onHostChange = {}) }
+        isSheetOpen = true
+        composeContentTestRule.waitForIdle()
+
+        repeat(TABS_PAST_EVERY_PART) {
+            composeContentTestRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+            composeContentTestRule.onNodeWithTag(HOST_CONTROL).assertIsNotFocused()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should dismiss On Escape straight after opening`() {
+        var isDismissed = false
+        composeContentTestRule.setContent {
+            ColorPickerSheet(
+                initialColor = START.toArgb(),
+                onColorPick = {},
+                onDismissRequest = { isDismissed = true },
+                colorPickerStrings = TEST_STRINGS,
+            )
+        }
+
+        composeContentTestRule.onRoot().performKeyInput { pressKey(Key.Escape) }
+
+        assertThat(isDismissed).isTrue()
+    }
+
+    /** A host as the sample is: its own focusable control, and the sheet over it while open. */
+    @androidx.compose.runtime.Composable
+    private fun HostWithSheet(isSheetOpen: Boolean, onHostChange: (HsvColor) -> Unit) = Box {
+        Column(Modifier.padding(16.dp)) {
+            HueSlider(START, onColorChange = onHostChange, Modifier.testTag(HOST_CONTROL))
+        }
+        if (isSheetOpen) {
+            ColorPickerSheet(
+                initialColor = START.toArgb(),
+                onColorPick = {},
+                onDismissRequest = {},
+                colorPickerStrings = TEST_STRINGS,
+            )
+        }
+    }
+
     /**
      * The pixel at the middle of the ring above the track: the slider is a touch target tall with
      * its track centred, and the ring's stroke is centred one and a half widths outside the track.
@@ -143,6 +220,11 @@ class KeyboardControlTest {
 }
 
 private const val CONTROL = "control"
+
+private const val HOST_CONTROL = "host control"
+
+/** More than the sheet's focusable parts, so the sequence reaches the end and would leave it. */
+private const val TABS_PAST_EVERY_PART = 10
 
 private val START = HsvColor(hue = 200f, saturation = 0.5f, value = 0.5f, alpha = 1f)
 
