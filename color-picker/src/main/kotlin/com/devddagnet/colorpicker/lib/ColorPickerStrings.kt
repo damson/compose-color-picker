@@ -25,7 +25,7 @@ import androidx.compose.runtime.Immutable
  * @param cancel the button that dismisses without one.
  */
 @Immutable
-data class ColorPickerStrings(
+class ColorPickerStrings(
     val title: String,
     val colorFieldArea: String,
     val hue: String,
@@ -39,4 +39,62 @@ data class ColorPickerStrings(
     val darker: String,
     val confirm: String,
     val cancel: String,
-)
+) {
+
+    /** @return these words, with the ones named replaced. */
+    fun copy(
+        title: String = this.title,
+        colorFieldArea: String = this.colorFieldArea,
+        hue: String = this.hue,
+        opacity: String = this.opacity,
+        selected: String = this.selected,
+        recent: String = this.recent,
+        useRecent: String = this.useRecent,
+        moreSaturated: String = this.moreSaturated,
+        lessSaturated: String = this.lessSaturated,
+        lighter: String = this.lighter,
+        darker: String = this.darker,
+        confirm: String = this.confirm,
+        cancel: String = this.cancel,
+    ): ColorPickerStrings = ColorPickerStrings(
+        title = title,
+        colorFieldArea = colorFieldArea,
+        hue = hue,
+        opacity = opacity,
+        selected = selected,
+        recent = recent,
+        useRecent = useRecent,
+        moreSaturated = moreSaturated,
+        lessSaturated = lessSaturated,
+        lighter = lighter,
+        darker = darker,
+        confirm = confirm,
+        cancel = cancel,
+    )
+
+    override fun equals(other: Any?): Boolean = other is ColorPickerStrings &&
+        title == other.title &&
+        colorFieldArea == other.colorFieldArea &&
+        hue == other.hue &&
+        opacity == other.opacity &&
+        selected == other.selected &&
+        recent == other.recent &&
+        useRecent == other.useRecent &&
+        moreSaturated == other.moreSaturated &&
+        lessSaturated == other.lessSaturated &&
+        lighter == other.lighter &&
+        darker == other.darker &&
+        confirm == other.confirm &&
+        cancel == other.cancel
+
+    override fun hashCode(): Int = hashOf(
+        title, colorFieldArea, hue, opacity, selected, recent, useRecent, moreSaturated,
+        lessSaturated, lighter, darker, confirm, cancel,
+    )
+
+    override fun toString(): String = "ColorPickerStrings(title=$title, " +
+        "colorFieldArea=$colorFieldArea, hue=$hue, opacity=$opacity, selected=$selected, " +
+        "recent=$recent, useRecent=$useRecent, moreSaturated=$moreSaturated, " +
+        "lessSaturated=$lessSaturated, lighter=$lighter, darker=$darker, confirm=$confirm, " +
+        "cancel=$cancel)"
+}

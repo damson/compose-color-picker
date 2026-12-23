@@ -7,6 +7,13 @@ may change in any 0.x release.
 
 ## [Unreleased]
 
+### Changed
+
+- `ColorPickerStrings`, `ColorPickerColors`, `ColorPickerShapes` and `ColorPickerDimensions` are
+  plain classes rather than data classes, so a field can be added later without breaking a library
+  compiled against an earlier version. Equality, `copy` with named arguments and `toString` are
+  unchanged; destructuring them (`componentN`) is gone.
+
 ### Removed
 
 - `Density.saturationValueThumbRadiusPx` from the public API. It converted the field's thumb radius

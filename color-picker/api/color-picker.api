@@ -8,10 +8,6 @@ public final class com/devddagnet/colorpicker/lib/ColorControlsKt {
 public final class com/devddagnet/colorpicker/lib/ColorPickerColors {
 	public static final field $stable I
 	public synthetic fun <init> (JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1-0d7_KjU ()J
-	public final fun component2-0d7_KjU ()J
-	public final fun component3-0d7_KjU ()J
-	public final fun component4-0d7_KjU ()J
 	public final fun copy-jRlVdoo (JJJJ)Lcom/devddagnet/colorpicker/lib/ColorPickerColors;
 	public static synthetic fun copy-jRlVdoo$default (Lcom/devddagnet/colorpicker/lib/ColorPickerColors;JJJJILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerColors;
 	public fun equals (Ljava/lang/Object;)Z
@@ -37,18 +33,6 @@ public final class com/devddagnet/colorpicker/lib/ColorPickerDefaults {
 public final class com/devddagnet/colorpicker/lib/ColorPickerDimensions {
 	public static final field $stable I
 	public synthetic fun <init> (FFFFFFFFFFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1-D9Ej5fM ()F
-	public final fun component10 ()F
-	public final fun component11-D9Ej5fM ()F
-	public final fun component12 ()I
-	public final fun component2-D9Ej5fM ()F
-	public final fun component3-D9Ej5fM ()F
-	public final fun component4-D9Ej5fM ()F
-	public final fun component5-D9Ej5fM ()F
-	public final fun component6-D9Ej5fM ()F
-	public final fun component7-D9Ej5fM ()F
-	public final fun component8-D9Ej5fM ()F
-	public final fun component9-D9Ej5fM ()F
 	public final fun copy-3VebrXA (FFFFFFFFFFFI)Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;
 	public static synthetic fun copy-3VebrXA$default (Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;FFFFFFFFFFFIILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;
 	public fun equals (Ljava/lang/Object;)Z
@@ -75,9 +59,6 @@ public final class com/devddagnet/colorpicker/lib/ColorPickerKt {
 public final class com/devddagnet/colorpicker/lib/ColorPickerShapes {
 	public static final field $stable I
 	public fun <init> (Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;)V
-	public final fun component1 ()Landroidx/compose/ui/graphics/Shape;
-	public final fun component2 ()Landroidx/compose/ui/graphics/Shape;
-	public final fun component3 ()Landroidx/compose/ui/graphics/Shape;
 	public final fun copy (Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;)Lcom/devddagnet/colorpicker/lib/ColorPickerShapes;
 	public static synthetic fun copy$default (Lcom/devddagnet/colorpicker/lib/ColorPickerShapes;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;ILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerShapes;
 	public fun equals (Ljava/lang/Object;)Z
@@ -91,19 +72,6 @@ public final class com/devddagnet/colorpicker/lib/ColorPickerShapes {
 public final class com/devddagnet/colorpicker/lib/ColorPickerStrings {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()Ljava/lang/String;
-	public final fun component11 ()Ljava/lang/String;
-	public final fun component12 ()Ljava/lang/String;
-	public final fun component13 ()Ljava/lang/String;
-	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Ljava/lang/String;
-	public final fun component4 ()Ljava/lang/String;
-	public final fun component5 ()Ljava/lang/String;
-	public final fun component6 ()Ljava/lang/String;
-	public final fun component7 ()Ljava/lang/String;
-	public final fun component8 ()Ljava/lang/String;
-	public final fun component9 ()Ljava/lang/String;
 	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;
 	public static synthetic fun copy$default (Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;
 	public fun equals (Ljava/lang/Object;)Z
