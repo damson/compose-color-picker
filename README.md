@@ -105,6 +105,11 @@ color being picked.
 - **It is operable without dragging.** The sliders expose their range and a `setProgress` action,
   so an accessibility service such as TalkBack can set them. The field offers four named steps
   (more and less saturated, lighter and darker) as custom accessibility actions.
+- **It is operable by keyboard.** Tab reaches the field and each slider, the arrow keys step them
+  (Shift for a larger step, Home and End for a slider's ends), and Escape dismisses the sheet. A
+  key that would not move the value moves focus instead, so a D-pad is never held on one control.
+  A ring in the theme's `secondary` marks the focused control, set by
+  `ColorPickerDefaults.colors(focusRing = ...)`.
 - **Every touch target is 48dp**, the sliders and the recent swatches included, even where what is
   drawn is smaller.
 - **Thumbs stay inside their control.** A thumb at either end of a track is not half clipped.
@@ -134,8 +139,8 @@ a finger.
 
 ## Testing approach
 
-136 JVM tests under Robolectric, twelve of which compare screenshot goldens with Roborazzi; those
-goldens are also [the gallery](docs/gallery.md). The layout tests run the picker in each window
+JVM tests under Robolectric, the screenshot ones comparing goldens with Roborazzi; those goldens
+are also [the gallery](docs/gallery.md). The layout tests run the picker in each window
 class with a Robolectric qualifier, and pass a hinge in directly, so no foldable is needed to run
 them. CI fails a screenshot run that compared zero images, because a Roborazzi check whose tests
 did not run reports success. `HsvColor` and `ThumbTrack` are gated at 100% of lines and branches,

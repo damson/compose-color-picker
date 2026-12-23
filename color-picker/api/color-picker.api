@@ -7,10 +7,11 @@ public final class com/devddagnet/colorpicker/lib/ColorControlsKt {
 
 public final class com/devddagnet/colorpicker/lib/ColorPickerColors {
 	public static final field $stable I
-	public synthetic fun <init> (JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun copy-jRlVdoo (JJJJ)Lcom/devddagnet/colorpicker/lib/ColorPickerColors;
-	public static synthetic fun copy-jRlVdoo$default (Lcom/devddagnet/colorpicker/lib/ColorPickerColors;JJJJILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerColors;
+	public synthetic fun <init> (JJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-t635Npw (JJJJJ)Lcom/devddagnet/colorpicker/lib/ColorPickerColors;
+	public static synthetic fun copy-t635Npw$default (Lcom/devddagnet/colorpicker/lib/ColorPickerColors;JJJJJILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerColors;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFocusRing-0d7_KjU ()J
 	public final fun getPopoverScrim-0d7_KjU ()J
 	public final fun getScrim-0d7_KjU ()J
 	public final fun getThumb-0d7_KjU ()J
@@ -22,21 +23,22 @@ public final class com/devddagnet/colorpicker/lib/ColorPickerColors {
 public final class com/devddagnet/colorpicker/lib/ColorPickerDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/devddagnet/colorpicker/lib/ColorPickerDefaults;
-	public final fun colors-jRlVdoo (JJJJ)Lcom/devddagnet/colorpicker/lib/ColorPickerColors;
-	public static synthetic fun colors-jRlVdoo$default (Lcom/devddagnet/colorpicker/lib/ColorPickerDefaults;JJJJILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerColors;
-	public final fun dimensions-3VebrXA (FFFFFFFFFFFI)Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;
-	public static synthetic fun dimensions-3VebrXA$default (Lcom/devddagnet/colorpicker/lib/ColorPickerDefaults;FFFFFFFFFFFIILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;
+	public final fun colors-t635Npw (JJJJJ)Lcom/devddagnet/colorpicker/lib/ColorPickerColors;
+	public static synthetic fun colors-t635Npw$default (Lcom/devddagnet/colorpicker/lib/ColorPickerDefaults;JJJJJILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerColors;
+	public final fun dimensions-ZiAV-VA (FFFFFFFFFFFIF)Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;
+	public static synthetic fun dimensions-ZiAV-VA$default (Lcom/devddagnet/colorpicker/lib/ColorPickerDefaults;FFFFFFFFFFFIFILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;
 	public final fun finePointerDimensions ()Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;
 	public final fun shapes (Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/runtime/Composer;II)Lcom/devddagnet/colorpicker/lib/ColorPickerShapes;
 }
 
 public final class com/devddagnet/colorpicker/lib/ColorPickerDimensions {
 	public static final field $stable I
-	public synthetic fun <init> (FFFFFFFFFFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun copy-3VebrXA (FFFFFFFFFFFI)Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;
-	public static synthetic fun copy-3VebrXA$default (Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;FFFFFFFFFFFIILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;
+	public synthetic fun <init> (FFFFFFFFFFFIFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-ZiAV-VA (FFFFFFFFFFFIF)Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;
+	public static synthetic fun copy-ZiAV-VA$default (Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;FFFFFFFFFFFIFILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBetweenControls-D9Ej5fM ()F
+	public final fun getFocusRingWidth-D9Ej5fM ()F
 	public final fun getRecentSwatch-D9Ej5fM ()F
 	public final fun getRecentsShown ()I
 	public final fun getSheetPadding-D9Ej5fM ()F

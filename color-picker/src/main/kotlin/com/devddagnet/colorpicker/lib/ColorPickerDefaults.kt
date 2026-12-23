@@ -27,17 +27,23 @@ object ColorPickerDefaults {
      * @param popoverScrim over the content beside the popover: lighter than [scrim], so
      *   that content stays readable, and dark enough that the color shown on it stands
      *   out from a busy background.
+     * @param focusRing the ring drawn around a control a keyboard has focused, on the surface
+     *   outside it rather than over its colors, so it reads whatever hue is under the thumb.
+     *   [Color.Unspecified] takes the ambient [MaterialTheme]'s `secondary`, Material 3's focus
+     *   indicator color.
      */
     fun colors(
         thumb: Color = Color.White,
         thumbCore: Color = Color.Black,
         scrim: Color = Color.Black.copy(alpha = 0.6f),
         popoverScrim: Color = Color.Black.copy(alpha = 0.5f),
+        focusRing: Color = Color.Unspecified,
     ): ColorPickerColors = ColorPickerColors(
         thumb = thumb,
         thumbCore = thumbCore,
         scrim = scrim,
         popoverScrim = popoverScrim,
+        focusRing = focusRing,
     )
 
     /**
@@ -75,6 +81,9 @@ object ColorPickerDefaults {
      * @param touchTarget the least a slider or a recent swatch answers a touch
      *   across, Material's minimum, however small it is drawn.
      * @param recentsShown at most: the swatches' line shows as many of these as it holds.
+     * @param focusRingWidth of the ring around a focused control, which stands as far clear of
+     *   the control as it is wide. 2dp is the least WCAG 2.2's focus appearance criterion asks of
+     *   an indicator drawn around a control's perimeter.
      */
     fun dimensions(
         sheetPadding: Dp = 16.dp,
@@ -89,6 +98,7 @@ object ColorPickerDefaults {
         thumbCoreRatio: Float = 0.6f,
         touchTarget: Dp = 48.dp,
         recentsShown: Int = 4,
+        focusRingWidth: Dp = 2.dp,
     ): ColorPickerDimensions = ColorPickerDimensions(
         sheetPadding = sheetPadding,
         betweenControls = betweenControls,
@@ -102,6 +112,7 @@ object ColorPickerDefaults {
         thumbCoreRatio = thumbCoreRatio,
         touchTarget = touchTarget,
         recentsShown = recentsShown,
+        focusRingWidth = focusRingWidth,
     )
 
     /** The sizes a fine pointer gets in the popover. Every size not set here is
@@ -127,6 +138,7 @@ class ColorPickerColors(
     val thumbCore: Color,
     val scrim: Color,
     val popoverScrim: Color,
+    val focusRing: Color,
 ) {
 
     /** @return these colors, with the ones named replaced. */
@@ -135,18 +147,20 @@ class ColorPickerColors(
         thumbCore: Color = this.thumbCore,
         scrim: Color = this.scrim,
         popoverScrim: Color = this.popoverScrim,
-    ): ColorPickerColors = ColorPickerColors(thumb, thumbCore, scrim, popoverScrim)
+        focusRing: Color = this.focusRing,
+    ): ColorPickerColors = ColorPickerColors(thumb, thumbCore, scrim, popoverScrim, focusRing)
 
     override fun equals(other: Any?): Boolean = other is ColorPickerColors &&
         thumb == other.thumb &&
         thumbCore == other.thumbCore &&
         scrim == other.scrim &&
-        popoverScrim == other.popoverScrim
+        popoverScrim == other.popoverScrim &&
+        focusRing == other.focusRing
 
-    override fun hashCode(): Int = hashOf(thumb, thumbCore, scrim, popoverScrim)
+    override fun hashCode(): Int = hashOf(thumb, thumbCore, scrim, popoverScrim, focusRing)
 
     override fun toString(): String = "ColorPickerColors(thumb=$thumb, thumbCore=$thumbCore, " +
-        "scrim=$scrim, popoverScrim=$popoverScrim)"
+        "scrim=$scrim, popoverScrim=$popoverScrim, focusRing=$focusRing)"
 }
 
 /** Built by [ColorPickerDefaults.shapes], which documents each value. */
@@ -186,6 +200,7 @@ class ColorPickerDimensions(
     val thumbCoreRatio: Float,
     val touchTarget: Dp,
     val recentsShown: Int,
+    val focusRingWidth: Dp,
 ) {
 
     /** @return these dimensions, with the ones named replaced. */
@@ -202,6 +217,7 @@ class ColorPickerDimensions(
         thumbCoreRatio: Float = this.thumbCoreRatio,
         touchTarget: Dp = this.touchTarget,
         recentsShown: Int = this.recentsShown,
+        focusRingWidth: Dp = this.focusRingWidth,
     ): ColorPickerDimensions = ColorPickerDimensions(
         sheetPadding = sheetPadding,
         betweenControls = betweenControls,
@@ -215,6 +231,7 @@ class ColorPickerDimensions(
         thumbCoreRatio = thumbCoreRatio,
         touchTarget = touchTarget,
         recentsShown = recentsShown,
+        focusRingWidth = focusRingWidth,
     )
 
     override fun equals(other: Any?): Boolean = other is ColorPickerDimensions &&
@@ -231,18 +248,21 @@ class ColorPickerDimensions(
         // to itself, and a value unequal to itself never lets Compose skip.
         thumbCoreRatio.equals(other.thumbCoreRatio) &&
         touchTarget == other.touchTarget &&
-        recentsShown == other.recentsShown
+        recentsShown == other.recentsShown &&
+        focusRingWidth == other.focusRingWidth
 
     override fun hashCode(): Int = hashOf(
         sheetPadding, betweenControls, windowMargin, sheetWidthCap, sliderHeight, smallestArea,
         swatch, recentSwatch, thumbRadius, thumbCoreRatio, touchTarget, recentsShown,
+        focusRingWidth,
     )
 
     override fun toString(): String = "ColorPickerDimensions(sheetPadding=$sheetPadding, " +
         "betweenControls=$betweenControls, windowMargin=$windowMargin, " +
         "sheetWidthCap=$sheetWidthCap, sliderHeight=$sliderHeight, smallestArea=$smallestArea, " +
         "swatch=$swatch, recentSwatch=$recentSwatch, thumbRadius=$thumbRadius, " +
-        "thumbCoreRatio=$thumbCoreRatio, touchTarget=$touchTarget, recentsShown=$recentsShown)"
+        "thumbCoreRatio=$thumbCoreRatio, touchTarget=$touchTarget, recentsShown=$recentsShown, " +
+        "focusRingWidth=$focusRingWidth)"
 }
 
 /** The hash a data class gives the same [fields], in order. */
