@@ -31,10 +31,13 @@ dependencies {
 
 ## The pieces in your own layout
 
-Every control takes an `HsvColor` and hands back a new one, so the color stays in your state:
+Every control takes an `HsvColor` and hands back a new one, so the color stays in your state.
+`HsvColorSaver` keeps it across a rotation, a grey's hue included, which packed ARGB would lose:
 
 ```kotlin
-var color by remember { mutableStateOf(HsvColor(hue = 210f, saturation = 0.7f, value = 0.9f, alpha = 1f)) }
+var color by rememberSaveable(stateSaver = HsvColorSaver) {
+    mutableStateOf(HsvColor(hue = 210f, saturation = 0.7f, value = 0.9f, alpha = 1f))
+}
 
 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
     SaturationValueArea(
