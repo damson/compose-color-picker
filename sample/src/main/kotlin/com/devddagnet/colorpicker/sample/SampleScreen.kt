@@ -37,6 +37,7 @@ import com.devddagnet.colorpicker.lib.ColorPickerSheet
 import com.devddagnet.colorpicker.lib.ColorPickerStrings
 import com.devddagnet.colorpicker.lib.GradientSlider
 import com.devddagnet.colorpicker.lib.HsvColor
+import com.devddagnet.colorpicker.lib.HsvColorSaver
 import com.devddagnet.colorpicker.lib.HueSlider
 import com.devddagnet.colorpicker.lib.SaturationValueArea
 import com.devddagnet.colorpicker.lib.toHsvColor
@@ -47,23 +48,27 @@ import com.devddagnet.colorpicker.lib.toHsvColor
  */
 @Composable
 fun SampleScreen() {
-    var argb by rememberSaveable { mutableStateOf(START_COLOR) }
+    // HsvColor, not packed ARGB: ARGB keeps 8 bits a channel and no hue for a grey, and a color
+    // rebuilt from it after each change snaps every thumb to the rounded value.
+    var hsvColor by rememberSaveable(stateSaver = HsvColorSaver) {
+        mutableStateOf(START_COLOR.toHsvColor())
+    }
     var recentColors by rememberSaveable { mutableStateOf(listOf<Int>()) }
     var isSheetOpen by rememberSaveable { mutableStateOf(false) }
     val strings = pickerStrings()
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         PiecesColumn(
-            hsvColor = argb.toHsvColor(),
-            onColorChange = { argb = it.toArgb() },
+            hsvColor = hsvColor,
+            onColorChange = { hsvColor = it },
             onOpenSheetClick = { isSheetOpen = true },
             colorPickerStrings = strings,
         )
         if (isSheetOpen) {
             ColorPickerSheet(
-                initialColor = argb,
+                initialColor = hsvColor.toArgb(),
                 onColorPick = {
-                    argb = it
+                    hsvColor = it.toHsvColor()
                     recentColors = (listOf(it) + recentColors).distinct().take(RECENTS_KEPT)
                     isSheetOpen = false
                 },
