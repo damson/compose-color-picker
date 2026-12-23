@@ -87,7 +87,7 @@ class ColorShowcaseTest {
     fun `Should still dismiss When the tap lands on the color shown on the board`() {
         var dismissals = 0
         composeContentTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = RED,
                 onColorPick = {},
                 onDismissRequest = { dismissals++ },
@@ -109,7 +109,7 @@ class ColorShowcaseTest {
     fun `Should draw the color on the board beside the sheet In a right-to-left layout`() {
         composeContentTestRule.setContent {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                ColorPickerDialog(
+                ColorPickerSheet(
                     initialColor = RED,
                     onColorPick = {},
                     onDismissRequest = {},

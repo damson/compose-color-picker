@@ -61,7 +61,7 @@ both ends, and maps a touch back to the value without the thumb lagging the fing
 
 ```kotlin
 if (isPickerOpen) {
-    ColorPickerDialog(
+    ColorPickerSheet(
         initialColor = argb,
         onColorPick = { picked ->
             argb = picked

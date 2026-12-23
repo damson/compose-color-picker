@@ -45,7 +45,7 @@ Paths are under `color-picker/src/main/kotlin/com/devddagnet/colorpicker/lib/`.
 
 - **The sheet composes into the host window, never a `Dialog`.** A new window takes no input until
   its first frame commits, so the picking tap right after opening would be dropped.
-  `ColorPickerDialogTest` holds this.
+  `ColorPickerSheetTest` holds this.
 - **`ColorPickerStrings` has no defaults, on purpose.** A fallback in one language is what a host
   forgets to replace. Do not add a resource-backed default.
 - **A comment earns its place only as a platform trap, the derivation behind a number, or a decision

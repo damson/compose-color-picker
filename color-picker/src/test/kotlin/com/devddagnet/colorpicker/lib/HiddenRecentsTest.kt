@@ -29,7 +29,7 @@ class HiddenRecentsTest {
     @Test
     fun `Should give a screen reader only the recents the line shows`() {
         androidComposeTestRule.setContent {
-            ColorPickerDialog(
+            ColorPickerSheet(
                 initialColor = 0xFF3366CC.toInt(),
                 recentColors = listOf(
                     0xFF17A2B8.toInt(),

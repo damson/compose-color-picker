@@ -25,7 +25,7 @@ import org.robolectric.annotation.GraphicsMode
  *  cannot leave it out; Robolectric and JUnit read both annotations from the superclass. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-abstract class ColorPickerDialogTestBase {
+abstract class ColorPickerSheetTestBase {
 
     @get:Rule
     val composeContentTestRule = createComposeRule()
@@ -100,11 +100,11 @@ abstract class ColorPickerDialogTestBase {
             CompositionLocalProvider(LocalLayoutDirection provides direction) {
                 val strings = TEST_STRINGS
                 if (fold == null) {
-                    ColorPickerDialog(RED, onColorPick = {
+                    ColorPickerSheet(RED, onColorPick = {
                     }, onDismissRequest = {
                     }, recentColors = recentColors, colorPickerStrings = strings)
                 } else {
-                    ColorPickerDialog(RED, {
+                    ColorPickerSheet(RED, {
                     }, {
                     }, recentColors = recentColors, colorPickerStrings = strings, pickerFold = fold)
                 }
