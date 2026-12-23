@@ -48,8 +48,8 @@ import com.devddagnet.colorpicker.lib.toHsvColor
  */
 @Composable
 fun SampleScreen() {
-    // HsvColor rather than packed ARGB: ARGB keeps 8 bits a channel and no hue for a grey, so
-    // every change would come back rounded and each thumb would snap to the rounded color.
+    // HsvColor, not packed ARGB: ARGB keeps 8 bits a channel and no hue for a grey, and a color
+    // rebuilt from it after each change snaps every thumb to the rounded value.
     var hsvColor by rememberSaveable(stateSaver = HsvColorSaver) {
         mutableStateOf(START_COLOR.toHsvColor())
     }
