@@ -14,6 +14,12 @@ may change in any 0.x release.
   compiled against an earlier version. Equality, `copy` with named arguments and `toString` are
   unchanged; destructuring them (`componentN`) is gone.
 
+### Removed
+
+- `Density.saturationValueThumbRadiusPx` from the public API. It converted the field's thumb radius
+  to pixels for the library's own drawing. Convert the radius in a `Density` scope instead:
+  `with(density) { dimensions.thumbRadius.toPx() }`.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added
