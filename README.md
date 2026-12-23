@@ -74,6 +74,10 @@ if (isPickerOpen) {
 Confirming does not close the sheet: `onColorPick` hands the color back and the caller closes it,
 as above. Cancel, a tap outside the sheet and the back gesture all call `onDismissRequest`.
 
+To preview the color on your own content while it is picked, pass `onColorChange`: it is called
+each time the color changes. Dismissing does not call it back with the color the sheet opened on,
+so restore your own in `onDismissRequest`.
+
 **It composes into your window, not into a `Dialog` window of its own.** A new window takes no
 input until its first frame is committed, so the tap straight after opening, which is usually the
 picking tap, would be dropped. Place the call where it can cover your content, at the root of the

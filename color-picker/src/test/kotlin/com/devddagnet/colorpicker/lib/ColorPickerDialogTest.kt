@@ -189,6 +189,70 @@ class ColorPickerDialogTest : ColorPickerDialogTestBase() {
         assertThat(picked).isEqualTo(TEAL)
     }
 
+    @Test
+    fun `Should report each change while the color is picked`() {
+        val reported = mutableListOf<Int>()
+        var picked = 0
+        composeContentTestRule.setContent {
+            ColorPickerDialog(
+                initialColor = RED,
+                onColorPick = { picked = it },
+                onDismissRequest = {},
+                onColorChange = { reported += it },
+                colorPickerStrings = TEST_STRINGS,
+            )
+        }
+
+        composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.hue)
+            .performTouchInput { swipe(start = centerLeft, end = center) }
+        composeContentTestRule.onNodeWithText(TEST_STRINGS.confirm).performClick()
+
+        assertThat(reported).isNotEmpty.doesNotContain(RED).doesNotHaveDuplicates()
+        assertThat(reported.last()).isEqualTo(picked)
+    }
+
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should report a recent color on the tap that picks it`() {
+        val reported = mutableListOf<Int>()
+        composeContentTestRule.setContent {
+            ColorPickerDialog(
+                initialColor = RED,
+                recentColors = listOf(TEAL),
+                onColorPick = {},
+                onDismissRequest = {},
+                onColorChange = { reported += it },
+                colorPickerStrings = TEST_STRINGS,
+            )
+        }
+
+        composeContentTestRule.onAllNodesWithContentDescription(TEST_STRINGS.recent)[0]
+            .performTouchInput { click(center) }
+
+        assertThat(reported).containsExactly(TEAL)
+    }
+
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should report nothing for a tap that leaves the color as it was`() {
+        val reported = mutableListOf<Int>()
+        composeContentTestRule.setContent {
+            ColorPickerDialog(
+                initialColor = TEAL,
+                recentColors = listOf(TEAL),
+                onColorPick = {},
+                onDismissRequest = {},
+                onColorChange = { reported += it },
+                colorPickerStrings = TEST_STRINGS,
+            )
+        }
+
+        composeContentTestRule.onAllNodesWithContentDescription(TEST_STRINGS.recent)[0]
+            .performTouchInput { click(center) }
+
+        assertThat(reported).isEmpty()
+    }
+
     /** Sampled away from both thumbs, and compared by hue, which a neutral backing behind the
      *  opacity track does not move. */
     @Test

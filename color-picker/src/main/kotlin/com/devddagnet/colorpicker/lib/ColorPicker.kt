@@ -65,6 +65,10 @@ import androidx.compose.ui.unit.DpSize
  *   button is pressed. This does not dismiss the picker: the caller does.
  * @param onDismissRequest called for the cancel button, a tap on the scrim and the
  *   back gesture alike.
+ * @param onColorChange the color being picked, packed as ARGB, each time it changes while the
+ *   picker is open: a drag, a slider, a recent swatch. Not called on opening, nor for a change
+ *   that leaves the packed color as it was. Dismissing does not call it back with [initialColor]:
+ *   a host previewing the color restores its own in [onDismissRequest].
  * @param recentColors offered beside the swatch, newest first, packed as ARGB.
  *   At most [ColorPickerDimensions.recentsShown] are shown, fewer where their line holds fewer.
  * @param isAlphaAdjustable whether the opacity slider is offered. Without it, the
@@ -82,6 +86,7 @@ fun ColorPickerDialog(
     initialColor: Int,
     onColorPick: (Int) -> Unit,
     onDismissRequest: () -> Unit,
+    onColorChange: (Int) -> Unit = {},
     isAlphaAdjustable: Boolean = true,
     recentColors: List<Int> = emptyList(),
     colorPickerStrings: ColorPickerStrings,
@@ -94,6 +99,7 @@ fun ColorPickerDialog(
     initialColor = initialColor,
     onColorPick = onColorPick,
     onDismissRequest = onDismissRequest,
+    onColorChange = onColorChange,
     isAlphaAdjustable = isAlphaAdjustable,
     recentColors = recentColors,
     colorPickerStrings = colorPickerStrings,
@@ -113,6 +119,7 @@ internal fun ColorPickerDialog(
     initialColor: Int,
     onColorPick: (Int) -> Unit,
     onDismissRequest: () -> Unit,
+    onColorChange: (Int) -> Unit = {},
     isAlphaAdjustable: Boolean = true,
     recentColors: List<Int> = emptyList(),
     colorPickerStrings: ColorPickerStrings,
@@ -134,7 +141,11 @@ internal fun ColorPickerDialog(
     }
     val pickerParts = PickerParts(
         color = { hsvColor },
-        onColorChange = { hsvColor = it },
+        onColorChange = { changed ->
+            val changedArgb = changed.toArgb()
+            if (changedArgb != hsvColor.toArgb()) onColorChange(changedArgb)
+            hsvColor = changed
+        },
         isAlphaAdjustable = isAlphaAdjustable,
         recentColors = recentColors.take(dimensions.recentsShown),
         onConfirmClick = { onColorPick(hsvColor.toArgb()) },

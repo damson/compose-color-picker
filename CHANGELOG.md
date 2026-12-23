@@ -7,6 +7,12 @@ may change in any 0.x release.
 
 ## [Unreleased]
 
+### Added
+
+- `onColorChange` on `ColorPickerDialog`, reporting the color each time it changes while the sheet
+  is open, so a host can preview it on its own content. It sits after `onDismissRequest`, so a call
+  that passed `isAlphaAdjustable` and the parameters after it by position needs them named.
+
 ### Changed
 
 - `ColorPickerStrings`, `ColorPickerColors`, `ColorPickerShapes` and `ColorPickerDimensions` are
