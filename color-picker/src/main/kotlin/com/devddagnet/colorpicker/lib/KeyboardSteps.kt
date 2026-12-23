@@ -1,11 +1,15 @@
 package com.devddagnet.colorpicker.lib
 
+import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.key.Key
@@ -77,13 +81,28 @@ internal fun Modifier.focusRing(isFocused: () -> Boolean, shape: Shape, color: C
         val widthPx = width.toPx()
         // The stroke is centred on the outline, so the gap of one width plus half the stroke.
         val outsetPx = widthPx * RING_CENTRE_IN_WIDTHS
-        val outline = shape.createOutline(
-            Size(size.width + 2 * outsetPx, size.height + 2 * outsetPx),
-            layoutDirection,
-            this,
-        )
-        translate(-outsetPx, -outsetPx) { drawOutline(outline, color, style = Stroke(widthPx)) }
+        translate(-outsetPx, -outsetPx) {
+            drawOutline(ringOutline(shape, outsetPx), color, style = Stroke(widthPx))
+        }
     }
+
+/**
+ * [shape] grown by [outsetPx] on every side, its corners growing by as much, so the ring runs
+ * concentric with the control: a shape scaled up keeps its corners' radius, which then reads tight
+ * at that distance. A shape without corners to grow is scaled up instead.
+ */
+private fun DrawScope.ringOutline(shape: Shape, outsetPx: Float): Outline {
+    val grownSize = Size(size.width + 2 * outsetPx, size.height + 2 * outsetPx)
+    val cornerBasedShape = shape as? CornerBasedShape
+        ?: return shape.createOutline(grownSize, layoutDirection, this)
+    fun grown(cornerSize: CornerSize) = CornerSize(cornerSize.toPx(size, this) + outsetPx)
+    return cornerBasedShape.copy(
+        topStart = grown(cornerBasedShape.topStart),
+        topEnd = grown(cornerBasedShape.topEnd),
+        bottomEnd = grown(cornerBasedShape.bottomEnd),
+        bottomStart = grown(cornerBasedShape.bottomStart),
+    ).createOutline(grownSize, layoutDirection, this)
+}
 
 /** A hundredth: the hue in 3.6° steps, finer than a finger lands on a phone-width track. */
 internal const val KEY_STEP = 0.01f

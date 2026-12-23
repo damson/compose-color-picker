@@ -82,8 +82,10 @@ object ColorPickerDefaults {
      *   across, Material's minimum, however small it is drawn.
      * @param recentsShown at most: the swatches' line shows as many of these as it holds.
      * @param focusRingWidth of the ring around a focused control, which stands as far clear of
-     *   the control as it is wide. 2dp is the least WCAG 2.2's focus appearance criterion asks of
-     *   an indicator drawn around a control's perimeter.
+     *   the control as it is wide. Wider than the 2dp ring around the chosen swatch, so focus
+     *   does not read as a selection, and above the 2dp WCAG 2.2's focus appearance criterion asks
+     *   of an indicator drawn around a control's perimeter. The ring reaches twice this beyond the
+     *   control, so a [sheetPadding] narrower than that clips it at the sheet's edge.
      */
     fun dimensions(
         sheetPadding: Dp = 16.dp,
@@ -98,7 +100,7 @@ object ColorPickerDefaults {
         thumbCoreRatio: Float = 0.6f,
         touchTarget: Dp = 48.dp,
         recentsShown: Int = 4,
-        focusRingWidth: Dp = 2.dp,
+        focusRingWidth: Dp = 3.dp,
     ): ColorPickerDimensions = ColorPickerDimensions(
         sheetPadding = sheetPadding,
         betweenControls = betweenControls,

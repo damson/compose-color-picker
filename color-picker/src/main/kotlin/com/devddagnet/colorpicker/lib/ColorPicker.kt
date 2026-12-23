@@ -69,7 +69,7 @@ import androidx.compose.ui.unit.DpSize
  * @param onColorPick the chosen color, packed as ARGB, when the confirm
  *   button is pressed. This does not dismiss the picker: the caller does.
  * @param onDismissRequest called for the cancel button, a tap on the scrim, the
- *   back gesture and Escape on a keyboard alike.
+ *   back gesture alike, and for Escape once a keyboard has focused a control in the sheet.
  * @param onColorChange the color being picked, packed as ARGB, each time it changes while the
  *   picker is open: a drag, a slider, a recent swatch. Not called on opening, nor when a new
  *   [initialColor] restarts the picker, nor for a change that leaves the packed color as it was.
@@ -207,9 +207,10 @@ internal fun ColorPickerSheet(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            // Reaches here only from a focused control inside, none of which takes Escape.
+            // Reaches here only from a focused control inside, none of which takes Escape. On
+            // the release, which a held key sends once where it repeats the press.
             .onKeyEvent { event ->
-                (event.key == Key.Escape && event.type == KeyEventType.KeyDown)
+                (event.key == Key.Escape && event.type == KeyEventType.KeyUp)
                     .also { if (it) onDismissRequest() }
             }
             .onGloballyPositioned {
