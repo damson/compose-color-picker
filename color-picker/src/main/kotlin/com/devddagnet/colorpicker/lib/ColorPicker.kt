@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,9 +29,18 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInParent
@@ -63,8 +73,8 @@ import androidx.compose.ui.unit.DpSize
  *   restarts the picker on the new value and discards anything picked since.
  * @param onColorPick the chosen color, packed as ARGB, when the confirm
  *   button is pressed. This does not dismiss the picker: the caller does.
- * @param onDismissRequest called for the cancel button, a tap on the scrim and the
- *   back gesture alike.
+ * @param onDismissRequest called for the cancel button, a tap on the scrim, the
+ *   back gesture and Escape alike.
  * @param onColorChange the color being picked, packed as ARGB, each time it changes while the
  *   picker is open: a drag, a slider, a recent swatch. Not called on opening, nor when a new
  *   [initialColor] restarts the picker, nor for a change that leaves the packed color as it was.
@@ -195,6 +205,12 @@ internal fun ColorPickerSheet(
         shapes = shapes,
         dimensions = dimensions,
     )
+    // Keyboard focus moves into the sheet as it opens, onto the sheet itself rather than a
+    // control so nothing is ringed for a touch, and stays there until it closes: the sheet
+    // shares the host's window, and a key reaching a host control behind it would change
+    // the host's color, which a host passes back as initialColor and so restarts the sheet.
+    val sheetFocusRequester = remember { FocusRequester() }
+    LaunchedEffect(sheetFocusRequester) { sheetFocusRequester.requestFocus() }
     // Where the picker starts in the window, which the hinge's bounds are measured from:
     // the host's content can start under a bar where it does not draw edge to edge.
     var originDpOffset by remember { mutableStateOf<DpOffset?>(null) }
@@ -202,6 +218,15 @@ internal fun ColorPickerSheet(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
+            // No control inside takes Escape. On the release, which a held key sends once
+            // where it repeats the press.
+            .onKeyEvent { event ->
+                (event.key == Key.Escape && event.type == KeyEventType.KeyUp)
+                    .also { if (it) onDismissRequest() }
+            }
+            .focusRequester(sheetFocusRequester)
+            .focusProperties { onExit = { cancelFocusChange() } }
+            .focusTarget()
             .onGloballyPositioned {
                 originDpOffset =
                     with(density) { it.positionInWindow().run { DpOffset(x.toDp(), y.toDp()) } }

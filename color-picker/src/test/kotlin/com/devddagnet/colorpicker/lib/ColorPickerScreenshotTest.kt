@@ -17,7 +17,8 @@ import org.robolectric.annotation.GraphicsMode
  * Captures the `@Preview` functions rather than rebuilding the picker, so a
  * preview cannot go stale without a golden changing with it. One per container
  * the picker chooses, each in both modes, and together they are the gallery in
- * `docs/gallery.md` and the frames of the README's animation.
+ * `docs/gallery.md` and the frames of the README's animation; and the controls
+ * focused by a keyboard, which only the gallery shows.
  *
  * At mdpi, so a pixel is a dp and the images keep the windows' proportions to
  * each other. The whole window, scrim and all, over a photograph standing in for
@@ -57,6 +58,12 @@ abstract class ColorPickerScreenshots : GoldenScreenshots() {
     @Config(qualifiers = "+w1280dp-h800dp-land-mdpi")
     fun `a popover for a mouse or a trackpad`() =
         capture("color-picker-6-popover") { OverPhoto { ColorPickerPopoverPreview() } }
+
+    /** The controls alone, on the sheet's surface: the ring is the subject, not a container. */
+    @Test
+    @Config(qualifiers = "+w320dp-h380dp-port-mdpi")
+    fun `the controls with the hue slider focused by a keyboard`() =
+        capture("controls-keyboard-focus") { ControlsKeyboardFocusPreview() }
 }
 
 /** Trunk Bay, St John, US Virgin Islands: Ben Whitney's photograph, which he released

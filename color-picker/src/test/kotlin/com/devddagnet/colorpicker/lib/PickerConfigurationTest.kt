@@ -23,6 +23,7 @@ class PickerConfigurationTest {
         "thumbCore=$RED" to { it.copy(thumbCore = RED) },
         "scrim=$RED" to { it.copy(scrim = RED) },
         "popoverScrim=$RED" to { it.copy(popoverScrim = RED) },
+        "focusRing=$RED" to { it.copy(focusRing = RED) },
     ) { ColorPickerDefaults.colors() }
 
     @Test
@@ -48,6 +49,7 @@ class PickerConfigurationTest {
         "thumbCoreRatio=0.1" to { it.copy(thumbCoreRatio = 0.1f) },
         "touchTarget=$ONE_DP" to { it.copy(touchTarget = ONE_DP) },
         "recentsShown=1" to { it.copy(recentsShown = 1) },
+        "focusRingWidth=$ONE_DP" to { it.copy(focusRingWidth = ONE_DP) },
     ) { ColorPickerDefaults.dimensions() }
 
     @Test

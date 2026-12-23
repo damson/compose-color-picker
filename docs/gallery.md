@@ -1,6 +1,7 @@
 # Gallery
 
-The picker in each container it chooses, in light and dark mode. These are the screenshot goldens
+The picker in each container it chooses, and its controls focused by a keyboard, in light and
+dark mode. These are the screenshot goldens
 themselves, so they show what the current `main` draws: CI fails a change that alters any pixel
 beyond a slight color tolerance until the images are recorded again.
 
@@ -62,3 +63,13 @@ screen beside it readable.
 | Light | Dark |
 |---|---|
 | <a href="../color-picker/src/test/screenshots/color-picker-6-popover-light.png"><img src="../color-picker/src/test/screenshots/color-picker-6-popover-light.png" width="420" alt="A 1280 by 800 dp window in light mode. The picker is a compact popover with rounded corners near the bottom left corner. The rest of the window, the photograph lightly dimmed, shows the picture and stroke in the picked cyan."></a> | <a href="../color-picker/src/test/screenshots/color-picker-6-popover-dark.png"><img src="../color-picker/src/test/screenshots/color-picker-6-popover-dark.png" width="420" alt="The same popover for a mouse or a trackpad, in dark mode."></a> |
+
+## The controls, focused by a keyboard
+
+Tab or an arrow key moves focus onto a control, and a ring in the theme's `secondary` marks it,
+standing clear of the control so whatever hue is under the thumb cannot swallow it. Nothing is
+drawn until a keyboard focuses a control, so the containers above are unchanged.
+
+| Light | Dark |
+|---|---|
+| <a href="../color-picker/src/test/screenshots/controls-keyboard-focus-light.png"><img src="../color-picker/src/test/screenshots/controls-keyboard-focus-light.png" width="320" alt="The saturation and value field, the hue slider and the opacity slider on a light surface. A thin purple ring, separated from it by a narrow gap, follows the rounded outline of the hue slider, marking it as focused."></a> | <a href="../color-picker/src/test/screenshots/controls-keyboard-focus-dark.png"><img src="../color-picker/src/test/screenshots/controls-keyboard-focus-dark.png" width="320" alt="The same controls on a dark surface, the ring around the hue slider in a pale lilac."></a> |

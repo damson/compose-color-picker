@@ -2,6 +2,7 @@ package com.devddagnet.colorpicker.lib
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -23,11 +25,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
@@ -117,6 +124,9 @@ internal fun PickerColumn(
  * @param dimensions the thumb is sized from.
  * @param colorPickerStrings the words for the steps a screen reader or a switch takes
  *   across the color field area in place of a drag.
+ *
+ * Focusable by keyboard: the arrow keys step saturation across and value up and down, Shift
+ * taking a larger step, and a ring in [ColorPickerColors.focusRing] shows the focus.
  */
 @Composable
 fun SaturationValueArea(
@@ -139,6 +149,8 @@ fun SaturationValueArea(
     val currentHsvColor by rememberUpdatedState(hsvColor)
     val currentOnChange by rememberUpdatedState(onColorChange)
     val density = LocalDensity.current
+    var isFocused by remember { mutableStateOf(false) }
+    val focusRingColor = colors.focusRing.takeOrElse { MaterialTheme.colorScheme.secondary }
 
     fun update(positionOffset: Offset) {
         if (areaSize.width <= 0f || areaSize.height <= 0f) return
@@ -157,11 +169,15 @@ fun SaturationValueArea(
         }
     Canvas(
         modifier = modifier
+            .focusRing({ isFocused }, shape, focusRingColor, dimensions.focusRingWidth)
             .clip(shape)
             .onSizeChanged { areaSize = it.toSize() }
             .shadeSteps(color = {
                 currentHsvColor
             }, onColorChange = { currentOnChange(it) }, colorPickerStrings)
+            .onFocusChanged { isFocused = it.isFocused }
+            .onKeyEvent { event -> event.shade(currentHsvColor)?.also(currentOnChange) != null }
+            .focusable()
             .pointerInput(Unit) { detectTapGestures { update(it) } }
             .pointerInput(Unit) {
                 detectDragGestures { pointerInputChange, _ -> update(pointerInputChange.position) }
@@ -265,6 +281,10 @@ fun AlphaSlider(
  * @param colors what the thumb is painted.
  * @param shape the track and its thumb are clipped to.
  * @param dimensions the track's height comes from.
+ *
+ * Focusable by keyboard: left and right step the fraction, Shift taking a larger step, Home and
+ * End go to the ends, and a ring in [ColorPickerColors.focusRing] shows the focus. Up and down
+ * stay free to move focus between stacked controls.
  */
 @Composable
 fun GradientSlider(
@@ -282,6 +302,9 @@ fun GradientSlider(
     // Through state for the same reason as the area's: the drag handlers are
     // as old as the slider, the lambda they were given is not.
     val currentOnFraction by rememberUpdatedState(onFractionChange)
+    val currentFraction by rememberUpdatedState(fraction)
+    var isFocused by remember { mutableStateOf(false) }
+    val focusRingColor = colors.focusRing.takeOrElse { MaterialTheme.colorScheme.secondary }
 
     fun update(x: Float) {
         if (sliderSize.width <= 0f) return
@@ -301,6 +324,11 @@ fun GradientSlider(
                     true
                 }
             }
+            .onFocusChanged { isFocused = it.isFocused }
+            .onKeyEvent { event ->
+                event.sliderFraction(currentFraction)?.also(currentOnFraction) != null
+            }
+            .focusable()
             .pointerInput(Unit) { detectTapGestures { update(it.x) } }
             .pointerInput(Unit) {
                 detectDragGestures { pointerInputChange, _ ->
@@ -313,6 +341,7 @@ fun GradientSlider(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(dimensions.sliderHeight)
+                .focusRing({ isFocused }, shape, focusRingColor, dimensions.focusRingWidth)
                 .clip(shape)
                 .onSizeChanged { sliderSize = it.toSize() },
         ) {
@@ -433,6 +462,32 @@ internal fun AlphaSliderPreview() = ColorPickerPreview {
 @Composable
 internal fun AlphaSliderHalfPreview() = ColorPickerPreview {
     AlphaSlider(hsvColor = PREVIEW_HSV_COLOR.copy(alpha = 0.5f), onColorChange = {})
+}
+
+/** The controls as a keyboard leaves them, the hue slider focused and ringed. Focus is requested
+ *  once composed, which the interactive preview and the screenshot test both run. */
+@Preview(name = "Controls, the hue slider focused by a keyboard", group = PICKER_PREVIEW_GROUP)
+@Composable
+internal fun ControlsKeyboardFocusPreview() = ColorPickerPreview {
+    val focusRequester = remember { FocusRequester() }
+    val dimensions = ColorPickerDefaults.dimensions()
+    SaturationValueArea(
+        hsvColor = PREVIEW_HSV_COLOR,
+        onColorChange = {},
+        colorPickerStrings = PREVIEW_STRINGS,
+        modifier = Modifier
+            .fillMaxWidth()
+            .aspectRatio(1.5f),
+    )
+    HueSlider(
+        hsvColor = PREVIEW_HSV_COLOR,
+        onColorChange = {},
+        modifier = Modifier
+            .padding(top = dimensions.betweenControls)
+            .focusRequester(focusRequester),
+    )
+    AlphaSlider(hsvColor = PREVIEW_HSV_COLOR, onColorChange = {})
+    LaunchedEffect(focusRequester) { focusRequester.requestFocus() }
 }
 
 private val PREVIEW_SURFACE_WIDTH_DP = 320.dp

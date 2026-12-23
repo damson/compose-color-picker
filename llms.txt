@@ -16,12 +16,15 @@ as `com.github.damson:compose-color-picker`. One package: `com.devddagnet.colorp
   `rememberSaveable(stateSaver = HsvColorSaver)`, all four components, so a grey keeps its hue.
 - `SaturationValueArea(hsvColor, onColorChange, colorPickerStrings, modifier, colors, shape,
   dimensions)`: the two-dimensional field. Announced with `colorPickerStrings.colorFieldArea`, and
-  offers four custom accessibility actions to step saturation and value.
+  offers four custom accessibility actions to step saturation and value. Focusable: the arrow keys
+  step saturation across and value up and down, Shift for a larger step.
 - `HueSlider(hsvColor, onColorChange, modifier, colors, shape, dimensions)`.
 - `AlphaSlider(hsvColor, onColorChange, modifier, colors, shape, dimensions)`: transparent to opaque
   in the color's own hue, drawn over nothing.
 - `GradientSlider(brush, fraction, onFractionChange, modifier, colors, shape, dimensions)`: any
-  gradient, `fraction` in `0f..1f`. The hue and opacity sliders are built on it.
+  gradient, `fraction` in `0f..1f`. The hue and opacity sliders are built on it. Focusable: left
+  and right step it, Shift for a larger step, Home and End for its ends. A key that would not move a
+  control moves focus instead, and a ring in `ColorPickerColors.focusRing` marks the focused one.
 - `ThumbTrack(length, thumbRadius)`: thumb position for a fraction, and the fraction a touch means,
   with the thumb kept inside the control. `Size.horizontalTrack(thumbRadiusPx)`,
   `Size.verticalTrack(thumbRadiusPx)` and `Size.horizontalTrackWithFullHeightThumb()` build one.
