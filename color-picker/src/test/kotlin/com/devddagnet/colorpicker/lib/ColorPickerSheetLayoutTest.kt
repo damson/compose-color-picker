@@ -1,14 +1,22 @@
 package com.devddagnet.colorpicker.lib
 
+import android.view.View
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -304,6 +312,122 @@ class ColorPickerSheetLayoutTest : ColorPickerSheetTestBase() {
                 }
         }
     }
+
+    /** The tightest window the sheet seats: the field shares the title's line, so it costs the
+     *  controls no line of their own, and it shows every digit inside the sheet. */
+    @Test
+    @Config(qualifiers = "w891dp-h240dp-land")
+    fun `Should show the hex field whole inside the sheet in a window nearly too short`() {
+        setPicker(recentColors = FOUR_RECENTS)
+
+        assertHexFieldWhole()
+        composeContentTestRule.onNodeWithText(TEST_STRINGS.confirm).assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w891dp-h411dp-land")
+    fun `Should show the hex field whole inside an end sheet`() {
+        setPicker(recentColors = FOUR_RECENTS)
+
+        assertBeside(largerThanDp = 300.dp)
+        assertHexFieldWhole()
+    }
+
+    @Test
+    @Config(qualifiers = "w673dp-h841dp-port")
+    fun `Should show the hex field whole inside the page past a fold`() {
+        setPicker(fold = PickerFold(DpRect(336.dp, 0.dp, 340.dp, 841.dp), isVertical = true))
+
+        assertHexFieldWhole()
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land")
+    fun `Should show the hex field whole inside the popover`() {
+        composeContentTestRule.setContent {
+            ColorPickerSheet(
+                initialColor = RED,
+                onColorPick = {},
+                onDismissRequest = {},
+                recentColors = FOUR_RECENTS,
+                colorPickerStrings = TEST_STRINGS,
+                pickerFold = null,
+                hasFinePointer = true,
+            )
+        }
+
+        assertHexFieldWhole()
+        val fieldDpRect = hexFieldBounds()
+        assertThat(fieldDpRect.bottom - fieldDpRect.top)
+            .describedAs("the field, a fine pointer's touch target tall")
+            .isEqualTo(ColorPickerDefaults.finePointerDimensions().touchTarget)
+    }
+
+    /**
+     * The keyboard rising for the hex field moves nothing: the sheet keeps its arrangement, so the
+     * field it typed into is still the one composed, and still focused. Under `safeDrawing`, a
+     * keyboard this tall turns the phone's stacked sheet to the color field area beside the controls.
+     */
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should keep the sheet as it was When the soft keyboard rises for the hex field`() {
+        lateinit var view: View
+        composeContentTestRule.setContent {
+            view = LocalView.current
+            ColorPickerSheet(RED, onColorPick = {
+            }, onDismissRequest = {}, colorPickerStrings = TEST_STRINGS)
+        }
+        val field = composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.hexField)
+        field.requestFocus()
+        val beforeArea = composeContentTestRule.onNodeWithContentDescription(
+            TEST_STRINGS.colorFieldArea,
+        ).getBoundsInRoot()
+
+        composeContentTestRule.runOnIdle { view.riseSoftKeyboard(heightPx = view.height * 2 / 3) }
+        composeContentTestRule.waitForIdle()
+
+        assertThat(
+            composeContentTestRule.onNodeWithContentDescription(
+                TEST_STRINGS.colorFieldArea,
+            ).getBoundsInRoot(),
+        ).describedAs("the color field area").isEqualTo(beforeArea)
+        field.assertIsFocused()
+    }
+
+    private fun hexFieldBounds() = composeContentTestRule.onNodeWithContentDescription(
+        TEST_STRINGS.hexField,
+    ).getBoundsInRoot()
+
+    /** The field inside the sheet's bounds and the window's, and no narrower than it measures. */
+    private fun assertHexFieldWhole() {
+        val field = composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.hexField)
+        field.assertIsDisplayed()
+        val fieldDpRect = hexFieldBounds()
+        val sheetDpRect = sheetBounds()
+        val rootDpRect = composeContentTestRule.onRoot().getBoundsInRoot()
+        assertThat(
+            fieldDpRect.left,
+        ).describedAs("the field's start").isGreaterThanOrEqualTo(sheetDpRect.left)
+        assertThat(
+            fieldDpRect.right,
+        ).describedAs("the field's end").isLessThanOrEqualTo(sheetDpRect.right)
+        assertThat(
+            fieldDpRect.top,
+        ).describedAs("the field's top").isGreaterThanOrEqualTo(rootDpRect.top)
+        assertThat(
+            fieldDpRect.bottom,
+        ).describedAs("the field's bottom").isLessThanOrEqualTo(rootDpRect.bottom)
+        assertThat(field.editableText()).isEqualTo("#FF0000")
+    }
+}
+
+/** Dispatches the insets a soft keyboard [heightPx] tall reports, the way the window does. */
+private fun View.riseSoftKeyboard(heightPx: Int) {
+    val insets = WindowInsetsCompat.Builder()
+        .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, heightPx))
+        .setVisible(WindowInsetsCompat.Type.ime(), true)
+        .build()
+    ViewCompat.dispatchApplyWindowInsets(this, insets)
 }
 
 private const val RED = 0xFFFF0000.toInt()

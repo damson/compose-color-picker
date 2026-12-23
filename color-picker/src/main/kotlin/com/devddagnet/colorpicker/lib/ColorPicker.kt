@@ -9,11 +9,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -57,7 +59,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.DpSize
 
 /**
- * A saturation and value area with hue and opacity sliders.
+ * A saturation and value area with hue and opacity sliders, and a field to type the color as hex.
  *
  * Composed into the host window rather than a [androidx.compose.ui.window.Dialog]
  * of its own: a new window takes no input until its first frame is committed, so the
@@ -76,8 +78,9 @@ import androidx.compose.ui.unit.DpSize
  * @param onDismissRequest called for the cancel button, a tap on the scrim, the
  *   back gesture and Escape alike.
  * @param onColorChange the color being picked, packed as ARGB, each time it changes while the
- *   picker is open: a drag, a slider, a recent swatch. Not called on opening, nor when a new
- *   [initialColor] restarts the picker, nor for a change that leaves the packed color as it was.
+ *   picker is open: a drag, a slider, a recent swatch, a typed hex. Not called on opening, nor
+ *   when a new [initialColor] restarts the picker, nor for a change that leaves the packed color
+ *   as it was.
  *   Dismissing does not call it back with [initialColor]: a host previewing the color restores
  *   its own in [onDismissRequest].
  * @param recentColors offered beside the swatch, newest first, packed as ARGB.
@@ -247,7 +250,12 @@ internal fun ColorPickerSheet(
         val pickerFrame = pickerFrame(
             windowDpSize = windowDpSize,
             pickerFold = localPickerFold,
-            insetsPaddingValues = WindowInsets.safeDrawing.asPaddingValues(),
+            // Not `safeDrawing`, which counts the soft keyboard: rising for the hex field, it would
+            // re-arrange the sheet, and a new arrangement composes a new field, dropping the focus
+            // that keeps the keyboard up. The field sits at the sheet's top, clear of it.
+            insetsPaddingValues = WindowInsets.systemBars
+                .union(WindowInsets.displayCutout)
+                .asPaddingValues(),
             layoutDirection = layoutDirection,
             sheetPaddingDp = dimensions.sheetPadding,
             hasFinePointer = hasFinePointer,
@@ -532,4 +540,6 @@ internal val PREVIEW_STRINGS = ColorPickerStrings(
     darker = "Darker",
     confirm = "Pick",
     cancel = "Cancel",
+    hexField = "Hex color",
+    invalidHex = "Not a hex color. Type 6 or 8 digits, 0 to 9 and A to F.",
 )

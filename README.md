@@ -48,8 +48,18 @@ Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
     )
     HueSlider(hsvColor = color, onColorChange = { color = it })
     AlphaSlider(hsvColor = color, onColorChange = { color = it })
+    HexField(
+        hsvColor = color,
+        onColorChange = { color = it },
+        colorPickerStrings = myPickerStrings(),
+    )
 }
 ```
+
+`HexField` shows the color as `#RRGGBB`, or `#AARRGGBB` while it is translucent, and takes either,
+with or without the `#`, in either case. A color typed in full is handed back at once; text that is
+not one is refused when submitted and announced, and the color is left as it was. Typing a grey
+keeps the hue the color had, which packed ARGB cannot carry.
 
 `GradientSlider` is the track the hue and opacity sliders are built on: give it any `Brush` and a
 fraction and you have a brightness slider, a temperature slider, or anything else along a gradient.
@@ -104,8 +114,9 @@ color being picked.
   use to someone who wants a hue slider in a layout of their own.
 - **It is operable without dragging.** The sliders expose their range and a `setProgress` action,
   so an accessibility service such as TalkBack can set them. The field offers four named steps
-  (more and less saturated, lighter and darker) as custom accessibility actions.
-- **It is operable by keyboard.** Tab reaches the field and each slider, the arrow keys step them
+  (more and less saturated, lighter and darker) as custom accessibility actions. An exact color can
+  be typed as hex, on the title's line.
+- **It is operable by keyboard.** Tab reaches the hex field, the field and each slider, the arrow keys step them
   (Shift for a larger step, Home and End for a slider's ends), and Escape dismisses the sheet. The
   open sheet holds keyboard focus, so keys never reach the host's controls behind it. A key that
   would not move the value moves focus instead, so a D-pad is never held on one control. A ring in

@@ -18,7 +18,7 @@ import org.robolectric.annotation.GraphicsMode
  * preview cannot go stale without a golden changing with it. One per container
  * the picker chooses, each in both modes, and together they are the gallery in
  * `docs/gallery.md` and the frames of the README's animation; and the controls
- * focused by a keyboard, which only the gallery shows.
+ * focused by a keyboard, and the hex field in its states, which only the gallery shows.
  *
  * At mdpi, so a pixel is a dp and the images keep the windows' proportions to
  * each other. The whole window, scrim and all, over a photograph standing in for
@@ -64,6 +64,23 @@ abstract class ColorPickerScreenshots : GoldenScreenshots() {
     @Config(qualifiers = "+w320dp-h380dp-port-mdpi")
     fun `the controls with the hue slider focused by a keyboard`() =
         capture("controls-keyboard-focus") { ControlsKeyboardFocusPreview() }
+
+    @Test
+    @Config(qualifiers = HEX_FIELD_WINDOW)
+    fun `the hex field`() = capture("hex-field") { HexFieldPreview() }
+
+    @Test
+    @Config(qualifiers = HEX_FIELD_WINDOW)
+    fun `the hex field showing a translucent color's eight digits`() =
+        capture("hex-field-translucent") { HexFieldTranslucentPreview() }
+
+    /** Focused, so its cursor blinks: the clock is stopped inside the first blink, cursor shown. */
+    @Test
+    @Config(qualifiers = HEX_FIELD_WINDOW)
+    fun `the hex field refusing five digits`() = capture(
+        "hex-field-invalid",
+        clockStoppedAtMillis = INSIDE_FIRST_CURSOR_BLINK_MILLIS,
+    ) { HexFieldInvalidPreview() }
 }
 
 /** Trunk Bay, St John, US Virgin Islands: Ben Whitney's photograph, which he released
@@ -78,6 +95,13 @@ private fun OverPhoto(content: @Composable () -> Unit) {
 }
 
 private const val BACKDROP = "/trunk-bay.jpg"
+
+/** The field on the sheet's surface: 48dp and the surface's 16dp padding either side, 320dp
+ *  wide as the controls' previews are. */
+private const val HEX_FIELD_WINDOW = "+w320dp-h80dp-mdpi"
+
+/** Foundation's cursor shows for the first 500ms of each blink. */
+private const val INSIDE_FIRST_CURSOR_BLINK_MILLIS = 100L
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

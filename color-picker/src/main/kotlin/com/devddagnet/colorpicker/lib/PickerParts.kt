@@ -112,18 +112,45 @@ internal fun ColorFieldAreaBeside(
     }
 }
 
+/** The title, with the hex field at the end of its line: at the sheet's top, the field stays
+ *  above a soft keyboard rising from the bottom, and shares a line every arrangement has. */
 @Composable
-internal fun PickerTitle(pickerParts: PickerParts) = Text(
-    text = pickerParts.colorPickerStrings.title,
-    style = MaterialTheme.typography.titleLarge,
-    color = MaterialTheme.colorScheme.onSurface,
-    // The full width, so it starts at the sheet's edge where a column centres it.
-    modifier = Modifier
-        .fillMaxWidth()
-        // Read first, though beside the color field area it comes after it.
-        .semantics { traversalIndex = -1f }
-        .padding(bottom = pickerParts.dimensions.betweenControls),
-)
+internal fun PickerTitle(pickerParts: PickerParts) = with(pickerParts) {
+    Row(
+        // The full width, so it starts at the sheet's edge where a column centres it.
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = dimensions.betweenControls),
+        horizontalArrangement = Arrangement.spacedBy(dimensions.betweenControls),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = colorPickerStrings.title,
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier
+                .weight(1f)
+                // Read first, though beside the color field area it comes after it.
+                .semantics { traversalIndex = -1f },
+        )
+        PickerHexField(pickerParts)
+    }
+}
+
+/** Where the sheet takes no opacity, a typed `AARRGGBB` keeps the opacity the color has, as the
+ *  sheet's other controls do. */
+@Composable
+private fun PickerHexField(pickerParts: PickerParts) = with(pickerParts) {
+    HexField(
+        hsvColor = color(),
+        onColorChange = { typed ->
+            onColorChange(if (isAlphaAdjustable) typed else typed.copy(alpha = color().alpha))
+        },
+        colorPickerStrings = colorPickerStrings,
+        shape = shapes.control,
+        dimensions = dimensions,
+    )
+}
 
 @Composable
 private fun PickerColorFieldArea(pickerParts: PickerParts, modifier: Modifier) = with(pickerParts) {
