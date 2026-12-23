@@ -1,7 +1,7 @@
 # Gallery
 
-The picker in each container it chooses, and its controls focused by a keyboard, in light and
-dark mode. These are the screenshot goldens
+The picker in each container it chooses, with a host's preset colors, and its controls focused by
+a keyboard, in light and dark mode. These are the screenshot goldens
 themselves, so they show what the current `main` draws: CI fails a change that alters any pixel
 beyond a slight color tolerance until the images are recorded again.
 
@@ -63,6 +63,18 @@ screen beside it readable.
 | Light | Dark |
 |---|---|
 | <a href="../color-picker/src/test/screenshots/color-picker-6-popover-light.png"><img src="../color-picker/src/test/screenshots/color-picker-6-popover-light.png" width="420" alt="A 1280 by 800 dp window in light mode. The picker is a compact popover with rounded corners near the bottom left corner. The rest of the window, the photograph lightly dimmed, shows the picture and stroke in the picked cyan."></a> | <a href="../color-picker/src/test/screenshots/color-picker-6-popover-dark.png"><img src="../color-picker/src/test/screenshots/color-picker-6-popover-dark.png" width="420" alt="The same popover for a mouse or a trackpad, in dark mode."></a> |
+
+## A host's preset colors
+
+Ten colors a host passes as `presetColors`, on lines of their own above the current color and the
+recents, each swatch the size of a recent and spaced like one, so a preset stands in the same
+column as the swatch below it. In a window too short for those lines, they follow the recents on
+the buttons' line instead.
+
+| Light | Dark |
+|---|---|
+| <a href="../color-picker/src/test/screenshots/color-picker-presets-bottom-sheet-light.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-bottom-sheet-light.png" width="300" alt="The bottom sheet on a 411 by 891 dp phone in light mode. Between the opacity slider and the line holding the current color, two recent colors and the Cancel and Pick buttons, ten preset swatches in two rows: seven on the first, from navy through blue, teal, green, yellow and orange to red, and three on the second, a lilac grey, an off-white and a charcoal."></a> | <a href="../color-picker/src/test/screenshots/color-picker-presets-bottom-sheet-dark.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-bottom-sheet-dark.png" width="300" alt="The same bottom sheet with ten preset colors, in dark mode."></a> |
+| <a href="../color-picker/src/test/screenshots/color-picker-presets-popover-light.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-popover-light.png" width="420" alt="The popover in a 1280 by 800 dp window in light mode, with the ten preset swatches at its smaller size above the current color and the recents: eight on the first row and two on the second. The rest of the window shows the picture and stroke in the picked cyan."></a> | <a href="../color-picker/src/test/screenshots/color-picker-presets-popover-dark.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-popover-dark.png" width="420" alt="The same popover with ten preset colors, in dark mode."></a> |
 
 ## The controls, focused by a keyboard
 

@@ -41,6 +41,7 @@ internal fun PickerLayoutChooser(
     val measuredPickerParts = remember(
         pickerParts.isAlphaAdjustable,
         pickerParts.recentColors.size,
+        pickerParts.presetColors.size,
         pickerParts.colorPickerStrings,
         pickerParts.dimensions,
     ) {

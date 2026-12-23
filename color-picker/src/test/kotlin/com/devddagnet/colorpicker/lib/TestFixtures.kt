@@ -18,6 +18,8 @@ internal val TEST_STRINGS = ColorPickerStrings(
     darker = "Darker",
     confirm = "Done",
     cancel = "Cancel",
+    preset = "Offered color",
+    usePreset = "Choose this offered color",
 )
 
 /** Opaque everywhere, so the showcase's tint turns every pixel of it into the picked color. */

@@ -2,6 +2,7 @@ package com.devddagnet.colorpicker.lib
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,15 +24,25 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
@@ -55,6 +66,7 @@ internal data class PickerParts(
     val onColorChange: (HsvColor) -> Unit,
     val isAlphaAdjustable: Boolean,
     val recentColors: List<Int>,
+    val presetColors: List<Int>,
     val onConfirmClick: () -> Unit,
     val onCancelClick: () -> Unit,
     val colorPickerStrings: ColorPickerStrings,
@@ -168,23 +180,45 @@ internal fun PickerSliders(pickerParts: PickerParts, firstGapDp: Dp) = with(pick
 }
 
 /**
- * The swatches beside the buttons, a touch target clear of them, showing as many as that
- * line holds. Where it holds fewer than the color being mixed and [RECENTS_BESIDE] recents,
- * they take a line of their own above the buttons instead, unless
- * [PickerParts.isFooterOneLine] says the height has no room for that line: then they keep
- * to the buttons' line down to the color being mixed alone.
+ * The presets on lines of their own, then the swatches beside the buttons, a touch target
+ * clear of them, showing as many as that line holds. Where it holds fewer than the color
+ * being mixed and [RECENTS_BESIDE] recents, they take a line of their own above the buttons
+ * instead, unless [PickerParts.isFooterOneLine] says the height has no room for that line:
+ * then they keep to the buttons' line down to the color being mixed alone, and the presets
+ * join them there after the recents.
  */
 @Composable
 internal fun PickerFooter(pickerParts: PickerParts) = with(pickerParts) {
-    SwatchesBesideButtons(
-        gapDp = dimensions.touchTarget * SWATCHES_CLEAR_OF_BUTTONS,
-        leastDp = dimensions.swatchesWidth(recents = if (isFooterOneLine) 0 else RECENTS_BESIDE),
+    Column {
+        if (!isFooterOneLine && presetColors.isNotEmpty()) PresetLines(pickerParts)
+        SwatchesBesideButtons(
+            gapDp = dimensions.touchTarget * SWATCHES_CLEAR_OF_BUTTONS,
+            leastDp = dimensions.swatchesWidth(
+                recents = if (isFooterOneLine) 0 else RECENTS_BESIDE,
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = dimensions.gapAround(dimensions.swatch)),
+        ) {
+            PickerSwatches(pickerParts)
+            Row { PickerButtons(pickerParts) }
+        }
+    }
+}
+
+/** The presets wrapped onto as many lines as they fill, each a touch target across and
+ *  spaced as the recents are, so a preset stands in the same column as the swatch below it. */
+@Composable
+private fun PresetLines(pickerParts: PickerParts) = with(pickerParts) {
+    val gapDp = dimensions.gapAround(dimensions.recentSwatch)
+    FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = dimensions.gapAround(dimensions.swatch)),
+            .padding(top = gapDp),
+        horizontalArrangement = Arrangement.spacedBy(gapDp),
+        verticalArrangement = Arrangement.spacedBy(gapDp),
     ) {
-        PickerSwatches(pickerParts)
-        Row { PickerButtons(pickerParts) }
+        presetColors.forEach { preset -> PresetSwatch(preset, pickerParts, Modifier) }
     }
 }
 
@@ -203,23 +237,37 @@ private fun PickerButtons(pickerParts: PickerParts) = with(pickerParts) {
     }
 }
 
-/** The color being mixed, ringed, then the recents, on one line: the ones past its end
- *  are left out rather than squeezing the buttons. */
+/** The color being mixed, ringed, then the recents, and the presets where
+ *  [PickerParts.isFooterOneLine] keeps them here, on one line: the ones past its end are left
+ *  out rather than squeezing the buttons. */
 @Composable
 private fun PickerSwatches(pickerParts: PickerParts) = with(pickerParts) {
     FlowRow(maxLines = 1, itemVerticalAlignment = Alignment.CenterVertically) {
         CurrentSwatch(pickerParts)
+        val besideModifier = Modifier.padding(start = dimensions.gapAround(dimensions.recentSwatch))
         recentColors.forEach { recent ->
-            RecentSwatch(
-                recent = recent,
-                colorPickerStrings = colorPickerStrings,
-                shape = shapes.control,
-                dimensions = dimensions,
-                onRecentClick = { onColorChange(recent.toHsvColor()) },
+            OfferedSwatch(
+                color = recent,
+                description = colorPickerStrings.recent,
+                clickLabel = colorPickerStrings.useRecent,
+                pickerParts = pickerParts,
+                modifier = besideModifier,
             )
+        }
+        if (isFooterOneLine) {
+            presetColors.forEach { preset -> PresetSwatch(preset, pickerParts, besideModifier) }
         }
     }
 }
+
+@Composable
+private fun PresetSwatch(preset: Int, pickerParts: PickerParts, modifier: Modifier) = OfferedSwatch(
+    color = preset,
+    description = pickerParts.colorPickerStrings.preset,
+    clickLabel = pickerParts.colorPickerStrings.usePreset,
+    pickerParts = pickerParts,
+    modifier = modifier,
+)
 
 /** The color being mixed, with a ring a gap away that says which swatch is the answer. */
 @Composable
@@ -328,41 +376,60 @@ internal fun SwatchesBesideButtons(
 }
 
 /**
- * A color picked before, offered again. The tap and the click action a screen
- * reader or a switch performs pick it alike.
+ * A recent or a preset [color], offered to pick, announced as [description]. The tap, the
+ * click action a screen reader or a switch performs, and a confirming key once a keyboard has
+ * focused it pick it alike.
  */
 @Composable
-private fun RecentSwatch(
-    recent: Int,
-    colorPickerStrings: ColorPickerStrings,
-    shape: Shape,
-    dimensions: ColorPickerDimensions,
-    onRecentClick: () -> Unit,
-) {
-    val currentOnRecentClick by rememberUpdatedState(onRecentClick)
+private fun OfferedSwatch(
+    color: Int,
+    description: String,
+    clickLabel: String,
+    pickerParts: PickerParts,
+    modifier: Modifier,
+) = with(pickerParts) {
+    val currentOnClick by rememberUpdatedState { onColorChange(color.toHsvColor()) }
+    var isFocused by remember { mutableStateOf(false) }
     Box(
-        modifier = Modifier
-            .padding(start = dimensions.gapAround(dimensions.recentSwatch))
+        modifier = modifier
             .sizeIn(minWidth = dimensions.touchTarget, minHeight = dimensions.touchTarget)
             .semantics {
-                contentDescription = colorPickerStrings.recent
+                contentDescription = description
                 role = Role.Button
-                onClick(label = colorPickerStrings.useRecent) {
-                    currentOnRecentClick()
+                onClick(label = clickLabel) {
+                    currentOnClick()
                     true
                 }
             }
-            .pointerInput(recent) { detectTapGestures { currentOnRecentClick() } },
+            .onFocusChanged { isFocused = it.isFocused }
+            .onKeyEvent { event -> event.confirms { currentOnClick() } }
+            .focusable()
+            .pointerInput(color) { detectTapGestures { currentOnClick() } },
         contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
                 .size(dimensions.recentSwatch)
-                .clip(shape)
-                .background(Color(recent)),
+                .focusRing(
+                    { isFocused },
+                    shapes.control,
+                    colors.focusRing.takeOrElse { MaterialTheme.colorScheme.secondary },
+                    dimensions.focusRingWidth,
+                )
+                .clip(shapes.control)
+                .background(Color(color)),
         )
     }
 }
+
+/** Calls [onConfirm] on the release of a key that confirms a focused button, as a click does,
+ *  and takes its press as well, so neither reaches the host behind the sheet. */
+private fun KeyEvent.confirms(onConfirm: () -> Unit): Boolean = (key in CONFIRMING_KEYS).also {
+    if (it && type == KeyEventType.KeyUp) onConfirm()
+}
+
+/** The keys Compose's own `clickable` confirms with. */
+private val CONFIRMING_KEYS = setOf(Key.Enter, Key.NumPadEnter, Key.DirectionCenter, Key.Spacebar)
 
 /**
  * What goes before a control drawn [drawnDp] across, so the drawn edges stay

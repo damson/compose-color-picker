@@ -23,6 +23,9 @@ import androidx.compose.runtime.Immutable
  * @param darker its step towards black.
  * @param confirm the button that hands the color back.
  * @param cancel the button that dismisses without one.
+ * @param preset announces one of the colors the host offers as its own, on a line of their own.
+ *   Each carries the same words, as [recent] does.
+ * @param usePreset what picking one of those preset colors is announced as.
  */
 @Immutable
 class ColorPickerStrings(
@@ -39,6 +42,8 @@ class ColorPickerStrings(
     val darker: String,
     val confirm: String,
     val cancel: String,
+    val preset: String,
+    val usePreset: String,
 ) {
 
     /** @return these words, with the ones named replaced. */
@@ -56,6 +61,8 @@ class ColorPickerStrings(
         darker: String = this.darker,
         confirm: String = this.confirm,
         cancel: String = this.cancel,
+        preset: String = this.preset,
+        usePreset: String = this.usePreset,
     ): ColorPickerStrings = ColorPickerStrings(
         title = title,
         colorFieldArea = colorFieldArea,
@@ -70,31 +77,25 @@ class ColorPickerStrings(
         darker = darker,
         confirm = confirm,
         cancel = cancel,
+        preset = preset,
+        usePreset = usePreset,
     )
 
-    override fun equals(other: Any?): Boolean = other is ColorPickerStrings &&
-        title == other.title &&
-        colorFieldArea == other.colorFieldArea &&
-        hue == other.hue &&
-        opacity == other.opacity &&
-        selected == other.selected &&
-        recent == other.recent &&
-        useRecent == other.useRecent &&
-        moreSaturated == other.moreSaturated &&
-        lessSaturated == other.lessSaturated &&
-        lighter == other.lighter &&
-        darker == other.darker &&
-        confirm == other.confirm &&
-        cancel == other.cancel
+    override fun equals(other: Any?): Boolean =
+        other is ColorPickerStrings && words() == other.words()
 
-    override fun hashCode(): Int = hashOf(
+    override fun hashCode(): Int = hashOf(*words().toTypedArray())
+
+    /** Every word, in the constructor's order: one list for [equals] and [hashCode] to agree on,
+     *  where a chain of comparisons grows past what detekt lets one function branch. */
+    private fun words(): List<String> = listOf(
         title, colorFieldArea, hue, opacity, selected, recent, useRecent, moreSaturated,
-        lessSaturated, lighter, darker, confirm, cancel,
+        lessSaturated, lighter, darker, confirm, cancel, preset, usePreset,
     )
 
     override fun toString(): String = "ColorPickerStrings(title=$title, " +
         "colorFieldArea=$colorFieldArea, hue=$hue, opacity=$opacity, selected=$selected, " +
         "recent=$recent, useRecent=$useRecent, moreSaturated=$moreSaturated, " +
         "lessSaturated=$lessSaturated, lighter=$lighter, darker=$darker, confirm=$confirm, " +
-        "cancel=$cancel)"
+        "cancel=$cancel, preset=$preset, usePreset=$usePreset)"
 }

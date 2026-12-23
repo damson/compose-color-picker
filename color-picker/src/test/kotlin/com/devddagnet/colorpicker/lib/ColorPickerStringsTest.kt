@@ -31,6 +31,7 @@ class ColorPickerStringsTest {
             ColorPickerSheet(
                 initialColor = RED,
                 recentColors = listOf(TEAL),
+                presetColors = listOf(TEAL),
                 onColorPick = {},
                 onDismissRequest = {},
                 colorPickerStrings = STRINGS,
@@ -46,6 +47,7 @@ class ColorPickerStringsTest {
             STRINGS.opacity,
             STRINGS.selected,
             STRINGS.recent,
+            STRINGS.preset,
         )
             .forEach { composeContentTestRule.onNodeWithContentDescription(it).assertIsDisplayed() }
     }
@@ -68,4 +70,6 @@ private val STRINGS = ColorPickerStrings(
     darker = "DARKER",
     confirm = "CONFIRM",
     cancel = "DISMISS",
+    preset = "PRESET",
+    usePreset = "USE PRESET",
 )

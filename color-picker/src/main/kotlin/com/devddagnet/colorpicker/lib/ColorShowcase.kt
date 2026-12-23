@@ -271,15 +271,27 @@ internal fun ColorPickerFoldPagePreview() = ColorPickerOverShowcase(
 @Composable
 internal fun ColorPickerPopoverPreview() = ColorPickerOverShowcase(hasFinePointer = true)
 
+@Preview(
+    name = "The popover, with the host's preset colors",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 1280,
+    heightDp = 800,
+)
+@Composable
+internal fun ColorPickerPopoverPresetsPreview() =
+    ColorPickerOverShowcase(hasFinePointer = true, presetColors = PREVIEW_PRESETS)
+
 /** The fold and the pointer are passed rather than read, since a preview has neither. */
 @Composable
 private fun ColorPickerOverShowcase(
     pickerFold: PickerFold? = null,
     hasFinePointer: Boolean = false,
+    presetColors: List<Int> = emptyList(),
 ) = PreviewWindow {
     ColorPickerSheet(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
+        presetColors = presetColors,
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,

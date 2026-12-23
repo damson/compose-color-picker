@@ -206,6 +206,7 @@ class PickerDragTest {
                 recentColors = listOf(RED, RED),
                 colorPickerStrings = TEST_STRINGS,
                 showcasePainter = TEST_SHOWCASE,
+                presetColors = listOf(RED),
             )
         }
         composeContentTestRule.waitForIdle()
@@ -256,6 +257,8 @@ private val UNDRAWN = listOf(
     "PickerFooter",
     "PickerSwatches",
     "CurrentSwatch",
-    "RecentSwatch",
+    "OfferedSwatch",
+    "PresetLines",
+    "PresetSwatch",
     "PickerButtons",
 )
