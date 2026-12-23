@@ -10,8 +10,10 @@ may change in any 0.x release.
 ### Added
 
 - `onColorChange` on `ColorPickerDialog`, reporting the color each time it changes while the sheet
-  is open, so a host can preview it on its own content. It sits after `onDismissRequest`, so a call
-  that passed `isAlphaAdjustable` and the parameters after it by position needs them named.
+  is open, so a host can preview it on its own content. It changes `ColorPickerDialog`'s JVM
+  signature, so a library compiled against 0.1.0 has to be rebuilt. It sits after
+  `onDismissRequest`, so a call that passed `isAlphaAdjustable` and the parameters after it by
+  position needs them named.
 
 ### Changed
 
