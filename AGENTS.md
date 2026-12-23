@@ -36,7 +36,7 @@ Paths are under `color-picker/src/main/kotlin/com/devddagnet/colorpicker/lib/`.
 | `PickerLayout.kt` | Whether the field goes beside the controls or above them, by measuring both |
 | `PickerParts.kt` | The sheet's title, sliders, swatches and buttons, and how the swatches share a line |
 | `ColorShowcase.kt` | The picture and stroke drawn in the picked color beside the sheet |
-| `HsvColor.kt` | The color type, and conversion to and from packed ARGB |
+| `HsvColor.kt` | The color type, its conversions to and from packed ARGB and Compose's `Color`, and its saver |
 | `ThumbTrack.kt` | Where a thumb sits for a value and which value a touch means |
 | `FinePointer.kt` | Whether a mouse or trackpad is attached |
 | `ColorPickerDefaults.kt`, `ColorPickerStrings.kt` | What a host can change |

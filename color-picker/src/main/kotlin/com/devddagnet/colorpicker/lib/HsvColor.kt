@@ -1,5 +1,9 @@
 package com.devddagnet.colorpicker.lib
 
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.alpha
 import androidx.core.graphics.blue
 import androidx.core.graphics.green
@@ -84,7 +88,37 @@ fun Int.toHsvColor(): HsvColor {
     )
 }
 
+/** This color as Compose draws it, in sRGB. */
+fun HsvColor.toColor(): Color = Color(toArgb())
+
+/**
+ * This color as separate controls, converted to sRGB first when it is in another color space, and
+ * rounded to 8 bits a channel on the way, as packed ARGB is. Any grey arrives with
+ * [HsvColor.hue] `0`, as from [Int.toHsvColor], and [Color.Unspecified] as transparent black.
+ */
+fun Color.toHsvColor(): HsvColor = toArgb().toHsvColor()
+
+/**
+ * Saves an [HsvColor] across a configuration change or process death, for
+ * `rememberSaveable(stateSaver = HsvColorSaver)`. It keeps all four components rather than packed
+ * ARGB: a color with no saturation has no hue in ARGB, so a grey being mixed would come back with
+ * its hue gone.
+ */
+val HsvColorSaver: Saver<HsvColor, Any> = listSaver(
+    save = { listOf(it.hue, it.saturation, it.value, it.alpha) },
+    // A list of another length is not one this saved, so it restores nothing and
+    // `rememberSaveable` falls back on its initial value rather than crashing.
+    restore = { saved ->
+        if (saved.size == HSV_COMPONENTS) {
+            HsvColor(hue = saved[0], saturation = saved[1], value = saved[2], alpha = saved[3])
+        } else {
+            null
+        }
+    },
+)
+
 private const val MAX_CHANNEL = 255f
+private const val HSV_COMPONENTS = 4
 private const val SECTOR_DEGREES = 60f
 private const val ALPHA_SHIFT = 24
 private const val RED_SHIFT = 16

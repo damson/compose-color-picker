@@ -112,7 +112,10 @@ public final class com/devddagnet/colorpicker/lib/HsvColor {
 }
 
 public final class com/devddagnet/colorpicker/lib/HsvColorKt {
+	public static final fun getHsvColorSaver ()Landroidx/compose/runtime/saveable/Saver;
+	public static final fun toColor (Lcom/devddagnet/colorpicker/lib/HsvColor;)J
 	public static final fun toHsvColor (I)Lcom/devddagnet/colorpicker/lib/HsvColor;
+	public static final fun toHsvColor-8_81llA (J)Lcom/devddagnet/colorpicker/lib/HsvColor;
 }
 
 public final class com/devddagnet/colorpicker/lib/ThumbTrack {

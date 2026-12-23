@@ -7,6 +7,12 @@ may change in any 0.x release.
 
 ## [Unreleased]
 
+### Added
+
+- `HsvColorSaver`, for keeping an `HsvColor` in `rememberSaveable`. It saves all four components,
+  so a grey keeps its hue, which packed ARGB would lose.
+- `HsvColor.toColor()` and `Color.toHsvColor()`, converting to and from Compose's `Color` in sRGB.
+
 ### Changed
 
 - `ColorPickerStrings`, `ColorPickerColors`, `ColorPickerShapes` and `ColorPickerDimensions` are

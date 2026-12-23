@@ -25,7 +25,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -327,13 +326,6 @@ internal fun SwatchesBesideButtons(
         }
     }
 }
-
-/** All four components, not packed ARGB: a color with no saturation has no
- *  hue in ARGB, so a grey being mixed would come back with its hue gone. */
-internal val HsvColorSaver = listSaver<HsvColor, Float>(
-    save = { listOf(it.hue, it.saturation, it.value, it.alpha) },
-    restore = { HsvColor(hue = it[0], saturation = it[1], value = it[2], alpha = it[3]) },
-)
 
 /**
  * A color picked before, offered again. The tap and the click action a screen
