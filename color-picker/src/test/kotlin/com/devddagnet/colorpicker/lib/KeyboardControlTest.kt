@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -140,10 +141,7 @@ class KeyboardControlTest {
         val hostChanges = mutableListOf<HsvColor>()
         var isSheetOpen by mutableStateOf(false)
         composeContentTestRule.setContent {
-            HostWithSheet(isSheetOpen, onHostChange = {
-                hostChanges +=
-                    it
-            })
+            HostWithSheet(isSheetOpen, onHostChange = { hostChanges += it })
         }
         composeContentTestRule.onNodeWithTag(HOST_CONTROL).requestFocus()
 
@@ -163,6 +161,9 @@ class KeyboardControlTest {
         isSheetOpen = true
         composeContentTestRule.waitForIdle()
 
+        composeContentTestRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+        composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.colorFieldArea)
+            .assertIsFocused()
         repeat(TABS_PAST_EVERY_PART) {
             composeContentTestRule.onRoot().performKeyInput { pressKey(Key.Tab) }
             composeContentTestRule.onNodeWithTag(HOST_CONTROL).assertIsNotFocused()
@@ -188,7 +189,7 @@ class KeyboardControlTest {
     }
 
     /** A host as the sample is: its own focusable control, and the sheet over it while open. */
-    @androidx.compose.runtime.Composable
+    @Composable
     private fun HostWithSheet(isSheetOpen: Boolean, onHostChange: (HsvColor) -> Unit) = Box {
         Column(Modifier.padding(16.dp)) {
             HueSlider(START, onColorChange = onHostChange, Modifier.testTag(HOST_CONTROL))

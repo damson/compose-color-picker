@@ -12,7 +12,8 @@ may change in any 0.x release.
 - Keyboard control. The field and the sliders take focus, the arrow keys step them (Shift for a
   larger step, Home and End for a slider's ends), and Escape dismisses the sheet. The open sheet
   holds keyboard focus, so keys never reach the host's controls behind it. A key that would not
-  move the value moves focus instead. A ring marks the focused control, in `ColorPickerColors.focusRing` (the theme's `secondary` by default) and
+  move the value moves focus instead. A ring marks the focused control, in
+  `ColorPickerColors.focusRing` (the theme's `secondary` by default) and
   `ColorPickerDimensions.focusRingWidth` wide. Both are new parameters of
   `ColorPickerDefaults.colors()` and `dimensions()` and of the types' constructors and `copy`,
   which changes their JVM signatures.
