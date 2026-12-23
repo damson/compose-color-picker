@@ -65,6 +65,6 @@ fun Size.verticalTrack(thumbRadiusPx: Float) = ThumbTrack(height, thumbRadiusPx)
  *
  * @return half the thumb's width, in raw pixels.
  */
-fun Density.saturationValueThumbRadiusPx(
+internal fun Density.saturationValueThumbRadiusPx(
     radius: Dp = ColorPickerDefaults.dimensions().thumbRadius,
 ): Float = with(this) { radius.toPx() }

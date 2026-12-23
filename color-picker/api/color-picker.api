@@ -157,8 +157,6 @@ public final class com/devddagnet/colorpicker/lib/ThumbTrack {
 public final class com/devddagnet/colorpicker/lib/ThumbTrackKt {
 	public static final fun horizontalTrack-TmRCtEA (JF)Lcom/devddagnet/colorpicker/lib/ThumbTrack;
 	public static final fun horizontalTrackWithFullHeightThumb-uvyYCjk (J)Lcom/devddagnet/colorpicker/lib/ThumbTrack;
-	public static final fun saturationValueThumbRadiusPx-3ABfNKs (Landroidx/compose/ui/unit/Density;F)F
-	public static synthetic fun saturationValueThumbRadiusPx-3ABfNKs$default (Landroidx/compose/ui/unit/Density;FILjava/lang/Object;)F
 	public static final fun verticalTrack-TmRCtEA (JF)Lcom/devddagnet/colorpicker/lib/ThumbTrack;
 }
 
