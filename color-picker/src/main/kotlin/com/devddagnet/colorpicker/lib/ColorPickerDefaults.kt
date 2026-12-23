@@ -115,22 +115,65 @@ object ColorPickerDefaults {
     )
 }
 
+// The three classes below and ColorPickerStrings are plain classes rather than data classes. A new
+// field changes the constructor's and `copy`'s signatures, and a plain class can keep the old ones
+// as hidden deprecated overloads, so a library compiled against an older version still links. A data
+// class cannot keep its old `copy`, and exports `componentN` functions besides.
+
 /** Built by [ColorPickerDefaults.colors], which documents each value. */
 @Immutable
-data class ColorPickerColors(
+class ColorPickerColors(
     val thumb: Color,
     val thumbCore: Color,
     val scrim: Color,
     val popoverScrim: Color,
-)
+) {
+
+    /** @return these colors, with the ones named replaced. */
+    fun copy(
+        thumb: Color = this.thumb,
+        thumbCore: Color = this.thumbCore,
+        scrim: Color = this.scrim,
+        popoverScrim: Color = this.popoverScrim,
+    ): ColorPickerColors = ColorPickerColors(thumb, thumbCore, scrim, popoverScrim)
+
+    override fun equals(other: Any?): Boolean = other is ColorPickerColors &&
+        thumb == other.thumb &&
+        thumbCore == other.thumbCore &&
+        scrim == other.scrim &&
+        popoverScrim == other.popoverScrim
+
+    override fun hashCode(): Int = hashOf(thumb, thumbCore, scrim, popoverScrim)
+
+    override fun toString(): String = "ColorPickerColors(thumb=$thumb, thumbCore=$thumbCore, " +
+        "scrim=$scrim, popoverScrim=$popoverScrim)"
+}
 
 /** Built by [ColorPickerDefaults.shapes], which documents each value. */
 @Immutable
-data class ColorPickerShapes(val sheet: Shape, val area: Shape, val control: Shape)
+class ColorPickerShapes(val sheet: Shape, val area: Shape, val control: Shape) {
+
+    /** @return these shapes, with the ones named replaced. */
+    fun copy(
+        sheet: Shape = this.sheet,
+        area: Shape = this.area,
+        control: Shape = this.control,
+    ): ColorPickerShapes = ColorPickerShapes(sheet, area, control)
+
+    override fun equals(other: Any?): Boolean = other is ColorPickerShapes &&
+        sheet == other.sheet &&
+        area == other.area &&
+        control == other.control
+
+    override fun hashCode(): Int = hashOf(sheet, area, control)
+
+    override fun toString(): String =
+        "ColorPickerShapes(sheet=$sheet, area=$area, control=$control)"
+}
 
 /** Built by [ColorPickerDefaults.dimensions], which documents each value. */
 @Immutable
-data class ColorPickerDimensions(
+class ColorPickerDimensions(
     val sheetPadding: Dp,
     val betweenControls: Dp,
     val windowMargin: Dp,
@@ -143,4 +186,67 @@ data class ColorPickerDimensions(
     val thumbCoreRatio: Float,
     val touchTarget: Dp,
     val recentsShown: Int,
-)
+) {
+
+    /** @return these dimensions, with the ones named replaced. */
+    fun copy(
+        sheetPadding: Dp = this.sheetPadding,
+        betweenControls: Dp = this.betweenControls,
+        windowMargin: Dp = this.windowMargin,
+        sheetWidthCap: Dp = this.sheetWidthCap,
+        sliderHeight: Dp = this.sliderHeight,
+        smallestArea: Dp = this.smallestArea,
+        swatch: Dp = this.swatch,
+        recentSwatch: Dp = this.recentSwatch,
+        thumbRadius: Dp = this.thumbRadius,
+        thumbCoreRatio: Float = this.thumbCoreRatio,
+        touchTarget: Dp = this.touchTarget,
+        recentsShown: Int = this.recentsShown,
+    ): ColorPickerDimensions = ColorPickerDimensions(
+        sheetPadding = sheetPadding,
+        betweenControls = betweenControls,
+        windowMargin = windowMargin,
+        sheetWidthCap = sheetWidthCap,
+        sliderHeight = sliderHeight,
+        smallestArea = smallestArea,
+        swatch = swatch,
+        recentSwatch = recentSwatch,
+        thumbRadius = thumbRadius,
+        thumbCoreRatio = thumbCoreRatio,
+        touchTarget = touchTarget,
+        recentsShown = recentsShown,
+    )
+
+    override fun equals(other: Any?): Boolean = other is ColorPickerDimensions &&
+        sheetPadding == other.sheetPadding &&
+        betweenControls == other.betweenControls &&
+        windowMargin == other.windowMargin &&
+        sheetWidthCap == other.sheetWidthCap &&
+        sliderHeight == other.sliderHeight &&
+        smallestArea == other.smallestArea &&
+        swatch == other.swatch &&
+        recentSwatch == other.recentSwatch &&
+        thumbRadius == other.thumbRadius &&
+        // `equals` rather than `==`, which compares Floats as IEEE numbers: NaN would be unequal
+        // to itself, and a value unequal to itself never lets Compose skip.
+        thumbCoreRatio.equals(other.thumbCoreRatio) &&
+        touchTarget == other.touchTarget &&
+        recentsShown == other.recentsShown
+
+    override fun hashCode(): Int = hashOf(
+        sheetPadding, betweenControls, windowMargin, sheetWidthCap, sliderHeight, smallestArea,
+        swatch, recentSwatch, thumbRadius, thumbCoreRatio, touchTarget, recentsShown,
+    )
+
+    override fun toString(): String = "ColorPickerDimensions(sheetPadding=$sheetPadding, " +
+        "betweenControls=$betweenControls, windowMargin=$windowMargin, " +
+        "sheetWidthCap=$sheetWidthCap, sliderHeight=$sliderHeight, smallestArea=$smallestArea, " +
+        "swatch=$swatch, recentSwatch=$recentSwatch, thumbRadius=$thumbRadius, " +
+        "thumbCoreRatio=$thumbCoreRatio, touchTarget=$touchTarget, recentsShown=$recentsShown)"
+}
+
+/** The hash a data class gives the same [fields], in order. */
+internal fun hashOf(vararg fields: Any?): Int =
+    fields.fold(0) { hash, field -> HASH_MULTIPLIER * hash + field.hashCode() }
+
+private const val HASH_MULTIPLIER = 31

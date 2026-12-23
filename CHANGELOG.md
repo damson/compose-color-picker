@@ -13,6 +13,19 @@ may change in any 0.x release.
   so a grey keeps its hue, which packed ARGB would lose.
 - `HsvColor.toColor()` and `Color.toHsvColor()`, converting to and from Compose's `Color` in sRGB.
 
+### Changed
+
+- `ColorPickerStrings`, `ColorPickerColors`, `ColorPickerShapes` and `ColorPickerDimensions` are
+  plain classes rather than data classes, so a field can be added later without breaking a library
+  compiled against an earlier version. Equality, `copy` with named arguments and `toString` are
+  unchanged; destructuring them (`componentN`) is gone.
+
+### Removed
+
+- `Density.saturationValueThumbRadiusPx` from the public API. It converted the field's thumb radius
+  to pixels for the library's own drawing. Convert the radius in a `Density` scope instead:
+  `with(density) { dimensions.thumbRadius.toPx() }`.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added
