@@ -254,22 +254,35 @@ class ColorPickerSheetTest : ColorPickerSheetTestBase() {
     }
 
     @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
     @Suppress("DEPRECATION")
-    fun `Should still open and hand back a color Under the name it shipped with`() {
+    fun `Should still forward every behaviour Under the name it shipped with`() {
+        val reported = mutableListOf<Int>()
         var picked = 0
+        var isDismissed = false
         composeContentTestRule.setContent {
             ColorPickerDialog(
-                initialColor = TEAL,
+                initialColor = RED,
                 onColorPick = { picked = it },
-                onDismissRequest = {},
+                onDismissRequest = { isDismissed = true },
+                onColorChange = { reported += it },
+                isAlphaAdjustable = false,
+                recentColors = listOf(TEAL),
                 colorPickerStrings = TEST_STRINGS,
             )
         }
 
-        composeContentTestRule.onNodeWithText(TEST_STRINGS.title).assertIsDisplayed()
+        composeContentTestRule.onNodeWithContentDescription(
+            TEST_STRINGS.opacity,
+        ).assertDoesNotExist()
+        composeContentTestRule.onAllNodesWithContentDescription(TEST_STRINGS.recent)[0]
+            .performTouchInput { click(center) }
         composeContentTestRule.onNodeWithText(TEST_STRINGS.confirm).performClick()
+        composeContentTestRule.onNodeWithText(TEST_STRINGS.cancel).performClick()
 
+        assertThat(reported).containsExactly(TEAL)
         assertThat(picked).isEqualTo(TEAL)
+        assertThat(isDismissed).isTrue()
     }
 
     /** Sampled away from both thumbs, and compared by hue, which a neutral backing behind the
