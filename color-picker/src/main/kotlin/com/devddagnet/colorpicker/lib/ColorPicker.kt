@@ -76,14 +76,15 @@ import androidx.compose.ui.unit.DpSize
  * @param onDismissRequest called for the cancel button, a tap on the scrim, the
  *   back gesture and Escape alike.
  * @param onColorChange the color being picked, packed as ARGB, each time it changes while the
- *   picker is open: a drag, a slider, a recent swatch. Not called on opening, nor when a new
- *   [initialColor] restarts the picker, nor for a change that leaves the packed color as it was.
+ *   picker is open: a drag, a slider, a recent or a preset swatch. Not called on opening, nor
+ *   when a new [initialColor] restarts the picker, nor for a change that leaves the packed color
+ *   as it was.
  *   Dismissing does not call it back with [initialColor]: a host previewing the color restores
  *   its own in [onDismissRequest].
  * @param recentColors offered beside the swatch, newest first, packed as ARGB.
  *   At most [ColorPickerDimensions.recentsShown] are shown, fewer where their line holds fewer.
  * @param isAlphaAdjustable whether the opacity slider is offered. Without it, the
- *   color keeps the opacity it opened on, or the one a recent swatch carries.
+ *   color keeps the opacity it opened on, or the one a recent or a preset swatch carries.
  * @param colorPickerStrings every word shown or announced, from the host's own resources.
  * @param colors what the thumbs and the scrim are painted.
  * @param shapes how the sheet and the controls are rounded.
@@ -91,6 +92,12 @@ import androidx.compose.ui.unit.DpSize
  * @param finePointerDimensions how the popover and its controls are sized.
  * @param showcasePainter a picture shown in the color being picked, in the widest
  *   strip of the window the sheet leaves free. None shows nothing there.
+ * @param presetColors the host's own colors, such as a brand palette, packed as ARGB and offered
+ *   in this order above the recents, on at most two lines of their own: those past the second
+ *   are left out. The color field area gives up height for those lines, down to
+ *   [ColorPickerDimensions.smallestArea], and where two do not fit they take one. Only a window
+ *   too short for even one line has them follow the recents on the buttons' line, as many as it
+ *   holds. Empty shows nothing.
  */
 @Composable
 fun ColorPickerSheet(
@@ -106,6 +113,7 @@ fun ColorPickerSheet(
     dimensions: ColorPickerDimensions = ColorPickerDefaults.dimensions(),
     finePointerDimensions: ColorPickerDimensions = ColorPickerDefaults.finePointerDimensions(),
     showcasePainter: Painter? = null,
+    presetColors: List<Int> = emptyList(),
 ) = ColorPickerSheet(
     initialColor = initialColor,
     onColorPick = onColorPick,
@@ -113,6 +121,7 @@ fun ColorPickerSheet(
     onColorChange = onColorChange,
     isAlphaAdjustable = isAlphaAdjustable,
     recentColors = recentColors,
+    presetColors = presetColors,
     colorPickerStrings = colorPickerStrings,
     colors = colors,
     shapes = shapes,
@@ -123,7 +132,8 @@ fun ColorPickerSheet(
     hasFinePointer = isPointerFine(),
 )
 
-/** [ColorPickerSheet] under the name it shipped with in 0.1.0, which said it was a dialog. */
+/** [ColorPickerSheet] under the name it shipped with in 0.1.0, which said it was a dialog. It takes
+ *  no preset colors, which keeps its signature as it shipped: the replacement offers them. */
 @Deprecated(
     "Renamed ColorPickerSheet: it composes into the host window, not a Dialog, and a dialog " +
         "is only one of the shapes it takes.",
@@ -172,6 +182,7 @@ internal fun ColorPickerSheet(
     onColorChange: (Int) -> Unit = {},
     isAlphaAdjustable: Boolean = true,
     recentColors: List<Int> = emptyList(),
+    presetColors: List<Int> = emptyList(),
     colorPickerStrings: ColorPickerStrings,
     colors: ColorPickerColors = ColorPickerDefaults.colors(),
     shapes: ColorPickerShapes = ColorPickerDefaults.shapes(),
@@ -198,6 +209,7 @@ internal fun ColorPickerSheet(
         },
         isAlphaAdjustable = isAlphaAdjustable,
         recentColors = recentColors.take(dimensions.recentsShown),
+        presetColors = presetColors,
         onConfirmClick = { onColorPick(hsvColor.toArgb()) },
         onCancelClick = onDismissRequest,
         colorPickerStrings = colorPickerStrings,
@@ -276,7 +288,10 @@ internal fun ColorPickerSheet(
             Modifier.fillMaxSize(),
         ) { pickerLayout ->
             PickerBoard(
-                pickerParts = sizedPickerParts.copy(isFooterOneLine = pickerLayout.isFooterOneLine),
+                pickerParts = sizedPickerParts.copy(
+                    isFooterOneLine = pickerLayout.isFooterOneLine,
+                    presetLines = pickerLayout.presetLines,
+                ),
                 pickerLayout = pickerLayout,
                 pickerFrame = pickerFrame,
                 showcasePainter = showcasePainter,
@@ -512,11 +527,83 @@ internal fun ColorPickerShortSwatchLinePreview() = PreviewWindow {
     )
 }
 
+/** The phone's sheet with a host's palette on lines of its own, more than one line holds. */
+@Preview(
+    name = "The sheet on a phone, with the host's preset colors",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 411,
+    heightDp = 891,
+)
+@Composable
+internal fun ColorPickerPresetsPreview() = PreviewWindow {
+    ColorPickerSheet(
+        initialColor = PREVIEW_HSV_COLOR.toArgb(),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
+        presetColors = PREVIEW_PRESETS,
+        onColorPick = {},
+        onDismissRequest = {},
+        colorPickerStrings = PREVIEW_STRINGS,
+    )
+}
+
+/** Forty presets, of which the phone shows the two lines' worth and leaves the rest out. */
+@Preview(
+    name = "The sheet on a phone, with more presets than their lines hold",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 411,
+    heightDp = 891,
+)
+@Composable
+internal fun ColorPickerManyPresetsPreview() = PreviewWindow {
+    ColorPickerSheet(
+        initialColor = PREVIEW_HSV_COLOR.toArgb(),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
+        presetColors = PREVIEW_PRESETS + PREVIEW_PRESETS + PREVIEW_PRESETS + PREVIEW_PRESETS,
+        onColorPick = {},
+        onDismissRequest = {},
+        colorPickerStrings = PREVIEW_STRINGS,
+    )
+}
+
+/** The presets after the recent on the buttons' line, as many as it holds. */
+@Preview(
+    name = "The presets on the buttons' line, in a window too short for their own",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 891,
+    heightDp = 240,
+)
+@Composable
+internal fun ColorPickerShortPresetsPreview() = PreviewWindow {
+    ColorPickerSheet(
+        initialColor = PREVIEW_HSV_COLOR.toArgb(),
+        recentColors = listOf(PREVIEW_RECENT_CORAL),
+        presetColors = PREVIEW_PRESETS,
+        onColorPick = {},
+        onDismissRequest = {},
+        colorPickerStrings = PREVIEW_STRINGS,
+    )
+}
+
 internal val PREVIEW_HSV_COLOR = HsvColor(hue = 186f, saturation = 0.85f, value = 0.95f, alpha = 1f)
 
 internal const val PREVIEW_RECENT_CORAL = 0xFFFF6047.toInt()
 
 internal const val PREVIEW_RECENT_PLUM = 0xFF8E4585.toInt()
+
+/** A palette across the hues and down to its neutrals, ten of them: more than one line holds,
+ *  on a phone and in the popover. */
+internal val PREVIEW_PRESETS = listOf(
+    0xFF1B3A5C.toInt(),
+    0xFF2F7DE1.toInt(),
+    0xFF3FA796.toInt(),
+    0xFF8BC34A.toInt(),
+    0xFFF2C14E.toInt(),
+    0xFFF28C38.toInt(),
+    0xFFD64550.toInt(),
+    0xFFB0A8B9.toInt(),
+    0xFFF4F1EA.toInt(),
+    0xFF3D3A40.toInt(),
+)
 
 internal val PREVIEW_STRINGS = ColorPickerStrings(
     title = "Pick a color",
@@ -532,4 +619,6 @@ internal val PREVIEW_STRINGS = ColorPickerStrings(
     darker = "Darker",
     confirm = "Pick",
     cancel = "Cancel",
+    preset = "Preset color",
+    usePreset = "Use this color",
 )

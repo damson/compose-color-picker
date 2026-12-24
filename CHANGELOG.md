@@ -24,6 +24,16 @@ may change in any 0.x release.
   is open, so a host can preview it on its own content. It changes the sheet's JVM signature, so a
   library compiled against 0.1.0 has to be rebuilt. It sits after `onDismissRequest`, so a call
   that passed `isAlphaAdjustable` and the parameters after it by position needs them named.
+- `presetColors` on `ColorPickerSheet`, the host's own colors packed as ARGB, offered on at most
+  two lines of their own above the recents, each swatch a touch target across; presets past the
+  second line are left out. The field gives up height for those lines, down to its least size, and
+  they keep to one line where two do not fit. Only a window too short for even one has them follow
+  the recents on the buttons' line, as many as it holds. It is the sheet's
+  last parameter, so positional calls are unaffected, but it changes the sheet's JVM signature.
+  `ColorPickerStrings` gains `preset` and `usePreset`, required like every other word, which
+  changes its constructor and `copy`. The deprecated `ColorPickerDialog` does not take presets.
+- The recent and preset swatches take keyboard focus, ringed like the other controls, and Enter or
+  Space picks the focused one.
 
 ### Changed
 
@@ -31,6 +41,9 @@ may change in any 0.x release.
   plain classes rather than data classes, so a field can be added later without breaking a library
   compiled against an earlier version. Equality, `copy` with named arguments and `toString` are
   unchanged; destructuring them (`componentN`) is gone.
+- Every swatch, the current color's, the recents' and the presets', has a 1dp hairline round its
+  edge in the theme's `outlineVariant`, so a color as light or as dark as the sheet still shows
+  where it ends.
 
 ### Deprecated
 

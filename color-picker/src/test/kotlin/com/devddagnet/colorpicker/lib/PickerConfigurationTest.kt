@@ -68,6 +68,8 @@ class PickerConfigurationTest {
         "darker=$CHANGED" to { it.copy(darker = CHANGED) },
         "confirm=$CHANGED" to { it.copy(confirm = CHANGED) },
         "cancel=$CHANGED" to { it.copy(cancel = CHANGED) },
+        "preset=$CHANGED" to { it.copy(preset = CHANGED) },
+        "usePreset=$CHANGED" to { it.copy(usePreset = CHANGED) },
     ) { TEST_STRINGS.copy() }
 
     @Test

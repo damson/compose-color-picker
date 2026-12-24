@@ -75,6 +75,7 @@ fun SampleScreen() {
                 onDismissRequest = { isSheetOpen = false },
                 recentColors = recentColors,
                 colorPickerStrings = strings,
+                presetColors = BRAND_PALETTE,
             )
         }
     }
@@ -159,6 +160,8 @@ private fun pickerStrings(): ColorPickerStrings = ColorPickerStrings(
     darker = stringResource(R.string.picker_darker),
     confirm = stringResource(R.string.picker_confirm),
     cancel = stringResource(R.string.picker_cancel),
+    preset = stringResource(R.string.picker_preset),
+    usePreset = stringResource(R.string.picker_use_preset),
 )
 
 @Preview(widthDp = 411, heightDp = 891)
@@ -167,3 +170,13 @@ private fun SampleScreenPreview() = MaterialTheme { SampleScreen() }
 
 private const val START_COLOR = 0xFF2F7DE1.toInt()
 private const val RECENTS_KEPT = 4
+
+/** A host's own colors, offered as presets in the sheet. */
+private val BRAND_PALETTE = listOf(
+    0xFF2F7DE1.toInt(),
+    0xFF1B3A5C.toInt(),
+    0xFF3FA796.toInt(),
+    0xFFF2C14E.toInt(),
+    0xFFD64550.toInt(),
+    0xFFF4F1EA.toInt(),
+)

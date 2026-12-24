@@ -17,8 +17,9 @@ import org.robolectric.annotation.GraphicsMode
  * Captures the `@Preview` functions rather than rebuilding the picker, so a
  * preview cannot go stale without a golden changing with it. One per container
  * the picker chooses, each in both modes, and together they are the gallery in
- * `docs/gallery.md` and the frames of the README's animation; and the controls
- * focused by a keyboard, which only the gallery shows.
+ * `docs/gallery.md` and the frames of the README's animation; the bottom sheet and the
+ * popover with a host's preset colors and those presets on the buttons' line of a short window,
+ * and the controls focused by a keyboard, which only the gallery shows.
  *
  * At mdpi, so a pixel is a dp and the images keep the windows' proportions to
  * each other. The whole window, scrim and all, over a photograph standing in for
@@ -58,6 +59,28 @@ abstract class ColorPickerScreenshots : GoldenScreenshots() {
     @Config(qualifiers = "+w1280dp-h800dp-land-mdpi")
     fun `a popover for a mouse or a trackpad`() =
         capture("color-picker-6-popover") { OverPhoto { ColorPickerPopoverPreview() } }
+
+    @Test
+    @Config(qualifiers = "+w411dp-h891dp-port-mdpi")
+    fun `a bottom sheet on a phone with the host's preset colors`() =
+        capture("color-picker-presets-bottom-sheet") { OverPhoto { ColorPickerPresetsPreview() } }
+
+    @Test
+    @Config(qualifiers = "+w1280dp-h800dp-land-mdpi")
+    fun `a popover with the host's preset colors`() =
+        capture("color-picker-presets-popover") { OverPhoto { ColorPickerPopoverPresetsPreview() } }
+
+    @Test
+    @Config(qualifiers = "+w411dp-h891dp-port-mdpi")
+    fun `a bottom sheet on a phone with more presets than their lines hold`() =
+        capture("color-picker-presets-capped") { OverPhoto { ColorPickerManyPresetsPreview() } }
+
+    @Test
+    @Config(qualifiers = "+w891dp-h240dp-land-mdpi")
+    fun `the presets on the buttons' line in a window too short for their own`() =
+        capture("color-picker-presets-buttons-line") {
+            OverPhoto { ColorPickerShortPresetsPreview() }
+        }
 
     /** The controls alone, on the sheet's surface: the ring is the subject, not a container. */
     @Test

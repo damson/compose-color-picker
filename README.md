@@ -98,6 +98,12 @@ Where the sheet goes is decided from the window, in this order:
 Pass `showcasePainter` and the space the sheet leaves free shows that picture, and a stroke, in the
 color being picked.
 
+Pass `presetColors`, packed ARGB like `recentColors`, to offer your own palette: the presets take
+at most two lines of their own above the recents, and a tap picks one as it picks a recent. Presets
+past the second line are left out, so put the ones that matter first. The field gives up height for
+those lines, down to its least size, and keeps one line where two do not fit; only a window too
+short for even one has the presets follow the recents on the buttons' line, as many as it holds.
+
 ## What it does that a plain picker does not
 
 - **Its pieces are usable on their own.** A library whose only export is a full-screen sheet is no
@@ -105,14 +111,15 @@ color being picked.
 - **It is operable without dragging.** The sliders expose their range and a `setProgress` action,
   so an accessibility service such as TalkBack can set them. The field offers four named steps
   (more and less saturated, lighter and darker) as custom accessibility actions.
-- **It is operable by keyboard.** Tab reaches the field and each slider, the arrow keys step them
+- **It is operable by keyboard.** Tab reaches the field, each slider and each recent or preset
+  swatch, Enter or Space picks a focused swatch, the arrow keys step the field and the sliders
   (Shift for a larger step, Home and End for a slider's ends), and Escape dismisses the sheet. The
   open sheet holds keyboard focus, so keys never reach the host's controls behind it. A key that
   would not move the value moves focus instead, so a D-pad is never held on one control. A ring in
   the theme's `secondary` marks the focused control, set by
   `ColorPickerDefaults.colors(focusRing = ...)`.
-- **Every touch target is 48dp**, the sliders and the recent swatches included, even where what is
-  drawn is smaller.
+- **Every touch target is 48dp**, the sliders and the recent and preset swatches included, even
+  where what is drawn is smaller.
 - **Thumbs stay inside their control.** A thumb at either end of a track is not half clipped.
 - **It does not recompose on every frame of a drag.** Only what draws the color reads it.
 

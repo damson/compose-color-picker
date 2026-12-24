@@ -73,12 +73,13 @@ object ColorPickerDefaults {
      * @param smallestArea the side the saturation and value area never shrinks
      *   below, a bare touch target, whatever the window leaves it.
      * @param swatch showing the color currently chosen.
-     * @param recentSwatch beside it: the same size, the answer being told apart by its ring.
+     * @param recentSwatch beside it: the same size, the answer being told apart by its ring. Each
+     *   preset color is drawn this size too.
      * @param thumbRadius of the color field area's thumb, which is drawn rather than filling
      *   a dimension of its control the way a slider's does.
      * @param thumbCoreRatio of [thumbRadius] taken by the inner disc, and of a
      *   slider thumb's radius likewise.
-     * @param touchTarget the least a slider or a recent swatch answers a touch
+     * @param touchTarget the least a slider or a recent or preset swatch answers a touch
      *   across, Material's minimum, however small it is drawn.
      * @param recentsShown at most: the swatches' line shows as many of these as it holds.
      * @param focusRingWidth of the ring around a focused control, which stands as far clear of

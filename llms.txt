@@ -30,11 +30,13 @@ as `com.github.damson:compose-color-picker`. One package: `com.devddagnet.colorp
   `Size.verticalTrack(thumbRadiusPx)` and `Size.horizontalTrackWithFullHeightThumb()` build one.
 - `ColorPickerSheet(initialColor, onColorPick, onDismissRequest, onColorChange, isAlphaAdjustable,
   recentColors, colorPickerStrings, colors, shapes, dimensions, finePointerDimensions,
-  showcasePainter)`: the whole sheet. Colors are packed ARGB `Int`s. Composes into the host window
+  showcasePainter, presetColors)`: the whole sheet. Colors are packed ARGB `Int`s. Composes into the host window
   rather than a `Dialog`, so call it where it can cover the screen. Confirming does not dismiss: the
   caller does. `onColorChange` reports each change while the sheet is open, for a live preview.
-  `ColorPickerDialog` is its deprecated name from 0.1.0, forwarding to it.
-- `ColorPickerStrings`: thirteen words, every one required. No defaults by design.
+  `presetColors` offers the host's own palette on at most two lines above the recents, the rest left
+  out, or on the buttons' line where the window is too short for one. `ColorPickerDialog` is its deprecated name from 0.1.0, forwarding
+  to it without presets.
+- `ColorPickerStrings`: fifteen words, every one required. No defaults by design.
 - `ColorPickerDefaults.colors()`, `shapes()`, `dimensions()`, `finePointerDimensions()`, returning
   `ColorPickerColors`, `ColorPickerShapes` and `ColorPickerDimensions`.
 

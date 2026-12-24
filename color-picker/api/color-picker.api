@@ -56,7 +56,7 @@ public final class com/devddagnet/colorpicker/lib/ColorPickerDimensions {
 
 public final class com/devddagnet/colorpicker/lib/ColorPickerKt {
 	public static final fun ColorPickerDialog (ILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ZLjava/util/List;Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;Lcom/devddagnet/colorpicker/lib/ColorPickerColors;Lcom/devddagnet/colorpicker/lib/ColorPickerShapes;Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/runtime/Composer;III)V
-	public static final fun ColorPickerSheet (ILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ZLjava/util/List;Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;Lcom/devddagnet/colorpicker/lib/ColorPickerColors;Lcom/devddagnet/colorpicker/lib/ColorPickerShapes;Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/runtime/Composer;III)V
+	public static final fun ColorPickerSheet (ILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ZLjava/util/List;Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;Lcom/devddagnet/colorpicker/lib/ColorPickerColors;Lcom/devddagnet/colorpicker/lib/ColorPickerShapes;Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;Lcom/devddagnet/colorpicker/lib/ColorPickerDimensions;Landroidx/compose/ui/graphics/painter/Painter;Ljava/util/List;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class com/devddagnet/colorpicker/lib/ColorPickerShapes {
@@ -74,9 +74,9 @@ public final class com/devddagnet/colorpicker/lib/ColorPickerShapes {
 
 public final class com/devddagnet/colorpicker/lib/ColorPickerStrings {
 	public static final field $stable I
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;
-	public static synthetic fun copy$default (Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;
+	public static synthetic fun copy$default (Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/devddagnet/colorpicker/lib/ColorPickerStrings;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCancel ()Ljava/lang/String;
 	public final fun getColorFieldArea ()Ljava/lang/String;
@@ -87,9 +87,11 @@ public final class com/devddagnet/colorpicker/lib/ColorPickerStrings {
 	public final fun getLighter ()Ljava/lang/String;
 	public final fun getMoreSaturated ()Ljava/lang/String;
 	public final fun getOpacity ()Ljava/lang/String;
+	public final fun getPreset ()Ljava/lang/String;
 	public final fun getRecent ()Ljava/lang/String;
 	public final fun getSelected ()Ljava/lang/String;
 	public final fun getTitle ()Ljava/lang/String;
+	public final fun getUsePreset ()Ljava/lang/String;
 	public final fun getUseRecent ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;

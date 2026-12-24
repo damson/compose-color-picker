@@ -1,7 +1,7 @@
 # Gallery
 
-The picker in each container it chooses, and its controls focused by a keyboard, in light and
-dark mode. These are the screenshot goldens
+The picker in each container it chooses, with a host's preset colors, and its controls focused by
+a keyboard, in light and dark mode. These are the screenshot goldens
 themselves, so they show what the current `main` draws: CI fails a change that alters any pixel
 beyond a slight color tolerance until the images are recorded again.
 
@@ -63,6 +63,22 @@ screen beside it readable.
 | Light | Dark |
 |---|---|
 | <a href="../color-picker/src/test/screenshots/color-picker-6-popover-light.png"><img src="../color-picker/src/test/screenshots/color-picker-6-popover-light.png" width="420" alt="A 1280 by 800 dp window in light mode. The picker is a compact popover with rounded corners near the bottom left corner. The rest of the window, the photograph lightly dimmed, shows the picture and stroke in the picked cyan."></a> | <a href="../color-picker/src/test/screenshots/color-picker-6-popover-dark.png"><img src="../color-picker/src/test/screenshots/color-picker-6-popover-dark.png" width="420" alt="The same popover for a mouse or a trackpad, in dark mode."></a> |
+
+## A host's preset colors
+
+Ten colors a host passes as `presetColors`, on lines of their own above the current color and the
+recents, each swatch the size of a recent and spaced like one, so a preset stands in the same column
+as the swatch below it, with a wider gap above the recents so the palette and the history read
+apart. Two lines show at most: of forty presets, the phone shows fourteen and leaves the rest out.
+In a window too short for even one line, they follow the recents on the buttons' line instead, as
+many as it holds, as in the last row.
+
+| Light | Dark |
+|---|---|
+| <a href="../color-picker/src/test/screenshots/color-picker-presets-bottom-sheet-light.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-bottom-sheet-light.png" width="300" alt="The bottom sheet on a 411 by 891 dp phone in light mode. Between the opacity slider and the line holding the current color, two recent colors and the Cancel and Pick buttons, ten preset swatches in two rows: seven on the first, from navy through blue, teal, green, yellow and orange to red, and three on the second, a lilac grey, an off-white and a charcoal."></a> | <a href="../color-picker/src/test/screenshots/color-picker-presets-bottom-sheet-dark.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-bottom-sheet-dark.png" width="300" alt="The same bottom sheet with ten preset colors, in dark mode."></a> |
+| <a href="../color-picker/src/test/screenshots/color-picker-presets-popover-light.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-popover-light.png" width="420" alt="The popover in a 1280 by 800 dp window in light mode, with the ten preset swatches at its smaller size above the current color and the recents: eight on the first row and two on the second. The rest of the window shows the picture and stroke in the picked cyan."></a> | <a href="../color-picker/src/test/screenshots/color-picker-presets-popover-dark.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-popover-dark.png" width="420" alt="The same popover with ten preset colors, in dark mode."></a> |
+| <a href="../color-picker/src/test/screenshots/color-picker-presets-capped-light.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-capped-light.png" width="300" alt="The bottom sheet on a 411 by 891 dp phone in light mode, given forty presets: two full rows of seven preset swatches above the current color and the recents, the field still as wide as the sheet, and the other twenty-six presets left out."></a> | <a href="../color-picker/src/test/screenshots/color-picker-presets-capped-dark.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-capped-dark.png" width="300" alt="The same bottom sheet with forty presets, two rows shown, in dark mode."></a> |
+| <a href="../color-picker/src/test/screenshots/color-picker-presets-buttons-line-light.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-buttons-line-light.png" width="420" alt="An 891 by 240 dp window held sideways, in light mode, too short for the presets' lines. The end sheet holds the field on its left and, on its right, the title, the two sliders and one line: the current color, a coral recent and a navy preset, then the Cancel and Pick buttons."></a> | <a href="../color-picker/src/test/screenshots/color-picker-presets-buttons-line-dark.png"><img src="../color-picker/src/test/screenshots/color-picker-presets-buttons-line-dark.png" width="420" alt="The same short window with a preset on the buttons' line, in dark mode."></a> |
 
 ## The controls, focused by a keyboard
 
