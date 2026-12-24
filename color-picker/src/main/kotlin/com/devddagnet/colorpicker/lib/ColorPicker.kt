@@ -192,6 +192,7 @@ internal fun ColorPickerSheet(
     if (!LocalInspectionMode.current) {
         BackHandler(onBack = onDismissRequest)
     }
+    val hexFieldState = rememberHexFieldState(color = { hsvColor }, key = initialColor)
     val pickerParts = PickerParts(
         color = { hsvColor },
         onColorChange = { changed ->
@@ -204,6 +205,7 @@ internal fun ColorPickerSheet(
         onConfirmClick = { onColorPick(hsvColor.toArgb()) },
         onCancelClick = onDismissRequest,
         colorPickerStrings = colorPickerStrings,
+        hexFieldState = hexFieldState,
         colors = colors,
         shapes = shapes,
         dimensions = dimensions,
@@ -491,6 +493,25 @@ internal fun ColorPickerShortWindowPreview() = PreviewWindow {
     ColorPickerSheet(
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
+        onColorPick = {},
+        onDismissRequest = {},
+        colorPickerStrings = PREVIEW_STRINGS,
+    )
+}
+
+/** Text twice the size on a small phone: the hex field goes under the title, which it would
+ *  otherwise leave too narrow for its words. */
+@Preview(
+    name = "The sheet on a small phone in text twice the size",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 360,
+    heightDp = 640,
+    fontScale = 2f,
+)
+@Composable
+internal fun ColorPickerLargeTextPreview() = PreviewWindow {
+    ColorPickerSheet(
+        initialColor = PREVIEW_HSV_COLOR.toArgb(),
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,

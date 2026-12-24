@@ -1,9 +1,16 @@
 package com.devddagnet.colorpicker.lib
 
 import android.view.View
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.getBoundsInRoot
@@ -11,7 +18,11 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
@@ -394,6 +405,129 @@ class ColorPickerSheetLayoutTest : ColorPickerSheetTestBase() {
         field.assertIsFocused()
     }
 
+    /** The error line under the title's line, in the tightest window the sheet seats: the
+     *  buttons stay inside the window with it showing. */
+    @Test
+    @Config(qualifiers = "w891dp-h240dp-land")
+    fun `Should keep the buttons inside a window nearly too short While the hex field shows its error`() {
+        setPicker(recentColors = FOUR_RECENTS)
+
+        refuseHexText()
+
+        assertButtonsInsideWindow()
+    }
+
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land")
+    fun `Should keep the buttons inside a small turned phone While the hex field shows its error`() {
+        setPicker(recentColors = FOUR_RECENTS)
+
+        refuseHexText()
+
+        assertButtonsInsideWindow()
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land")
+    fun `Should keep the color field area above its smallest in the popover While the hex field shows its error`() {
+        composeContentTestRule.setContent {
+            ColorPickerSheet(
+                initialColor = RED,
+                onColorPick = {},
+                onDismissRequest = {},
+                recentColors = FOUR_RECENTS,
+                colorPickerStrings = TEST_STRINGS,
+                pickerFold = null,
+                hasFinePointer = true,
+            )
+        }
+
+        refuseHexText()
+
+        val areaDpRect = composeContentTestRule.onNodeWithContentDescription(
+            TEST_STRINGS.colorFieldArea,
+        ).getBoundsInRoot()
+        assertThat(areaDpRect.bottom - areaDpRect.top)
+            .isGreaterThan(ColorPickerDefaults.finePointerDimensions().smallestArea)
+        assertButtonsInsideWindow()
+    }
+
+    /**
+     * A host that resizes its window for the soft keyboard, rather than reporting it as an inset,
+     * hands the sheet a shorter window. While the hex field has focus the sheet keeps its
+     * arrangement, so the field is not composed again and keeps the focus holding the keyboard up.
+     */
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should keep the arrangement and the hex field's focus When the window shrinks for the keyboard`() {
+        var windowHeightDp by mutableStateOf(891.dp)
+        composeContentTestRule.setContent {
+            Box(Modifier.fillMaxWidth().height(windowHeightDp)) {
+                ColorPickerSheet(RED, onColorPick = {
+                }, onDismissRequest = {}, colorPickerStrings = TEST_STRINGS)
+            }
+        }
+        val field = composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.hexField)
+        field.requestFocus()
+
+        windowHeightDp = SHRUNK_FOR_KEYBOARD_DP
+        composeContentTestRule.waitForIdle()
+
+        field.assertIsFocused()
+        assertStacked()
+    }
+
+    /** The same shorter window chooses the other arrangement once the field has no focus. */
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should put the color field area beside the controls In the window shrunk for the keyboard`() {
+        composeContentTestRule.setContent {
+            Box(Modifier.fillMaxWidth().height(SHRUNK_FOR_KEYBOARD_DP)) {
+                ColorPickerSheet(RED, onColorPick = {
+                }, onDismissRequest = {}, colorPickerStrings = TEST_STRINGS)
+            }
+        }
+
+        assertBeside(largerThanDp = 0.dp)
+    }
+
+    /**
+     * Text twice the size on a small phone: the field, measured in that text, leaves the title too
+     * little room beside it, so it goes under the title rather than breaking its words.
+     */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-port", fontScale = 2f)
+    fun `Should keep the title's words whole and the hex field inside the sheet in large text`() {
+        setPicker()
+
+        val textLayoutResults = mutableListOf<TextLayoutResult>()
+        composeContentTestRule.onNodeWithText(TEST_STRINGS.title)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(textLayoutResults) }
+        val titleLayout = textLayoutResults.single()
+        val text = titleLayout.layoutInput.text.text
+        (0 until titleLayout.lineCount - 1).forEach { line ->
+            val end = titleLayout.getLineEnd(line)
+            assertThat(text[end - 1].isWhitespace() || text[end].isWhitespace())
+                .describedAs("line %s of the title ends between words", line).isTrue
+        }
+        assertHexFieldWhole()
+    }
+
+    private fun refuseHexText() {
+        val field = composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.hexField)
+        field.performTextReplacement("1FD8F")
+        field.performImeAction()
+        composeContentTestRule.onNodeWithText(TEST_STRINGS.invalidHex).assertIsDisplayed()
+    }
+
+    private fun assertButtonsInsideWindow() {
+        val rootDpRect = composeContentTestRule.onRoot().getBoundsInRoot()
+        listOf(TEST_STRINGS.confirm, TEST_STRINGS.cancel).forEach {
+            assertThat(composeContentTestRule.onNodeWithText(it).getBoundsInRoot().bottom)
+                .describedAs("%s's bottom", it).isLessThanOrEqualTo(rootDpRect.bottom)
+        }
+    }
+
     private fun hexFieldBounds() = composeContentTestRule.onNodeWithContentDescription(
         TEST_STRINGS.hexField,
     ).getBoundsInRoot()
@@ -429,6 +563,9 @@ private fun View.riseSoftKeyboard(heightPx: Int) {
         .build()
     ViewCompat.dispatchApplyWindowInsets(this, insets)
 }
+
+/** An upright phone's window less a soft keyboard, where the color field area goes beside. */
+private val SHRUNK_FOR_KEYBOARD_DP = 300.dp
 
 private const val RED = 0xFFFF0000.toInt()
 private const val TEAL = 0xFF17A2B8.toInt()

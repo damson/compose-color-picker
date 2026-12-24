@@ -46,17 +46,26 @@ internal fun PickerLayoutChooser(
     ) {
         // Read unobserved: a read here would recompose the chooser with every new color.
         val firstHsvColor = Snapshot.withoutReadObservation(pickerParts.color)
-        pickerParts.copy(color = {
-            firstHsvColor
-        }, onColorChange = {}, onConfirmClick = {}, onCancelClick = {})
+        pickerParts.copy(
+            color = { firstHsvColor },
+            onColorChange = {},
+            onConfirmClick = {},
+            onCancelClick = {},
+            // A field of their own: the copies are never focused, and their focus events would
+            // otherwise tell the sheet's field it had lost focus.
+            hexFieldState = newHexFieldState(firstHsvColor),
+        )
     }
     // Text is measured in sp, so the same widths stand at other heights under another
     // density or font scale.
     val density = LocalDensity.current
     val measuredHeights = remember(measuredPickerParts, density) { MeasuredHeights() }
+    val heldPickerLayout = remember { HeldPickerLayout() }
     SubcomposeLayout(modifier) { constraints ->
-        val chosenPickerLayout =
-            measureLayout(windowDpSize, pickerFrame, measuredPickerParts, measuredHeights)
+        val chosenPickerLayout = heldPickerLayout.hold(
+            measureLayout(windowDpSize, pickerFrame, measuredPickerParts, measuredHeights),
+            isHeld = pickerParts.hexFieldState.isFocused,
+        )
         val boardPlaceable = subcompose(PickerSlot.Board) {
             content(chosenPickerLayout)
         }.single().measure(constraints)
@@ -121,6 +130,18 @@ private class MeasuredHeights {
 
     fun isAt(stackedWidthDp: Dp, besideWidthDp: Dp) =
         stackedWidthDp == this.stackedWidthDp && besideWidthDp == this.besideWidthDp
+}
+
+/**
+ * The layout last given, kept while the hex field has focus: a host window resizing for the soft
+ * keyboard would otherwise choose another arrangement, whose new field drops the focus that keeps
+ * the keyboard up. The sizes inside still follow the window; only the choice waits.
+ */
+private class HeldPickerLayout {
+    private var pickerLayout: PickerLayout? = null
+
+    fun hold(measured: PickerLayout, isHeld: Boolean): PickerLayout =
+        (pickerLayout?.takeIf { isHeld } ?: measured).also { pickerLayout = it }
 }
 
 private enum class PickerSlot { Stacked, StackedOneLine, Beside, BesideOneLine, Board }

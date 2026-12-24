@@ -16,9 +16,17 @@ class HexParsingTest {
     }
 
     @Test
-    fun `Should read the digits With a leading hash, in either case, and blanks around them`() {
-        listOf("#1fd8f2", "#1Fd8F2", " 1FD8F2 ", "\t#1FD8F2\n").forEach {
+    fun `Should read the digits With a leading hash, in either case, and spaces or tabs around them`() {
+        listOf("#1fd8f2", "#1Fd8F2", " 1FD8F2 ", "\t#1FD8F2\t").forEach {
             assertThat(parseHexArgb(it)).describedAs(it).isEqualTo(0xFF1FD8F2.toInt())
+        }
+    }
+
+    /** Only what a keyboard types around a pasted value: a line break or a wide space is not. */
+    @Test
+    fun `Should refuse the digits With other whitespace around them`() {
+        listOf("1FD8F2\n", "\u00A01FD8F2", "1FD8F2\u3000").forEach {
+            assertThat(parseHexArgb(it)).describedAs("'%s'", it).isNull()
         }
     }
 

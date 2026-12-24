@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -43,6 +44,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -58,6 +60,8 @@ internal data class PickerParts(
     val onConfirmClick: () -> Unit,
     val onCancelClick: () -> Unit,
     val colorPickerStrings: ColorPickerStrings,
+    /** Held by the sheet rather than the field, so it outlives a change of arrangement. */
+    val hexFieldState: HexFieldState,
     val colors: ColorPickerColors,
     val shapes: ColorPickerShapes,
     val dimensions: ColorPickerDimensions,
@@ -112,42 +116,75 @@ internal fun ColorFieldAreaBeside(
     }
 }
 
-/** The title, with the hex field at the end of its line: at the sheet's top, the field stays
- *  above a soft keyboard rising from the bottom, and shares a line every arrangement has. */
+/** The title, with the hex field at the end of its line, and the field's error under both while
+ *  its text is refused. At the sheet's top, the field stays above a soft keyboard rising from the
+ *  bottom, and shares a line every arrangement has. */
 @Composable
 internal fun PickerTitle(pickerParts: PickerParts) = with(pickerParts) {
-    Row(
-        // The full width, so it starts at the sheet's edge where a column centres it.
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = dimensions.betweenControls),
-        horizontalArrangement = Arrangement.spacedBy(dimensions.betweenControls),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = colorPickerStrings.title,
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier
-                .weight(1f)
+    // The full width, so it starts at the sheet's edge where a column centres it.
+    Column(Modifier.fillMaxWidth().padding(bottom = dimensions.betweenControls)) {
+        TitleBesideField(gapDp = dimensions.betweenControls) {
+            Text(
+                text = colorPickerStrings.title,
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
                 // Read first, though beside the color field area it comes after it.
-                .semantics { traversalIndex = -1f },
-        )
-        PickerHexField(pickerParts)
+                modifier = Modifier.semantics { traversalIndex = -1f },
+            )
+            PickerHexField(pickerParts)
+        }
+        HexFieldError(hexFieldState, colorPickerStrings)
     }
 }
 
-/** Where the sheet takes no opacity, a typed `AARRGGBB` keeps the opacity the color has, as the
- *  sheet's other controls do. */
+/**
+ * The first child, the title, and the second, the field, on one line, the field at its end and the
+ * title wrapping in what the field leaves. Where that is narrower than the title's longest word, as
+ * in large text, the field goes under the title instead, so no word is broken.
+ */
+@Composable
+internal fun TitleBesideField(gapDp: Dp, content: @Composable () -> Unit) =
+    Layout(content = content) { measurables, constraints ->
+        val width = constraints.maxWidth
+        val fieldPlaceable = measurables[1].measure(Constraints(maxWidth = width))
+        val gap = gapDp.roundToPx()
+        val room = width - fieldPlaceable.width - gap
+        val isBeside = measurables[0].minIntrinsicWidth(Constraints.Infinity) <= room
+        val titlePlaceable =
+            measurables[0].measure(Constraints(maxWidth = if (isBeside) room else width))
+        val height = if (isBeside) {
+            maxOf(titlePlaceable.height, fieldPlaceable.height)
+        } else {
+            titlePlaceable.height + gap + fieldPlaceable.height
+        }
+        layout(width, height) {
+            if (isBeside) {
+                titlePlaceable.placeRelative(0, (height - titlePlaceable.height) / 2)
+                fieldPlaceable.placeRelative(
+                    width - fieldPlaceable.width,
+                    (height - fieldPlaceable.height) / 2,
+                )
+            } else {
+                titlePlaceable.placeRelative(0, 0)
+                fieldPlaceable.placeRelative(0, titlePlaceable.height + gap)
+            }
+        }
+    }
+
+/** Reads the color only through [PickerParts.color], in the field's effect and handlers, so a drag
+ *  recomposes the digits and not the title's line. Where the sheet takes no opacity, a typed
+ *  `AARRGGBB` keeps the opacity the color has, as the sheet's other controls do. */
 @Composable
 private fun PickerHexField(pickerParts: PickerParts) = with(pickerParts) {
     HexField(
-        hsvColor = color(),
+        hexFieldState = hexFieldState,
+        color = color,
         onColorChange = { typed ->
             onColorChange(if (isAlphaAdjustable) typed else typed.copy(alpha = color().alpha))
         },
         colorPickerStrings = colorPickerStrings,
-        shape = shapes.control,
+        modifier = Modifier,
+        shape = OutlinedTextFieldDefaults.shape,
         dimensions = dimensions,
     )
 }

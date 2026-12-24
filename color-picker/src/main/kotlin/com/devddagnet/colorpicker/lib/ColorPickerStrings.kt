@@ -81,7 +81,8 @@ class ColorPickerStrings(
         invalidHex = invalidHex,
     )
 
-    override fun equals(other: Any?): Boolean = other is ColorPickerStrings && words == other.words
+    override fun equals(other: Any?): Boolean =
+        this === other || (other is ColorPickerStrings && words == other.words)
 
     override fun hashCode(): Int = hashOf(*words.toTypedArray())
 

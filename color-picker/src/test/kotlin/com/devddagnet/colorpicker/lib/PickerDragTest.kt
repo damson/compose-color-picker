@@ -253,6 +253,8 @@ private val UNDRAWN = listOf(
     "PickerBoard",
     "PickerSheet",
     "PickerTitle",
+    "PickerHexField",
+    "HexField",
     "PickerFooter",
     "PickerSwatches",
     "CurrentSwatch",

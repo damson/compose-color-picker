@@ -4,16 +4,24 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -86,6 +94,68 @@ class HexFieldTest {
 
         assertThat(changes).isEmpty()
         assertThat(field().config(SemanticsProperties.Error)).isEqualTo(TEST_STRINGS.invalidHex)
+    }
+
+    @Test
+    fun `Should show the error under the field, inside a live region, only once text is refused`() {
+        setField()
+        field().performTextReplacement("1FD8F")
+        composeContentTestRule.onNodeWithText(TEST_STRINGS.invalidHex).assertDoesNotExist()
+
+        field().performImeAction()
+
+        composeContentTestRule.onNode(
+            hasText(TEST_STRINGS.invalidHex) and
+                hasAnyAncestor(
+                    SemanticsMatcher.expectValue(
+                        SemanticsProperties.LiveRegion,
+                        LiveRegionMode.Polite,
+                    ),
+                ),
+        ).assertIsDisplayed()
+        assertThat(
+            composeContentTestRule.onNodeWithText(TEST_STRINGS.invalidHex).getBoundsInRoot().top,
+        ).describedAs("the error's top").isGreaterThanOrEqualTo(field().getBoundsInRoot().bottom)
+    }
+
+    @Test
+    fun `Should keep the text and the error Across a configuration change`() {
+        val stateRestorationTester = StateRestorationTester(composeContentTestRule)
+        stateRestorationTester.setContent {
+            HexField(hsvColor = hsvColor, onColorChange = {
+                hsvColor = it
+            }, colorPickerStrings = TEST_STRINGS)
+        }
+        field().performTextReplacement("1FD8F")
+        field().performImeAction()
+
+        stateRestorationTester.emulateSavedInstanceStateRestore()
+
+        assertThat(field().editableText()).isEqualTo("1FD8F")
+        assertThat(field().config(SemanticsProperties.Error)).isEqualTo(TEST_STRINGS.invalidHex)
+    }
+
+    /** A 32dp touch target, a fine pointer's, under text twice the size: the field grows to the
+     *  line its text takes, as the theme sets it at this font scale. */
+    @Test
+    @Config(fontScale = 2f)
+    fun `Should stand as tall as its text When that is taller than the touch target`() {
+        var lineHeightDp = 0.dp
+        composeContentTestRule.setContent {
+            lineHeightDp =
+                with(LocalDensity.current) { MaterialTheme.typography.bodyLarge.lineHeight.toDp() }
+            HexField(
+                hsvColor = hsvColor,
+                onColorChange = {},
+                colorPickerStrings = TEST_STRINGS,
+                dimensions = ColorPickerDefaults.finePointerDimensions(),
+            )
+        }
+
+        val fieldDpRect = field().getBoundsInRoot()
+
+        assertThat(lineHeightDp).describedAs("the line").isGreaterThan(32.dp)
+        assertThat(fieldDpRect.bottom - fieldDpRect.top).isGreaterThanOrEqualTo(lineHeightDp)
     }
 
     @Test
@@ -187,6 +257,20 @@ class HexFieldTest {
         composeContentTestRule.onNodeWithText(TEST_STRINGS.confirm).performClick()
 
         assertThat(picked).isEqualTo(0x801FD8F2.toInt())
+    }
+
+    /** The sheet keeps its opacity, so the eight digits change nothing once the color is already
+     *  that opaque one; submitted, the field spells the color the sheet holds rather than them. */
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should show the color the sheet holds When eight digits are submitted to a sheet that takes no opacity`() {
+        setSheet(isAlphaAdjustable = false, onColorPick = {})
+        field().performTextReplacement("1FD8F2")
+
+        field().performTextReplacement("801FD8F2")
+        field().performImeAction()
+
+        assertThat(field().editableText()).isEqualTo("#1FD8F2")
     }
 
     @Test
