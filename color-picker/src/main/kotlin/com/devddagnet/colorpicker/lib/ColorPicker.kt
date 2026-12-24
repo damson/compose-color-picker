@@ -93,9 +93,11 @@ import androidx.compose.ui.unit.DpSize
  * @param showcasePainter a picture shown in the color being picked, in the widest
  *   strip of the window the sheet leaves free. None shows nothing there.
  * @param presetColors the host's own colors, such as a brand palette, packed as ARGB and offered
- *   in this order above the recents, on as many lines of their own as they fill. Where the
- *   window's height has no room for those lines, they follow the recents on the buttons' line
- *   instead, as many as it holds. Empty shows nothing.
+ *   in this order above the recents, on at most two lines of their own: those past the second
+ *   are left out. The color field area gives up height for those lines, down to
+ *   [ColorPickerDimensions.smallestArea], and where two do not fit they take one. Only a window
+ *   too short for even one line has them follow the recents on the buttons' line, as many as it
+ *   holds. Empty shows nothing.
  */
 @Composable
 fun ColorPickerSheet(
@@ -286,7 +288,10 @@ internal fun ColorPickerSheet(
             Modifier.fillMaxSize(),
         ) { pickerLayout ->
             PickerBoard(
-                pickerParts = sizedPickerParts.copy(isFooterOneLine = pickerLayout.isFooterOneLine),
+                pickerParts = sizedPickerParts.copy(
+                    isFooterOneLine = pickerLayout.isFooterOneLine,
+                    presetLines = pickerLayout.presetLines,
+                ),
                 pickerLayout = pickerLayout,
                 pickerFrame = pickerFrame,
                 showcasePainter = showcasePainter,
@@ -535,6 +540,25 @@ internal fun ColorPickerPresetsPreview() = PreviewWindow {
         initialColor = PREVIEW_HSV_COLOR.toArgb(),
         recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
         presetColors = PREVIEW_PRESETS,
+        onColorPick = {},
+        onDismissRequest = {},
+        colorPickerStrings = PREVIEW_STRINGS,
+    )
+}
+
+/** Forty presets, of which the phone shows the two lines' worth and leaves the rest out. */
+@Preview(
+    name = "The sheet on a phone, with more presets than their lines hold",
+    group = PICKER_PREVIEW_GROUP,
+    widthDp = 411,
+    heightDp = 891,
+)
+@Composable
+internal fun ColorPickerManyPresetsPreview() = PreviewWindow {
+    ColorPickerSheet(
+        initialColor = PREVIEW_HSV_COLOR.toArgb(),
+        recentColors = listOf(PREVIEW_RECENT_CORAL, PREVIEW_RECENT_PLUM),
+        presetColors = PREVIEW_PRESETS + PREVIEW_PRESETS + PREVIEW_PRESETS + PREVIEW_PRESETS,
         onColorPick = {},
         onDismissRequest = {},
         colorPickerStrings = PREVIEW_STRINGS,

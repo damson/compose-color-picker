@@ -71,6 +71,11 @@ abstract class ColorPickerScreenshots : GoldenScreenshots() {
         capture("color-picker-presets-popover") { OverPhoto { ColorPickerPopoverPresetsPreview() } }
 
     @Test
+    @Config(qualifiers = "+w411dp-h891dp-port-mdpi")
+    fun `a bottom sheet on a phone with more presets than their lines hold`() =
+        capture("color-picker-presets-capped") { OverPhoto { ColorPickerManyPresetsPreview() } }
+
+    @Test
     @Config(qualifiers = "+w891dp-h240dp-land-mdpi")
     fun `the presets on the buttons' line in a window too short for their own`() =
         capture("color-picker-presets-buttons-line") {

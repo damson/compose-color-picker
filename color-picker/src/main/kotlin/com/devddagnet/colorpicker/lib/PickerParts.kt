@@ -77,6 +77,8 @@ internal data class PickerParts(
     val shapes: ColorPickerShapes,
     val dimensions: ColorPickerDimensions,
     val isFooterOneLine: Boolean = false,
+    /** The most lines the presets take above the footer; those past them are left out. */
+    val presetLines: Int = PRESET_LINES_MOST,
 )
 
 /** The controls in one column under the title, the color field area as large a square as
@@ -215,8 +217,10 @@ internal fun PickerFooter(pickerParts: PickerParts) = with(pickerParts) {
     }
 }
 
-/** The presets wrapped onto as many lines as they fill, each a touch target across and
- *  spaced as the recents are, so a preset stands in the same column as the swatch below it. */
+/** The presets wrapped onto as many lines as they fill, up to [PickerParts.presetLines], each a
+ *  touch target across and spaced as the recents are, so a preset stands in the same column as
+ *  the swatch below it. Those past the last line are composed but never placed, so neither focus
+ *  nor a screen reader reaches them. */
 @Composable
 private fun PresetLines(pickerParts: PickerParts) = with(pickerParts) {
     val gapDp = dimensions.gapAround(dimensions.recentSwatch)
@@ -226,6 +230,7 @@ private fun PresetLines(pickerParts: PickerParts) = with(pickerParts) {
             .padding(top = gapDp),
         horizontalArrangement = Arrangement.spacedBy(gapDp),
         verticalArrangement = Arrangement.spacedBy(gapDp),
+        maxLines = presetLines,
     ) {
         presetColors.forEach { preset -> PresetSwatch(preset, pickerParts, Modifier) }
     }

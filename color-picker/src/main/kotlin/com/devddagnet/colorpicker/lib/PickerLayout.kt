@@ -83,6 +83,7 @@ private fun SubcomposeMeasureScope.measureLayout(
             controlsHeights(
                 PickerSlot.Stacked,
                 PickerSlot.StackedOneLine,
+                PickerSlot.StackedOnePresetLine,
                 pickerParts,
                 stackedWidthDp,
                 stackedSliderGapDp,
@@ -91,6 +92,7 @@ private fun SubcomposeMeasureScope.measureLayout(
             controlsHeights(
                 PickerSlot.Beside,
                 PickerSlot.BesideOneLine,
+                PickerSlot.BesideOnePresetLine,
                 pickerParts,
                 besideWidthDp,
                 besideSliderGapDp,
@@ -106,6 +108,7 @@ private fun SubcomposeMeasureScope.measureLayout(
         besideSideDp,
         measuredHeights.besideControlsHeights,
         smallestArea,
+        hasPresets = pickerParts.presetColors.isNotEmpty(),
     )
 }
 
@@ -124,7 +127,15 @@ private class MeasuredHeights {
         stackedWidthDp == this.stackedWidthDp && besideWidthDp == this.besideWidthDp
 }
 
-private enum class PickerSlot { Stacked, StackedOneLine, Beside, BesideOneLine, Board }
+private enum class PickerSlot {
+    Stacked,
+    StackedOneLine,
+    StackedOnePresetLine,
+    Beside,
+    BesideOneLine,
+    BesideOnePresetLine,
+    Board,
+}
 
 /** How tall the controls stand at [widthDp], measured in a copy nothing places or reads. */
 private fun SubcomposeMeasureScope.controlsHeight(
@@ -137,20 +148,33 @@ private fun SubcomposeMeasureScope.controlsHeight(
     .height
     .toDp()
 
-/** How tall [pickerParts]' controls stand at [widthDp] with each footer, measured in [fullPickerSlot] and
- *  [oneLinePickerSlot]'s copies. */
+/** How tall [pickerParts]' controls stand at [widthDp] with each footer, measured in
+ *  [fullPickerSlot], [oneLinePickerSlot]'s and, where there are presets,
+ *  [onePresetLinePickerSlot]'s copies. */
 private fun SubcomposeMeasureScope.controlsHeights(
     fullPickerSlot: PickerSlot,
     oneLinePickerSlot: PickerSlot,
+    onePresetLinePickerSlot: PickerSlot,
     pickerParts: PickerParts,
     widthDp: Dp,
     firstGapDp: Dp,
-) = ControlsHeights(
-    fullDp = controlsHeight(fullPickerSlot, widthDp) { PickerControls(pickerParts, firstGapDp) },
-    oneLineDp = controlsHeight(oneLinePickerSlot, widthDp) {
-        PickerControls(pickerParts.copy(isFooterOneLine = true), firstGapDp)
-    },
-)
+): ControlsHeights {
+    val fullDp =
+        controlsHeight(fullPickerSlot, widthDp) { PickerControls(pickerParts, firstGapDp) }
+    return ControlsHeights(
+        fullDp = fullDp,
+        oneLineDp = controlsHeight(oneLinePickerSlot, widthDp) {
+            PickerControls(pickerParts.copy(isFooterOneLine = true), firstGapDp)
+        },
+        onePresetLineDp = if (pickerParts.presetColors.isEmpty()) {
+            fullDp
+        } else {
+            controlsHeight(onePresetLinePickerSlot, widthDp) {
+                PickerControls(pickerParts.copy(presetLines = 1), firstGapDp)
+            }
+        },
+    )
+}
 
 /** Everything but the color field area, in the order both arrangements give it. */
 @Composable
@@ -160,13 +184,34 @@ private fun PickerControls(pickerParts: PickerParts, firstGapDp: Dp) = Column {
     PickerFooter(pickerParts)
 }
 
-/** What a window gets: which arrangement, and whether the swatches keep to one line
- *  beside the buttons. */
-internal data class PickerLayout(val isColorFieldAreaBeside: Boolean, val isFooterOneLine: Boolean)
+/** What a window gets: which arrangement, whether the swatches keep to one line beside the
+ *  buttons, and how many lines the presets take above them otherwise. */
+internal data class PickerLayout(
+    val isColorFieldAreaBeside: Boolean,
+    val isFooterOneLine: Boolean,
+    val presetLines: Int = PRESET_LINES_MOST,
+)
 
-/** How tall the controls stand with the swatches on lines of their own, [fullDp], and on
- *  one line beside the buttons, [oneLineDp]. */
-internal data class ControlsHeights(val fullDp: Dp, val oneLineDp: Dp)
+/** How tall the controls stand with the swatches on lines of their own, [fullDp], on one line
+ *  beside the buttons, [oneLineDp], and with the presets held to a single line,
+ *  [onePresetLineDp]. */
+internal data class ControlsHeights(
+    val fullDp: Dp,
+    val oneLineDp: Dp,
+    val onePresetLineDp: Dp = fullDp,
+)
+
+/** Which footer a window gets: the swatches on the buttons' line, or the presets on [presetLines]
+ *  lines of their own above it. */
+private data class Footer(val isOneLine: Boolean, val presetLines: Int = PRESET_LINES_MOST)
+
+/** With presets: every line of them where the controls stand within [roomDp], a single line
+ *  where only that does, and the buttons' line where not even one does. */
+private fun ControlsHeights.presetFooter(roomDp: Dp): Footer = when {
+    fullDp <= roomDp -> Footer(isOneLine = false)
+    onePresetLineDp <= roomDp -> Footer(isOneLine = false, presetLines = 1)
+    else -> Footer(isOneLine = true)
+}
 
 /**
  * The layout for [windowDpSize], or the page of a fold the sheet keeps to, from the side
@@ -183,6 +228,10 @@ internal data class ControlsHeights(val fullDp: Dp, val oneLineDp: Dp)
  * side, so a swatch line would come out of the area; beside, where the controls are taller
  * than the sheet. Either way only where the one line is shorter: swatches that already
  * share the buttons' line stay as they are.
+ *
+ * With presets, [hasPresets], the color field area gives up height for their lines instead:
+ * stacked, down to [smallestAreaDp]; beside, as long as the controls fit the sheet. Where every
+ * line of them does not fit, a single one; where not even that does, the buttons' line.
  */
 internal fun choosePickerLayout(
     windowDpSize: DpSize,
@@ -192,28 +241,48 @@ internal fun choosePickerLayout(
     besideSideDp: Dp,
     besideControlsHeights: ControlsHeights,
     smallestAreaDp: Dp,
+    hasPresets: Boolean = false,
 ): PickerLayout {
     fun stackedSide(controlsDp: Dp) =
         minOf(stackedWidthDp, innerDpSize.height - controlsDp).coerceAtLeast(smallestAreaDp)
-    val isStackedOneLine = stackedControlsHeights.oneLineDp < stackedControlsHeights.fullDp &&
-        stackedSide(stackedControlsHeights.fullDp) < stackedWidthDp
-    val stackedSideDp =
-        stackedSide(
-            if (isStackedOneLine) stackedControlsHeights.oneLineDp
-            else stackedControlsHeights.fullDp,
+    val stackedFooter = if (hasPresets) {
+        stackedControlsHeights.presetFooter(innerDpSize.height - smallestAreaDp)
+    } else {
+        Footer(
+            isOneLine = stackedControlsHeights.oneLineDp < stackedControlsHeights.fullDp &&
+                stackedSide(stackedControlsHeights.fullDp) < stackedWidthDp,
         )
+    }
+    val stackedSideDp = stackedSide(stackedControlsHeights.heightWith(stackedFooter))
     val isBeside =
         if (windowDpSize.width <
             EXPANDED_WIDTH_DP
         ) besideSideDp > stackedSideDp else windowDpSize.height <
             COMPACT_HEIGHT_DP
-    val isBesideOneLine = besideControlsHeights.oneLineDp < besideControlsHeights.fullDp &&
-        besideControlsHeights.fullDp > innerDpSize.height
-    return PickerLayout(
-        isBeside,
-        isFooterOneLine = if (isBeside) isBesideOneLine else isStackedOneLine,
-    )
+    val besideFooter = if (hasPresets) {
+        besideControlsHeights.presetFooter(innerDpSize.height)
+    } else {
+        Footer(
+            isOneLine = besideControlsHeights.oneLineDp < besideControlsHeights.fullDp &&
+                besideControlsHeights.fullDp > innerDpSize.height,
+        )
+    }
+    val footer = if (isBeside) besideFooter else stackedFooter
+    return PickerLayout(isBeside, footer.isOneLine, footer.presetLines)
 }
+
+private fun ControlsHeights.heightWith(footer: Footer): Dp = when {
+    footer.isOneLine -> oneLineDp
+    footer.presetLines < PRESET_LINES_MOST -> onePresetLineDp
+    else -> fullDp
+}
+
+/**
+ * The most lines the presets take, above which they are left out: two hold a phone's bottom sheet
+ * with its field still as wide as the sheet, and sit beside the field in a phone's end sheet. A
+ * third takes another touch target from the field in either.
+ */
+internal const val PRESET_LINES_MOST = 2
 
 /** The color field area has no touch margin to add to the hue track's, so stacked, the
  *  track takes a second one: it then sits as far from the area as two tracks sit apart. */

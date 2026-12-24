@@ -99,9 +99,10 @@ Pass `showcasePainter` and the space the sheet leaves free shows that picture, a
 color being picked.
 
 Pass `presetColors`, packed ARGB like `recentColors`, to offer your own palette: the presets take
-lines of their own above the recents, and a tap picks one as it picks a recent. Where the window is
-too short for those lines, they follow the recents on the buttons' line, as many as it holds, so the
-field never gives up its size for them.
+at most two lines of their own above the recents, and a tap picks one as it picks a recent. Presets
+past the second line are left out, so put the ones that matter first. The field gives up height for
+those lines, down to its least size, and keeps one line where two do not fit; only a window too
+short for even one has the presets follow the recents on the buttons' line, as many as it holds.
 
 ## What it does that a plain picker does not
 

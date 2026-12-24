@@ -122,6 +122,68 @@ class PickerLayoutTest {
         ).isEqualTo(PickerLayout(isColorFieldAreaBeside = true, isFooterOneLine = true))
     }
 
+    /** The height decides the area's side here, which takes the swatches to the buttons' line
+     *  without presets; with them, the area gives their lines the height down to its least. */
+    @Test
+    fun `Should keep every preset line stacked While the area keeps its least side`() {
+        val pickerLayout = choose(
+            windowDpSize = STACKING_WINDOW,
+            innerDpSize = DpSize(300.dp, 500.dp),
+            stackedWidthDp = 300.dp,
+            stackedControlsHeights = ControlsHeights(452.dp, 200.dp, onePresetLineDp = 400.dp),
+            hasPresets = true,
+        )
+
+        assertThat(pickerLayout).isEqualTo(
+            PickerLayout(isColorFieldAreaBeside = false, isFooterOneLine = false, presetLines = 2),
+        )
+    }
+
+    @Test
+    fun `Should keep one preset line stacked Where every line would take the area below its least`() {
+        val pickerLayout = choose(
+            windowDpSize = STACKING_WINDOW,
+            innerDpSize = DpSize(300.dp, 500.dp),
+            stackedWidthDp = 300.dp,
+            stackedControlsHeights = ControlsHeights(453.dp, 200.dp, onePresetLineDp = 452.dp),
+            hasPresets = true,
+        )
+
+        assertThat(pickerLayout).isEqualTo(
+            PickerLayout(isColorFieldAreaBeside = false, isFooterOneLine = false, presetLines = 1),
+        )
+    }
+
+    @Test
+    fun `Should take the presets to the buttons' line stacked Where not even one line leaves the area its least`() {
+        val pickerLayout = choose(
+            windowDpSize = STACKING_WINDOW,
+            innerDpSize = DpSize(300.dp, 500.dp),
+            stackedWidthDp = 300.dp,
+            stackedControlsHeights = ControlsHeights(500.dp, 200.dp, onePresetLineDp = 453.dp),
+            hasPresets = true,
+        )
+
+        assertThat(pickerLayout.isFooterOneLine).isTrue
+    }
+
+    @Test
+    fun `Should keep as many preset lines beside As the sheet holds with the controls`() {
+        fun besideWith(fullDp: Dp, onePresetLineDp: Dp) = choose(
+            innerDpSize = DpSize(800.dp, 208.dp),
+            besideControlsHeights = ControlsHeights(fullDp, 120.dp, onePresetLineDp),
+            besideSideDp = 208.dp,
+            hasPresets = true,
+        )
+
+        assertThat(besideWith(208.dp, 160.dp)).describedAs("every line fits")
+            .isEqualTo(PickerLayout(isColorFieldAreaBeside = true, isFooterOneLine = false))
+        assertThat(besideWith(256.dp, 208.dp)).describedAs("one line fits").isEqualTo(
+            PickerLayout(isColorFieldAreaBeside = true, isFooterOneLine = false, presetLines = 1),
+        )
+        assertThat(besideWith(256.dp, 209.dp).isFooterOneLine).describedAs("none fits").isTrue
+    }
+
     @Test
     fun `Should leave the swatches as they are stacked When one line would save no height`() {
         val pickerLayout = choose(
@@ -355,6 +417,7 @@ class PickerLayoutTest {
         stackedControlsHeights: ControlsHeights = ControlsHeights(300.dp, 252.dp),
         besideSideDp: Dp = 160.dp,
         besideControlsHeights: ControlsHeights = ControlsHeights(200.dp, 152.dp),
+        hasPresets: Boolean = false,
     ) = choosePickerLayout(
         windowDpSize,
         innerDpSize,
@@ -363,5 +426,9 @@ class PickerLayoutTest {
         besideSideDp,
         besideControlsHeights,
         smallestAreaDp = 48.dp,
+        hasPresets = hasPresets,
     )
 }
+
+/** From the expanded width and the compact height, so the sheet stacks whatever beside leaves. */
+private val STACKING_WINDOW = DpSize(840.dp, 600.dp)

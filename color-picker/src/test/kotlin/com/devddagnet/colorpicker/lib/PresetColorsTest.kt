@@ -178,22 +178,12 @@ class PresetColorsTest : ColorPickerSheetTestBase() {
         assertThat(focusedPresets).describedAs("the presets Tab reached").isNotEmpty
     }
 
-    /** Too short for a line of presets: they join the buttons' line, and the field keeps the
-     *  side it had without them. */
+    /** Too short for even one line of presets: they join the buttons' line, and the field keeps
+     *  the side it had without them. */
     @Test
     @Config(qualifiers = "w891dp-h240dp-land")
     fun `Should leave the field its side and the buttons inside In a window nearly too short`() =
-        assertPresetsTakeNoField(hasFinePointer = false)
-
-    /** Robolectric's own window, whose height decides a stacked field's side. */
-    @Test
-    fun `Should leave the field its side and the buttons inside In a short stacked window`() =
-        assertPresetsTakeNoField(hasFinePointer = false)
-
-    @Test
-    @Config(qualifiers = "w1280dp-h480dp-land")
-    fun `Should leave the field its side and the buttons inside In the shortest popover`() =
-        assertPresetsTakeNoField(hasFinePointer = true)
+        assertPresetsTakeNoField()
 
     @Test
     @Config(qualifiers = "w891dp-h240dp-land")
@@ -213,7 +203,7 @@ class PresetColorsTest : ColorPickerSheetTestBase() {
             .allMatch { it.left >= recentDpRect.right && it.bottom > cancelDpRect.top }
     }
 
-    private fun assertPresetsTakeNoField(hasFinePointer: Boolean) {
+    private fun assertPresetsTakeNoField() {
         var presetColors by mutableStateOf(emptyList<Int>())
         composeContentTestRule.setContent {
             ColorPickerSheet(
@@ -223,8 +213,6 @@ class PresetColorsTest : ColorPickerSheetTestBase() {
                 recentColors = listOf(TEAL),
                 presetColors = presetColors,
                 colorPickerStrings = TEST_STRINGS,
-                pickerFold = null,
-                hasFinePointer = hasFinePointer,
             )
         }
         val withoutDp = fieldSide()

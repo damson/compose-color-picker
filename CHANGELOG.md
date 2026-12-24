@@ -24,9 +24,11 @@ may change in any 0.x release.
   is open, so a host can preview it on its own content. It changes the sheet's JVM signature, so a
   library compiled against 0.1.0 has to be rebuilt. It sits after `onDismissRequest`, so a call
   that passed `isAlphaAdjustable` and the parameters after it by position needs them named.
-- `presetColors` on `ColorPickerSheet`, the host's own colors packed as ARGB, offered on lines of
-  their own above the recents, each swatch a touch target across. Where the window is too short for
-  those lines, they follow the recents on the buttons' line, as many as it holds. It is the sheet's
+- `presetColors` on `ColorPickerSheet`, the host's own colors packed as ARGB, offered on at most
+  two lines of their own above the recents, each swatch a touch target across; presets past the
+  second line are left out. The field gives up height for those lines, down to its least size, and
+  they keep to one line where two do not fit. Only a window too short for even one has them follow
+  the recents on the buttons' line, as many as it holds. It is the sheet's
   last parameter, so positional calls are unaffected, but it changes the sheet's JVM signature.
   `ColorPickerStrings` gains `preset` and `usePreset`, required like every other word, which
   changes its constructor and `copy`. The deprecated `ColorPickerDialog` does not take presets.
