@@ -23,8 +23,8 @@ import androidx.compose.runtime.Immutable
  * @param darker its step towards black.
  * @param confirm the button that hands the color back.
  * @param cancel the button that dismisses without one.
- * @param preset announces one of the colors the host offers as its own, on a line of their own.
- *   Each carries the same words, as [recent] does.
+ * @param preset announces one of the colors the host offers as its own, above the recents or,
+ *   in a window too short for that, after them. Each carries the same words, as [recent] does.
  * @param usePreset what picking one of those preset colors is announced as.
  */
 @Immutable
@@ -82,7 +82,7 @@ class ColorPickerStrings(
     )
 
     override fun equals(other: Any?): Boolean =
-        other is ColorPickerStrings && words() == other.words()
+        this === other || (other is ColorPickerStrings && words() == other.words())
 
     override fun hashCode(): Int = hashOf(*words().toTypedArray())
 

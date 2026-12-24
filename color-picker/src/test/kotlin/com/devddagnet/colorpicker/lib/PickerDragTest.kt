@@ -14,8 +14,10 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -211,6 +213,10 @@ class PickerDragTest {
         }
         composeContentTestRule.waitForIdle()
         Composer.setTracer(Untraced)
+        // The sheet itself shows the swatches UNDRAWN names, not only the measuring copies.
+        listOf(TEST_STRINGS.preset, TEST_STRINGS.recent).forEach {
+            composeContentTestRule.onAllNodesWithContentDescription(it)[0].assertIsDisplayed()
+        }
     }
 
     /** Traces only the moves, so what the first frame composes is not counted. */

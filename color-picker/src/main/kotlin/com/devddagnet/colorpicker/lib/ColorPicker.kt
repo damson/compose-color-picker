@@ -76,8 +76,9 @@ import androidx.compose.ui.unit.DpSize
  * @param onDismissRequest called for the cancel button, a tap on the scrim, the
  *   back gesture and Escape alike.
  * @param onColorChange the color being picked, packed as ARGB, each time it changes while the
- *   picker is open: a drag, a slider, a recent or a preset swatch. Not called on opening, nor when a new
- *   [initialColor] restarts the picker, nor for a change that leaves the packed color as it was.
+ *   picker is open: a drag, a slider, a recent or a preset swatch. Not called on opening, nor
+ *   when a new [initialColor] restarts the picker, nor for a change that leaves the packed color
+ *   as it was.
  *   Dismissing does not call it back with [initialColor]: a host previewing the color restores
  *   its own in [onDismissRequest].
  * @param recentColors offered beside the swatch, newest first, packed as ARGB.
@@ -540,7 +541,7 @@ internal fun ColorPickerPresetsPreview() = PreviewWindow {
     )
 }
 
-/** Not captured: the 891x240 test in `PresetColorsTest` holds the presets' place there. */
+/** The presets after the recent on the buttons' line, as many as it holds. */
 @Preview(
     name = "The presets on the buttons' line, in a window too short for their own",
     group = PICKER_PREVIEW_GROUP,

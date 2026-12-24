@@ -40,6 +40,9 @@ import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
@@ -189,8 +192,9 @@ internal fun PickerSliders(pickerParts: PickerParts, firstGapDp: Dp) = with(pick
  */
 @Composable
 internal fun PickerFooter(pickerParts: PickerParts) = with(pickerParts) {
+    val hasPresetLines = !isFooterOneLine && presetColors.isNotEmpty()
     Column {
-        if (!isFooterOneLine && presetColors.isNotEmpty()) PresetLines(pickerParts)
+        if (hasPresetLines) PresetLines(pickerParts)
         SwatchesBesideButtons(
             gapDp = dimensions.touchTarget * SWATCHES_CLEAR_OF_BUTTONS,
             leastDp = dimensions.swatchesWidth(
@@ -198,7 +202,12 @@ internal fun PickerFooter(pickerParts: PickerParts) = with(pickerParts) {
             ),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = dimensions.gapAround(dimensions.swatch)),
+                // Under the presets, a gap more than their own lines keep, so the palette
+                // and the history below it read as two groups rather than one grid.
+                .padding(
+                    top = dimensions.gapAround(dimensions.swatch) +
+                        if (hasPresetLines) dimensions.betweenControls else 0.dp,
+                ),
         ) {
             PickerSwatches(pickerParts)
             Row { PickerButtons(pickerParts) }
@@ -297,7 +306,8 @@ private fun CurrentSwatch(pickerParts: PickerParts) = with(pickerParts) {
                 .size(dimensions.swatch)
                 .clip(shapes.control)
                 // Drawn, not composed in: the color changes every frame of a drag.
-                .drawBehind { drawRect(color().toComposeColor()) },
+                .drawBehind { drawRect(color().toComposeColor()) }
+                .swatchOutline(shapes.control),
         )
     }
 }
@@ -390,6 +400,7 @@ private fun OfferedSwatch(
 ) = with(pickerParts) {
     val currentOnClick by rememberUpdatedState { onColorChange(color.toHsvColor()) }
     var isFocused by remember { mutableStateOf(false) }
+    val confirmingKey = remember { ConfirmingKey() }
     Box(
         modifier = modifier
             .sizeIn(minWidth = dimensions.touchTarget, minHeight = dimensions.touchTarget)
@@ -401,8 +412,11 @@ private fun OfferedSwatch(
                     true
                 }
             }
-            .onFocusChanged { isFocused = it.isFocused }
-            .onKeyEvent { event -> event.confirms { currentOnClick() } }
+            .onFocusChanged {
+                isFocused = it.isFocused
+                if (!it.isFocused) confirmingKey.pressed = null
+            }
+            .onKeyEvent { event -> confirmingKey.handle(event) { currentOnClick() } }
             .focusable()
             .pointerInput(color) { detectTapGestures { currentOnClick() } },
         contentAlignment = Alignment.Center,
@@ -417,16 +431,46 @@ private fun OfferedSwatch(
                     dimensions.focusRingWidth,
                 )
                 .clip(shapes.control)
-                .background(Color(color)),
+                .background(Color(color))
+                .swatchOutline(shapes.control),
         )
     }
 }
 
-/** Calls [onConfirm] on the release of a key that confirms a focused button, as a click does,
- *  and takes its press as well, so neither reaches the host behind the sheet. */
-private fun KeyEvent.confirms(onConfirm: () -> Unit): Boolean = (key in CONFIRMING_KEYS).also {
-    if (it && type == KeyEventType.KeyUp) onConfirm()
+/**
+ * A hairline round a swatch's edge, so a color as light or as dark as the surface still shows
+ * where it ends: Material's outlined card border, 1dp in `outlineVariant`. On every swatch
+ * alike, so no swatch is drawn differently for being hard to see.
+ */
+@Composable
+private fun Modifier.swatchOutline(shape: Shape): Modifier =
+    border(SWATCH_OUTLINE_WIDTH_DP, MaterialTheme.colorScheme.outlineVariant, shape)
+
+private val SWATCH_OUTLINE_WIDTH_DP = 1.dp
+
+/**
+ * The confirming key pressed on one swatch, so its release picks only there: a press that began
+ * elsewhere, a key held through a focus move, or a shortcut with Ctrl, Alt or Meta picks nothing.
+ */
+private class ConfirmingKey {
+    var pressed: Key? = null
+
+    /** Takes a confirming key's press and its release, calling [onConfirm] on a release whose
+     *  press this took, so neither reaches the host behind the sheet. */
+    fun handle(event: KeyEvent, onConfirm: () -> Unit): Boolean {
+        if (event.key !in CONFIRMING_KEYS || event.isShortcut()) return false
+        when (event.type) {
+            KeyEventType.KeyDown -> pressed = event.key
+            KeyEventType.KeyUp -> {
+                if (pressed == event.key) onConfirm()
+                pressed = null
+            }
+        }
+        return true
+    }
 }
+
+private fun KeyEvent.isShortcut(): Boolean = isCtrlPressed || isAltPressed || isMetaPressed
 
 /** The keys Compose's own `clickable` confirms with. */
 private val CONFIRMING_KEYS = setOf(Key.Enter, Key.NumPadEnter, Key.DirectionCenter, Key.Spacebar)

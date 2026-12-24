@@ -39,6 +39,9 @@ may change in any 0.x release.
   plain classes rather than data classes, so a field can be added later without breaking a library
   compiled against an earlier version. Equality, `copy` with named arguments and `toString` are
   unchanged; destructuring them (`componentN`) is gone.
+- Every swatch, the current color's, the recents' and the presets', has a 1dp hairline round its
+  edge in the theme's `outlineVariant`, so a color as light or as dark as the sheet still shows
+  where it ends.
 
 ### Deprecated
 

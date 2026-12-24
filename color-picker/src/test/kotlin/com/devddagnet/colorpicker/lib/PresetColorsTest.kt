@@ -14,6 +14,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -24,6 +25,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.assertj.core.api.Assertions.assertThat
@@ -122,6 +124,58 @@ class PresetColorsTest : ColorPickerSheetTestBase() {
             .performKeyInput { pressKey(Key.Enter) }
 
         assertThat(reported).containsExactly(TEN_PRESETS[4])
+    }
+
+    /** A release whose press began elsewhere, as when Enter is held while focus moves onto the
+     *  swatch, picks nothing. */
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should pick nothing On an Enter released without its press on the preset`() {
+        setPresetPicker(TEN_PRESETS)
+        composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.opacity)
+            .requestFocus()
+            .performKeyInput { keyDown(Key.Enter) }
+
+        composeContentTestRule.onAllNodesWithContentDescription(TEST_STRINGS.preset)[4]
+            .requestFocus()
+            .performKeyInput { keyUp(Key.Enter) }
+
+        assertThat(reported).isEmpty()
+    }
+
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should pick nothing On Enter with Ctrl held`() {
+        setPresetPicker(TEN_PRESETS)
+
+        composeContentTestRule.onAllNodesWithContentDescription(TEST_STRINGS.preset)[4]
+            .requestFocus()
+            .performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Enter) } }
+
+        assertThat(reported).isEmpty()
+    }
+
+    /** The buttons' line leaves most presets out here: composed, never placed, and so never
+     *  focused however long Tab is pressed. */
+    @Test
+    @Config(qualifiers = "w891dp-h240dp-land")
+    fun `Should focus only the presets the buttons' line shows On Tab`() {
+        setPresetPicker(TEN_PRESETS, recentColors = listOf(TEAL))
+        composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.opacity).requestFocus()
+        val focusedPresets = mutableSetOf<Int>()
+
+        repeat(TABS_PAST_EVERY_PART) {
+            composeContentTestRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+            val focused = composeContentTestRule.onNode(isFocused()).fetchSemanticsNode()
+            assertThat(focused.layoutInfo.isPlaced).describedAs("the focused part is placed")
+                .isTrue()
+            if (TEST_STRINGS.preset in
+                focused.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
+            ) {
+                focusedPresets += focused.id
+            }
+        }
+        assertThat(focusedPresets).describedAs("the presets Tab reached").isNotEmpty
     }
 
     /** Too short for a line of presets: they join the buttons' line, and the field keeps the
@@ -234,3 +288,6 @@ private val TEN_PRESETS = listOf(
     0xFFF4F1EA,
     0xFF3D3A40,
 ).map { it.toInt() }
+
+/** More than the sheet's focusable parts on that line, so the sequence wraps round at least once. */
+private const val TABS_PAST_EVERY_PART = 20
