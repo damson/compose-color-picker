@@ -405,7 +405,7 @@ internal fun HsvColor.toComposeColor(): Color = Color(toArgb())
 
 /** The controls are only ever seen on the dialog's surface, at its width. */
 @Composable
-private fun ColorPickerPreview(content: @Composable () -> Unit) {
+internal fun ColorPickerPreview(content: @Composable () -> Unit) {
     PreviewTheme {
         Column(
             modifier = Modifier

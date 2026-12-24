@@ -87,7 +87,7 @@ apiValidation {
     // by a hash that moves with every edit to the lambda. A new file with a
     // composable lambda adds one more here.
     ignoredClasses.addAll(
-        listOf("ColorControlsKt", "ColorPickerKt", "ColorShowcaseKt").map {
+        listOf("ColorControlsKt", "ColorPickerKt", "ColorShowcaseKt", "HexFieldKt").map {
             "com.devddagnet.colorpicker.lib.ComposableSingletons\$$it"
         },
     )

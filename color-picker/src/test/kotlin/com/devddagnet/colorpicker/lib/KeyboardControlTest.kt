@@ -133,6 +133,32 @@ class KeyboardControlTest {
         assertThat(isDismissed).isTrue()
     }
 
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should move focus from the hex field to the color field area On Tab`() {
+        setSheet(onDismissRequest = {})
+
+        composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.hexField)
+            .requestFocus()
+            .performKeyInput { pressKey(Key.Tab) }
+
+        composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.colorFieldArea)
+            .assertIsFocused()
+    }
+
+    /** The field takes the keys it edits with, and not Escape, which still dismisses the sheet. */
+    @Test
+    @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
+    fun `Should dismiss On Escape once the hex field is focused`() {
+        var isDismissed = false
+        setSheet(onDismissRequest = { isDismissed = true })
+
+        composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.hexField).requestFocus()
+            .performKeyInput { pressKey(Key.Escape) }
+
+        assertThat(isDismissed).isTrue()
+    }
+
     /** Keys go to whatever holds focus, and the host's own control behind the sheet would take
      *  them: a hue changed there comes back as a new initial color and restarts the sheet. */
     @Test
@@ -153,6 +179,7 @@ class KeyboardControlTest {
         assertThat(hostChanges).isEmpty()
     }
 
+    /** The first Tab reaches the hex field, on the title's line above the color field area. */
     @Test
     @Config(qualifiers = ROOM_FOR_EVERY_RECENT)
     fun `Should keep Tab inside the sheet While it is open`() {
@@ -162,7 +189,7 @@ class KeyboardControlTest {
         composeContentTestRule.waitForIdle()
 
         composeContentTestRule.onRoot().performKeyInput { pressKey(Key.Tab) }
-        composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.colorFieldArea)
+        composeContentTestRule.onNodeWithContentDescription(TEST_STRINGS.hexField)
             .assertIsFocused()
         repeat(TABS_PAST_EVERY_PART) {
             composeContentTestRule.onRoot().performKeyInput { pressKey(Key.Tab) }
@@ -186,6 +213,15 @@ class KeyboardControlTest {
         composeContentTestRule.onRoot().performKeyInput { pressKey(Key.Escape) }
 
         assertThat(isDismissed).isTrue()
+    }
+
+    private fun setSheet(onDismissRequest: () -> Unit) = composeContentTestRule.setContent {
+        ColorPickerSheet(
+            initialColor = START.toArgb(),
+            onColorPick = {},
+            onDismissRequest = onDismissRequest,
+            colorPickerStrings = TEST_STRINGS,
+        )
     }
 
     /** A host as the sample is: its own focusable control, and the sheet over it while open. */

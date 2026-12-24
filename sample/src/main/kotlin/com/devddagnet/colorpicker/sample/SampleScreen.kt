@@ -159,6 +159,8 @@ private fun pickerStrings(): ColorPickerStrings = ColorPickerStrings(
     darker = stringResource(R.string.picker_darker),
     confirm = stringResource(R.string.picker_confirm),
     cancel = stringResource(R.string.picker_cancel),
+    hexField = stringResource(R.string.picker_hex_field),
+    invalidHex = stringResource(R.string.picker_invalid_hex),
 )
 
 @Preview(widthDp = 411, heightDp = 891)

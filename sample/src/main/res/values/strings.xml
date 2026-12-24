@@ -22,4 +22,6 @@
     <string name="picker_darker">Darker</string>
     <string name="picker_confirm">Done</string>
     <string name="picker_cancel">Cancel</string>
+    <string name="picker_hex_field">Hex color</string>
+    <string name="picker_invalid_hex">Not a hex color. Type 6 or 8 digits, 0 to 9 and A to F.</string>
 </resources>

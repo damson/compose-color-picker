@@ -7,4 +7,6 @@
     <string name="picker_selected">Current colour</string>
     <string name="picker_recent">Recent colour</string>
     <string name="picker_use_recent">Use this colour</string>
+    <string name="picker_hex_field">Hex colour</string>
+    <string name="picker_invalid_hex">Not a hex colour. Type 6 or 8 digits, 0 to 9 and A to F.</string>
 </resources>

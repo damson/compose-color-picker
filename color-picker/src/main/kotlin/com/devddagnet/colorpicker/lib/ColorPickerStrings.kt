@@ -23,6 +23,9 @@ import androidx.compose.runtime.Immutable
  * @param darker its step towards black.
  * @param confirm the button that hands the color back.
  * @param cancel the button that dismisses without one.
+ * @param hexField announces the field the color is typed into as hex, which shows only its digits.
+ * @param invalidHex what that field announces, and shows as its error, when text that is not six
+ *   or eight hex digits is submitted from it, so it says what the field takes.
  */
 @Immutable
 class ColorPickerStrings(
@@ -39,6 +42,8 @@ class ColorPickerStrings(
     val darker: String,
     val confirm: String,
     val cancel: String,
+    val hexField: String,
+    val invalidHex: String,
 ) {
 
     /** @return these words, with the ones named replaced. */
@@ -56,6 +61,8 @@ class ColorPickerStrings(
         darker: String = this.darker,
         confirm: String = this.confirm,
         cancel: String = this.cancel,
+        hexField: String = this.hexField,
+        invalidHex: String = this.invalidHex,
     ): ColorPickerStrings = ColorPickerStrings(
         title = title,
         colorFieldArea = colorFieldArea,
@@ -70,31 +77,26 @@ class ColorPickerStrings(
         darker = darker,
         confirm = confirm,
         cancel = cancel,
+        hexField = hexField,
+        invalidHex = invalidHex,
     )
 
-    override fun equals(other: Any?): Boolean = other is ColorPickerStrings &&
-        title == other.title &&
-        colorFieldArea == other.colorFieldArea &&
-        hue == other.hue &&
-        opacity == other.opacity &&
-        selected == other.selected &&
-        recent == other.recent &&
-        useRecent == other.useRecent &&
-        moreSaturated == other.moreSaturated &&
-        lessSaturated == other.lessSaturated &&
-        lighter == other.lighter &&
-        darker == other.darker &&
-        confirm == other.confirm &&
-        cancel == other.cancel
+    override fun equals(other: Any?): Boolean =
+        this === other || (other is ColorPickerStrings && words == other.words)
 
-    override fun hashCode(): Int = hashOf(
-        title, colorFieldArea, hue, opacity, selected, recent, useRecent, moreSaturated,
-        lessSaturated, lighter, darker, confirm, cancel,
-    )
+    override fun hashCode(): Int = hashOf(*words.toTypedArray())
 
     override fun toString(): String = "ColorPickerStrings(title=$title, " +
         "colorFieldArea=$colorFieldArea, hue=$hue, opacity=$opacity, selected=$selected, " +
         "recent=$recent, useRecent=$useRecent, moreSaturated=$moreSaturated, " +
         "lessSaturated=$lessSaturated, lighter=$lighter, darker=$darker, confirm=$confirm, " +
-        "cancel=$cancel)"
+        "cancel=$cancel, hexField=$hexField, invalidHex=$invalidHex)"
+
+    /** Every word, in the constructor's order: one `&&` a word in `equals` outgrows detekt's
+     *  complexity limit. */
+    private val words: List<String>
+        get() = listOf(
+            title, colorFieldArea, hue, opacity, selected, recent, useRecent, moreSaturated,
+            lessSaturated, lighter, darker, confirm, cancel, hexField, invalidHex,
+        )
 }

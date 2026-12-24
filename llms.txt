@@ -1,7 +1,7 @@
 # compose-color-picker
 
 > A Jetpack Compose color picker whose pieces are public: a saturation and value field, hue and
-> opacity sliders, a gradient slider to build others from, the track geometry beneath them, and a
+> opacity sliders, a hex field, a gradient slider to build others from, the track geometry beneath them, and a
 > sheet that seats them in whatever window it is given (bottom sheet, side sheet, dialog, a page of a
 > foldable, or a popover for a mouse).
 
@@ -25,6 +25,10 @@ as `com.github.damson:compose-color-picker`. One package: `com.devddagnet.colorp
   gradient, `fraction` in `0f..1f`. The hue and opacity sliders are built on it. Focusable: left
   and right step it, Shift for a larger step, Home and End for its ends. A key that would not move a
   control moves focus instead, and a ring in `ColorPickerColors.focusRing` marks the focused one.
+- `HexField(hsvColor, onColorChange, colorPickerStrings, modifier, shape, dimensions)`: the color as
+  `#RRGGBB`, or `#AARRGGBB` while translucent. Takes either, with or without `#`, in either case,
+  and hands back a color as soon as one is typed in full. Text submitted that is not one is refused
+  and announced with `colorPickerStrings.invalidHex`. A typed grey keeps the current hue.
 - `ThumbTrack(length, thumbRadius)`: thumb position for a fraction, and the fraction a touch means,
   with the thumb kept inside the control. `Size.horizontalTrack(thumbRadiusPx)`,
   `Size.verticalTrack(thumbRadiusPx)` and `Size.horizontalTrackWithFullHeightThumb()` build one.
@@ -34,7 +38,7 @@ as `com.github.damson:compose-color-picker`. One package: `com.devddagnet.colorp
   rather than a `Dialog`, so call it where it can cover the screen. Confirming does not dismiss: the
   caller does. `onColorChange` reports each change while the sheet is open, for a live preview.
   `ColorPickerDialog` is its deprecated name from 0.1.0, forwarding to it.
-- `ColorPickerStrings`: thirteen words, every one required. No defaults by design.
+- `ColorPickerStrings`: fifteen words, every one required. No defaults by design.
 - `ColorPickerDefaults.colors()`, `shapes()`, `dimensions()`, `finePointerDimensions()`, returning
   `ColorPickerColors`, `ColorPickerShapes` and `ColorPickerDimensions`.
 

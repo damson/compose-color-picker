@@ -46,6 +46,7 @@ class ColorPickerStringsTest {
             STRINGS.opacity,
             STRINGS.selected,
             STRINGS.recent,
+            STRINGS.hexField,
         )
             .forEach { composeContentTestRule.onNodeWithContentDescription(it).assertIsDisplayed() }
     }
@@ -68,4 +69,6 @@ private val STRINGS = ColorPickerStrings(
     darker = "DARKER",
     confirm = "CONFIRM",
     cancel = "DISMISS",
+    hexField = "HEX FIELD",
+    invalidHex = "INVALID HEX",
 )

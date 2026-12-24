@@ -32,6 +32,7 @@ Paths are under `color-picker/src/main/kotlin/com/devddagnet/colorpicker/lib/`.
 |---|---|
 | `ColorPicker.kt` | The whole sheet: its state, the scrim, and the previews of each arrangement |
 | `ColorControls.kt` | The public pieces: the field, the hue, opacity and gradient sliders |
+| `HexField.kt` | The hex field: what text it takes, and how it keeps up with the color |
 | `PickerFrame.kt` | Which container the sheet takes for a window and a fold, and where it sits |
 | `PickerLayout.kt` | Whether the field goes beside the controls or above them, by measuring both |
 | `PickerParts.kt` | The sheet's title, sliders, swatches and buttons, and how the swatches share a line |

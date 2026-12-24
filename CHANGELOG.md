@@ -9,6 +9,14 @@ may change in any 0.x release.
 
 ### Added
 
+- `HexField`, for reading the color as hex or typing an exact one: `RRGGBB` or `AARRGGBB`, with or
+  without `#`, in either case. The sheet shows it on the title's line in every container. Text
+  submitted that is not a color is refused and announced, and a typed grey keeps its hue.
+  `ColorPickerStrings` takes two new words for it, `hexField` and `invalidHex`, which changes its
+  constructor and `copy`. The sheet now leaves the soft keyboard out of the insets it is seated
+  by, and keeps its arrangement while the field has focus, so the keyboard rising for the field
+  does not re-arrange it. It does not lift above the keyboard either: while typing, the keyboard
+  can cover the swatches and the buttons.
 - Keyboard control. The field and the sliders take focus, the arrow keys step them (Shift for a
   larger step, Home and End for a slider's ends), and Escape dismisses the sheet. The open sheet
   holds keyboard focus, so keys never reach the host's controls behind it. A key that would not
