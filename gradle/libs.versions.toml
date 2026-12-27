@@ -32,7 +32,7 @@ composeAdaptive = "1.3.0"
 
 assertj = "3.27.7"
 junit = "4.13.2"
-robolectric = "4.17"
+robolectric = "4.18.1"
 roborazzi = "1.82.0"
 
 [libraries]
