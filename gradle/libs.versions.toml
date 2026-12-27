@@ -13,7 +13,7 @@ binaryCompatibility = "0.18.2"
 kover = "0.9.11"
 dokka = "2.2.0"
 kotlinter = "5.7.0"
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.8"
 
 activity = "1.13.0"
 # 2026.09.00 brings foundation-layout 1.12.1, which declares `minCompileSdk=37`,
